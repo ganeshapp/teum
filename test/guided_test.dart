@@ -2,12 +2,14 @@ import 'dart:io';
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/services.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
 import 'package:teum/core/app_model.dart';
 import 'package:teum/core/models.dart';
 import 'package:teum/core/sentences.dart';
 import 'package:teum/core/neural_voice.dart';
 import 'package:teum/core/speech_worker_native.dart';
+import 'package:teum/core/packs.dart';
 import 'core_test.dart' show MemoryStore;
 
 void main() {
@@ -43,12 +45,13 @@ void main() {
     expect(after.guidedLessons.length, 25);
     expect(after.practisedSentences, isEmpty);
   });
-  test('Starter lessons have every default voice clip bundled', () {
+  test('Starter and downloadable pack cover every default lesson step', () {
     final keys =
-        (jsonDecode(File('assets/audio/index.json').readAsStringSync()) as List)
+        (jsonDecode(File('assets/starter/index.json').readAsStringSync())
+                as List)
             .cast<String>()
             .toSet();
-    for (final step in buildGuidedSteps(lessons)) {
+    for (final step in buildGuidedSteps(lessons.take(1).toList())) {
       final key = clipKey(
         step.text,
         step.language,
@@ -56,12 +59,41 @@ void main() {
         step.language == 'en' ? 1 : .9,
       );
       expect(keys, contains(key));
-      expect(File('assets/audio/$key.wav').existsSync(), true);
+      expect(File('assets/starter/$key.m4a').existsSync(), true);
+    }
+    final packs = parsePackCatalog(
+      File('assets/data/packs.json').readAsStringSync(),
+    );
+    for (final step in buildGuidedSteps(lessons)) {
+      final key = clipKey(
+        step.text,
+        step.language,
+        0,
+        step.language == 'en' ? 1 : .9,
+      );
+      expect(packs.any((p) => p.containsClip(key)), true);
     }
   });
   test('Concurrent cached clip requests finish and share one file', () async {
     final dir = Directory.systemTemp.createTempSync('teum-cache-test-');
-    final worker = SpeechWorker(directoryProvider: () async => dir);
+    final packs = PackStore(directoryProvider: () async => dir);
+    final worker = SpeechWorker(
+      packs: packs,
+      directoryProvider: () async => dir,
+    );
+    var decodes = 0;
+    const channel = MethodChannel('app.teum/device');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+          if (call.method == 'decodeAudio') {
+            decodes++;
+            final pcm = Uint8List(lessonSampleRate * 2);
+            await File(
+              call.arguments['output'],
+            ).writeAsBytes([...waveHeader(pcm.length), ...pcm]);
+          }
+          return null;
+        });
     try {
       final clips = await Future.wait([
         worker.clip('Listen to the whole sentence.', 'en', speed: 1),
@@ -69,6 +101,19 @@ void main() {
       ]).timeout(const Duration(seconds: 10));
       expect(clips[0], clips[1]);
       expect(File(clips[0]).lengthSync(), greaterThan(44));
+      expect(decodes, 1);
+      expect(packs.hasVoice, false);
+      expect(
+        () => worker.requireClips([
+          {
+            'text': 'some unrecorded phrase',
+            'language': 'en',
+            'speaker': 0,
+            'speed': 1.0,
+          },
+        ]),
+        throwsA(isA<DownloadNeeded>()),
+      );
       final track = await worker.assemble([
         {'path': clips[0], 'pauseMs': 4000},
       ], 'current-lesson-test');
@@ -76,6 +121,9 @@ void main() {
       await worker.cleanupTracks(track['path']);
     } finally {
       worker.dispose();
+      packs.dispose();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
       dir.deleteSync(recursive: true);
     }
   });

@@ -5,15 +5,19 @@ import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
+import android.media.PlaybackParams
+import android.net.Uri
 import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
 import org.json.JSONObject
+import java.util.concurrent.Executors
 
 /** Flutter synthesizes locally; Android plays the resulting private audio files. */
 class MainActivity : FlutterActivity() {
+    private val fileWorker = Executors.newSingleThreadExecutor()
     private var shared: String? = null
     private var preview: MediaPlayer? = null
     private var previewResult: MethodChannel.Result? = null
@@ -30,6 +34,11 @@ class MainActivity : FlutterActivity() {
         require((file.path.startsWith(filesDir.canonicalPath + "/") || file.path.startsWith(cacheDir.canonicalPath + "/")) && file.exists())
         return file
     }
+    private fun privateOutput(path: String): File {
+        val file = File(path).canonicalFile
+        require(file.path.startsWith(filesDir.canonicalPath + "/") || file.path.startsWith(cacheDir.canonicalPath + "/"))
+        return file
+    }
     override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); captureShare(intent) }
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); setIntent(intent); captureShare(intent) }
     private fun captureShare(intent: Intent?) {
@@ -41,6 +50,27 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.teum/device").setMethodCallHandler { call, result ->
             try {
                 when (call.method) {
+                    "openWebsite" -> {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.gapp.in")))
+                        result.success(null)
+                    }
+                    "unpack" -> {
+                        val archive = privateAudio(call.argument<String>("archive"))
+                        val destination = privateOutput(call.argument<String>("destination")!!)
+                        val files = call.argument<Map<String, Number>>("files")!!
+                        fileWorker.execute {
+                            try { AssetFiles.unpack(archive, destination, files); runOnUiThread { result.success(null) } }
+                            catch (e: Exception) { runOnUiThread { result.error("UNPACK", "Could not unpack this download.", e.message) } }
+                        }
+                    }
+                    "decodeAudio" -> {
+                        val input = privateAudio(call.argument<String>("input"))
+                        val output = privateOutput(call.argument<String>("output")!!)
+                        fileWorker.execute {
+                            try { AssetFiles.decode(input, output); runOnUiThread { result.success(output.path) } }
+                            catch (e: Exception) { runOnUiThread { result.error("DECODE", "Could not open this recording.", null) } }
+                        }
+                    }
                     "status" -> result.success(WalkService.status())
                     "lessonDetails" -> result.success(WalkService.details())
                     "sharedText" -> { result.success(shared); shared = null }
@@ -55,7 +85,11 @@ class MainActivity : FlutterActivity() {
                         } else {
                             preview = MediaPlayer().apply {
                                 setAudioAttributes(attributes); setDataSource(file.path)
-                                setOnPreparedListener { it.start() }
+                                setOnPreparedListener {
+                                    val speed = (call.argument<Double>("speed") ?: 1.0).toFloat().coerceIn(0.5f, 1.5f)
+                                    it.playbackParams = PlaybackParams().setSpeed(speed).setPitch(1f)
+                                    it.start()
+                                }
                                 setOnCompletionListener { finishPreview(true) }
                                 setOnErrorListener { _, _, _ -> val pending = previewResult; previewResult = null; finishPreview(); pending?.error("PLAYBACK", "Could not play this clip.", null); true }
                                 prepareAsync()
@@ -88,5 +122,5 @@ class MainActivity : FlutterActivity() {
             } catch (e: Exception) { if (previewResult === result) previewResult = null; finishPreview(); result.error("DEVICE", "Could not complete the audio action: ${e.message}", null) }
         }
     }
-    override fun onDestroy() { finishPreview(); super.onDestroy() }
+    override fun onDestroy() { finishPreview(); fileWorker.shutdown(); super.onDestroy() }
 }

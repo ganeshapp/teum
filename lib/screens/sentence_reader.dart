@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../core/app_model.dart';
 import '../core/audio.dart';
+import '../core/packs.dart';
+import 'downloads.dart';
 import '../core/sentences.dart';
 import '../ui/design.dart';
 import 'listen.dart';
@@ -360,6 +362,13 @@ class _SentencePageState extends State<SentencePage> {
     setState(() => busy = true);
     try {
       await widget.audio.speak(widget.sentence.ko, speed: slow ? .75 : null);
+    } on DownloadNeeded catch (e) {
+      if (mounted &&
+          await openDownloads(context, widget.audio, requestedPack: e.packId) &&
+          mounted) {
+        setState(() => busy = false);
+        await speak(slow: slow);
+      }
     } catch (_) {
       if (mounted) {
         toast(context, 'Couldn’t play this sentence. Please try again.');

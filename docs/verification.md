@@ -1,38 +1,45 @@
-# Verification — Teum 1.1.0
+# Verification — Teum 1.2.0
 
 ## Automated checks
 
-`flutter analyze --no-pub` completes without issues. All 27 Flutter tests pass.
+`flutter analyze --no-pub` completes without issues. All 33 Flutter tests pass.
 
-Coverage includes the original dataset and FSRS/import/storage checks, v1 progress loading without the new sentence fields, authored chunks rejoining their original sentences, English glosses matching the current word, Korean repeat timing and blind recall, complete default-audio coverage, continuous WAV silence and seek markers, and concurrent cached clip requests completing without self-waiting.
+Coverage includes original dataset/FSRS/import/storage behavior, legacy progress, sentence teaching steps, word help, continuous PCM assembly and seek markers, concurrent clip decoding, and complete recording coverage for all 25 lessons including multi-lesson recall. Pack tests cover verified installation, offline restart, failed catalogue refresh, removal preserving progress, checksum failure preserving an older revision, cancellation during extraction, retries, truncated downloads, incomplete extraction, and invalid paths/origins/schema.
 
-UI tests exercise all five tabs at narrow width, larger text, Hangul completion, a complete five-card session, swipe grading and persistent Undo, sentence word help/translation/bookmarks/swiping, distinct Back 5s / Forward 5s / Repeat part commands, and incoming shares navigating over an already-open lesson.
+UI checks include every tab at narrow width, larger text, the download shelf at 1.5× text scale, Continue appearing only once a requested pack is installed, Hangul completion, five-card sessions, swipe/Undo, sentence bookmarks/help, distinct five-second controls, and incoming shares over an open lesson.
 
-## Release artifact
+## Release artifacts
 
-- `artifacts/teum-1.1.0.apk`: 270,974,500 bytes, ARM64, Android 8+.
-- App version 1.1.0; ARM64 split version code 2002. Continue using `--split-per-abi` for future upgrades (the Flutter base version code is 2).
-- Signature verifies and has the same certificate digest as the existing v1.0 APK. The app installed in place over v1.0, then received the final artifact as another update.
-- All 343 pre-rendered clips and the Supertonic 3 int8 model are inside the APK.
-- No INTERNET permission; no general notification permission. Android media-session notifications supply playback controls without interrupting the lesson with a permission dialog.
-- The compiled manifest has `allowBackup=false`, cloud-backup exclusions, and device-transfer exclusions.
+- ARM64 `artifacts/teum-1.2.0.apk`: 54,659,459 bytes; Android version code 2003.
+- ARM32 `artifacts/teum-1.2.0-arm32.apk`: 43,765,911 bytes; Android version code 1003.
+- Both signatures verify. The certificate is unchanged from previous releases, and the update installs in place over 1.1.0. A persisted daily goal of 3 survives.
+- The APK contains 14 compressed clips for one starter lesson (about 270 KB), all reading data, and the catalogue. It contains no ONNX model or full WAV library.
+- INTERNET permission is now present for explicit downloads/refreshes. No general notification permission; cloud/device-transfer backups remain disabled. Progress and pasted text are not uploaded.
+- The release is built from `lib/main.dart`. No local test-network CA or alternate test entry point is included.
 
-## Android runtime checks
+## Public packs
+
+- `work-001-v1.zip`: 6,477,224 bytes downloaded; 6,720,449 bytes installed; 343 AAC-LC M4A clips at 44.1 kHz mono / 64 kbps.
+- `voice-supertonic3-v1.zip`: 124,038,369 bytes downloaded; 145,311,845 bytes installed, including license notices.
+- Every ZIP entry, exact file size, checksum, and CRC validates. Public release server digests match the generated catalogue. The app's catalogue snapshot matches the published catalogue.
+- Catalogue and lesson ZIP download successfully without authentication. No REST token is embedded.
+- All 14 delivered starter AAC files decode with valid nonempty speech, preserved leading silence, and duration differences within one AAC frame of the WAV sources. Physical listening quality remains a phone/headphone check.
+
+## Android runtime
 
 Tested on the isolated Pixel 6 / Android 16 (API 36), ARM64 emulator:
 
-- Bundled guided lesson prepares, opens the native media service, and plays with no Android TTS engine dependency.
-- A new slow Korean sentence (pace 0.75, absent from the bundled clips) was synthesized on Android, completed playback, and replayed from cache. Android reported an active mono 44.1 kHz PCM preview player, alongside the paused lesson player. Evidence: `artifacts/teum-neural-playback-check.txt`.
-- Headset/media-session Next and Previous moved a paused position from 20,636 ms to 25,636 ms and back to 20,636 ms: exactly +5,000 / −5,000 ms. Evidence: `artifacts/teum-media-check.json`.
-- The player and sentence reader were inspected through Android UI state and a screenshot. Word-preview loading returns to its ready state on completion.
-- The final artifact starts a lesson without a permission prompt and displays the current phrase and translation.
-- Android ACTION_SEND with “비용 확인” opens the reader directly over a pushed sentence screen, preserving both dictionary matches.
-- With the emulator fully asleep, playback advanced from 13,225 ms to 63,290 ms. While still locked, media controls again moved exactly +5,000 / −5,000 ms. Evidence: `artifacts/teum-final-screen-off-check.json`.
+- Upgrading from 1.1 migrates the existing 145.3 MB voice model into the optional-pack store without redownloading, and removes obsolete full-size clip caches.
+- Real public lesson ZIP downloads, verifies, extracts with the native ZIP implementation, and appears as ready offline. No account is supplied.
+- The Mac's managed test network intercepts the GitHub release CDN with an enterprise certificate. An isolated debug entry point trusted that already-trusted public CA for the download check. TLS verification remained enabled. That entry point stays in ignored local artifacts and is absent from the distributed release.
+- The optional model is removable; its directory disappears and the persisted progress JSON is unchanged.
+- The normal release APK is then reinstalled over the test build. With the model absent and airplane mode enabled, a three-sentence lesson decodes AAC and plays as one continuous track with response pauses and captions.
+- Paused media positions move from 35,252 ms to 40,252 ms and back to 35,252 ms: exactly +5,000 / −5,000 ms. Evidence: `artifacts/teum-1.2-seek-check.json`.
+- Playback advances while the emulator is fully asleep and still in airplane mode. Evidence: `artifacts/teum-1.2-screen-off-check.json`.
+- Player and shelf screenshots were inspected. Temporary playback storage is visible and removable separately from downloaded packs.
 
-## Physical-device check
+## Limits
 
-Phone installation remains deferred, as requested. Bluetooth acoustics cannot be validated with a silent emulator: check the onset of sentences, pauses, resume, five-second jumps, and screen-off playback using the intended headphones. Phone-call interruptions and vendor battery restrictions also require the actual phone. Continuous audio and silent lead-ins address the old per-utterance playback path; they are not a claim that every Bluetooth device has been acoustically verified.
+Only the existing 25 authored lessons are published in the first pack. Catalogue refresh supports adding more packs later; it does not invent new lesson content. Reading the full sentence library stays available without downloads. Word pronunciation, arbitrary pasted text, custom lessons, Voice B, and alternate synthesis pacing use the optional model. Recorded sentence slow playback does not require it.
 
-## Content limits
-
-25 starter lessons have authored phrase meanings and explanations. Other short sentences have basic repeat ladders; the full sentence library remains available for reading. Dictionary/particle word help is intentionally limited and identifies missing or partial explanations. Voice A / Gentle is pre-rendered; other settings generate locally on first use. Neither passive listening nor saving a completed practice creates FSRS mastery.
+Physical Bluetooth acoustics, phone-call interruptions, and vendor battery restrictions still require the intended phone. Phone installation remains deferred as requested. Download/preparation work expects the app to remain open; playback continues with the screen off. Deleting audio preserves local learning data; uninstalling the app removes it.

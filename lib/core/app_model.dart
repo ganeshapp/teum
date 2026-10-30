@@ -5,6 +5,7 @@ import 'package:fsrs/fsrs.dart' as fsrs;
 import 'models.dart';
 import 'sentences.dart';
 import 'storage.dart';
+import 'pack_manifest.dart';
 
 class AppModel extends ChangeNotifier {
   final LocalStore store;
@@ -21,6 +22,17 @@ class AppModel extends ChangeNotifier {
   bool romanization = true;
   bool haptics = true;
   AppModel({LocalStore? store}) : store = store ?? LocalStore();
+
+  void addPackLessons(List<AssetPack> packs) {
+    final all = {for (final l in guidedLessons) l.key: l};
+    for (final pack in packs) {
+      for (final lesson in pack.lessons) {
+        all[lesson.key] = lesson;
+      }
+    }
+    guidedLessons = all.values.toList();
+    notifyListeners();
+  }
 
   Future<void> load() async {
     dataset = Dataset.parse(

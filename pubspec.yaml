@@ -1,7 +1,7 @@
 name: teum
 description: A little space for workplace Korean. Private, offline, personal.
 publish_to: none
-version: 1.1.0+2
+version: 1.2.0+3
 environment:
   sdk: '>=3.7.0 <4.0.0'
 dependencies:
@@ -22,8 +22,10 @@ flutter:
   assets:
     - assets/data/musinsa_korean_dataset.json
     - assets/data/guided_lessons.json
-    - assets/voice/
-    - assets/audio/
+    - assets/data/packs.json
+    - assets/voice/LICENSE
+    - assets/voice/MODEL_LICENSE
+    - assets/starter/
     - assets/fonts/OFL-Manrope.txt
     - assets/fonts/OFL-NotoSansKR.txt
   fonts:

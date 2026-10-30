@@ -2,6 +2,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../core/audio.dart';
+import '../core/packs.dart';
+import '../screens/downloads.dart';
 
 const paper = Color(0xFFF7F6F2);
 const ink = Color(0xFF233D3A);
@@ -377,6 +379,13 @@ Future<bool> playWord(
     return true;
   } catch (error) {
     if (error is PlatformException && error.code == "CANCELLED") return false;
+    if (error is DownloadNeeded && context.mounted) {
+      if (await openDownloads(context, audio, requestedPack: error.packId) &&
+          context.mounted) {
+        return playWord(context, audio, text);
+      }
+      return false;
+    }
     if (context.mounted) {
       toast(
         context,

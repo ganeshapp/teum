@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'listen.dart';
+import 'downloads.dart';
 import '../core/app_model.dart';
 import '../core/audio.dart';
 import '../core/models.dart';
@@ -297,8 +298,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         const SizedBox(height: 10),
         ActionRow(
-          title: 'Your bundled voices',
-          subtitle: 'Korean & English · no voice downloads needed',
+          title: 'Your audio shelf',
+          subtitle: 'Download lessons · manage space on this phone',
+          icon: Icons.download_for_offline_outlined,
+          color: mint,
+          onTap: () => openDownloads(context, widget.audio),
+        ),
+        const SizedBox(height: 10),
+        ActionRow(
+          title: 'Your voices & pace',
+          subtitle: 'Voice A · Voice B · time to repeat',
           icon: Icons.record_voice_over_outlined,
           color: lilac,
           onTap: () => showVoiceOptions(context, widget.audio),
@@ -321,7 +330,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               SizedBox(height: 10),
               Text(
-                'No account. No analytics. No cloud backup. The Android app has no internet permission. Your dataset and progress stay in app-private storage. Uninstalling the app removes that local progress.',
+                'No account. No analytics. No cloud backup. Internet is used only for audio downloads and checking for new packs. Your progress and pasted text stay on this phone. Uninstalling the app removes that local progress.',
                 style: TextStyle(color: muted, fontSize: 11, height: 1.8),
               ),
             ],
@@ -333,7 +342,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               () => showLicensePage(
                 context: context,
                 applicationName: 'Teum',
-                applicationVersion: '1.1.0',
+                applicationVersion: '1.2.0',
               ),
           child: const Text(
             'Open-source licenses',
@@ -343,13 +352,33 @@ class _ProfileScreenState extends State<ProfileScreen> {
         const SizedBox(height: 28),
         const Center(
           child: Text(
-            '틈 · TEUM\nA little space for workplace Korean.\nVersion 1.1.0',
+            '틈 · TEUM\nA little space for workplace Korean.\nVersion 1.2.0',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: muted,
               fontSize: 10,
               height: 1.9,
               letterSpacing: .3,
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Center(
+          child: TextButton(
+            onPressed: () async {
+              try {
+                await widget.audio.openWebsite();
+              } catch (_) {
+                if (context.mounted) toast(context, 'www.gapp.in');
+              }
+            },
+            child: const Text(
+              'Made by gapp · www.gapp.in',
+              style: TextStyle(
+                color: green,
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ),

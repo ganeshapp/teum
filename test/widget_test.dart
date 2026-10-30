@@ -8,6 +8,8 @@ import 'package:teum/core/app_model.dart';
 import 'package:teum/core/audio.dart';
 import 'package:teum/core/models.dart';
 import 'package:teum/core/sentences.dart';
+import 'package:teum/core/packs.dart';
+import 'package:teum/screens/downloads.dart';
 import 'package:teum/screens/sentence_reader.dart';
 import 'package:teum/screens/listen.dart';
 import 'package:teum/main.dart';
@@ -17,6 +19,7 @@ import 'package:teum/ui/design.dart';
 import 'core_test.dart' show MemoryStore;
 
 class PreviewAudio extends OfflineAudio {
+  PreviewAudio({super.packs});
   final commands = <String>[];
   String? incoming;
   @override
@@ -33,6 +36,24 @@ class PreviewAudio extends OfflineAudio {
 
   @override
   bool get supported => false;
+}
+
+class ShelfStore extends PackStore {
+  final List<String> downloads = [];
+  ShelfStore() {
+    catalog = parsePackCatalog(
+      File('assets/data/packs.json').readAsStringSync(),
+    );
+  }
+  @override
+  Future<void> initialize() async {}
+  @override
+  Future<bool> download(AssetPack pack) async {
+    downloads.add(pack.id);
+    installed[pack.id] = pack;
+    notifyListeners();
+    return true;
+  }
 }
 
 void main() {
@@ -95,6 +116,37 @@ void main() {
       expect(tester.takeException(), isNull, reason: '$label layout');
     }
   });
+  testWidgets(
+    'Audio shelf fits large text and continues only after the requested pack is ready',
+    (tester) async {
+      final shelf = ShelfStore();
+      final audio = PreviewAudio(packs: shelf);
+      addTearDown(audio.dispose);
+      await phone(
+        tester,
+        DownloadsScreen(audio: audio, requestedPack: 'work-001'),
+        width: 360,
+        scale: 1.5,
+      );
+      expect(find.text('Continue'), findsNothing);
+      for (
+        var i = 0;
+        i < 6 && find.text('Download pack').evaluate().isEmpty;
+        i++
+      ) {
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
+        await tester.pumpAndSettle();
+      }
+      await tester.ensureVisible(find.text('Download pack').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Download pack').first);
+      await tester.pumpAndSettle();
+      expect(shelf.downloads, ['work-001']);
+      expect(find.text('Continue'), findsOneWidget);
+      expect(find.text('Remove download'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
   testWidgets('Hangul lesson completes a real knowledge check and persists', (
     tester,
   ) async {

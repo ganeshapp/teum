@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 — 2026-10-31
+
+- Move lesson audio and the voice model out of the APK into optional ZIP downloads hosted in the public `teum-assets` repository. Audio downloads need no account.
+- Compress the 25-lesson Voice A pack to 6.5 MB. Keep one starter lesson, all reading content, quizzes, and learning progress in the base app.
+- Add **Your audio shelf** to Listen and You: download progress, cancellation/retry, offline status, installed sizes, pack removal, and temporary playback cleanup.
+- Preserve continuous playback, response pauses, Back 5s / Forward 5s, repeat-current-part, and screen-off listening. Slow playback of recorded sentences works without a model.
+- Make **Speak any Korean** an optional model download for arbitrary words, pasted text, custom lessons, Voice B, and alternate synthesis pace. Reuse an existing model from version 1.1.
+- Check archive size, SHA-256, and extraction contents before installation. Failed downloads preserve existing packs; removing audio preserves progress and bookmarks.
+- Support future packs through an explicitly refreshed catalogue. Study works offline; no analytics, accounts, or cloud backup.
+- Add **Made by gapp · www.gapp.in** in You, linked to the website.
+
 ## 1.1.0 — 2026-10-30
 
 - Bundle Korean and English neural voices for fully offline speech. Voice A is the default; Voice B is available in settings.

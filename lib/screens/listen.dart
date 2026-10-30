@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../core/app_model.dart';
 import '../core/audio.dart';
 import '../core/sentences.dart';
+import '../core/packs.dart';
+import 'downloads.dart';
 import '../ui/design.dart';
 
 String audioTime(int ms) =>
@@ -40,6 +42,14 @@ class ListenScreen extends StatelessWidget {
               'Make it yours.',
               'One sentence. Small pieces. Plenty of room to reply.',
             ),
+            ActionRow(
+              title: 'Your audio shelf',
+              subtitle: '25 lessons at a time · download & make space',
+              icon: Icons.download_for_offline_outlined,
+              color: mint,
+              onTap: () => openDownloads(context, audio),
+            ),
+            const SizedBox(height: 16),
             if (audio.active || audio.preparing || audio.completed) ...[
               PlayerPanel(model: model, audio: audio),
               const SizedBox(height: 20),
@@ -112,8 +122,8 @@ class ListenScreen extends StatelessWidget {
               title: 'Make room for your voice',
               subtitle:
                   audio.extraTime
-                      ? 'Extra time to repeat · bundled offline voice'
-                      : 'Normal repeat pauses · bundled offline voice',
+                      ? 'Extra time to repeat · offline audio'
+                      : 'Normal repeat pauses · offline audio',
               icon: Icons.tune_rounded,
               onTap: () => showVoiceOptions(context, audio),
             ),
@@ -167,6 +177,12 @@ class _GuidedPlaybackScreenState extends State<GuidedPlaybackScreen> {
   Future<void> start() async {
     try {
       await widget.audio.startLessons(widget.lessons);
+    } on DownloadNeeded catch (e) {
+      if (mounted &&
+          await openDownloads(context, widget.audio, requestedPack: e.packId) &&
+          mounted) {
+        await start();
+      }
     } catch (_) {
       if (mounted) {
         toast(
@@ -637,7 +653,7 @@ void showVoiceOptions(BuildContext context, OfflineAudio audio) {
                       ),
                       const SizedBox(height: 10),
                       const Text(
-                        'Changes apply to your next lesson. Every voice is bundled and works offline.',
+                        'Changes apply to your next lesson. Downloaded lessons use Voice A. “Speak any Korean” adds both voices and custom speech, offline.',
                         style: TextStyle(color: muted, height: 1.6),
                       ),
                       const SizedBox(height: 18),
@@ -649,6 +665,17 @@ void showVoiceOptions(BuildContext context, OfflineAudio audio) {
                               label: Text(sid == 0 ? 'Voice A' : 'Voice B'),
                               selected: audio.speaker == sid,
                               onSelected: (_) async {
+                                if (sid != 0 && !audio.packs.hasVoice) {
+                                  if (await openDownloads(
+                                        ctx,
+                                        audio,
+                                        requestedPack: voicePackId,
+                                      ) &&
+                                      ctx.mounted) {
+                                    await audio.setSpeaker(sid);
+                                  }
+                                  return;
+                                }
                                 try {
                                   await audio.setSpeaker(sid);
                                 } catch (_) {
@@ -668,6 +695,14 @@ void showVoiceOptions(BuildContext context, OfflineAudio audio) {
                               'I will let you know once the work is done.',
                               language: 'en',
                             );
+                          } on DownloadNeeded catch (e) {
+                            if (ctx.mounted) {
+                              await openDownloads(
+                                ctx,
+                                audio,
+                                requestedPack: e.packId,
+                              );
+                            }
                           } catch (_) {
                             if (ctx.mounted) {
                               toast(ctx, 'Couldn’t play the preview.');
@@ -687,6 +722,17 @@ void showVoiceOptions(BuildContext context, OfflineAudio audio) {
                               label: Text(speed == .9 ? 'Gentle' : 'Natural'),
                               selected: audio.rate == speed,
                               onSelected: (_) async {
+                                if (speed != .9 && !audio.packs.hasVoice) {
+                                  if (await openDownloads(
+                                        ctx,
+                                        audio,
+                                        requestedPack: voicePackId,
+                                      ) &&
+                                      ctx.mounted) {
+                                    await audio.setRate(speed);
+                                  }
+                                  return;
+                                }
                                 try {
                                   await audio.setRate(speed);
                                 } catch (_) {

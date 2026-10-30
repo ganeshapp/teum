@@ -55,3 +55,9 @@ key.properties
 /assets/fonts/Manrope.ttf
 /assets/fonts/NotoSansKR.ttf
 /assets/fonts/Korean-subset.ttf
+
+# Large source audio/models are published as downloadable release packs.
+/assets/audio/
+/assets/voice/*
+!/assets/voice/LICENSE
+!/assets/voice/MODEL_LICENSE

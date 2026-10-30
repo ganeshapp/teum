@@ -4,10 +4,18 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'sentences.dart';
 import 'speech_worker.dart';
+import 'packs.dart';
 
 class OfflineAudio extends ChangeNotifier {
   static const _channel = MethodChannel('app.teum/device');
-  final SpeechWorker _worker = SpeechWorker();
+  final PackStore packs;
+  late final SpeechWorker _worker;
+  OfflineAudio({PackStore? packs}) : packs = packs ?? PackStore() {
+    _worker = SpeechWorker(packs: this.packs);
+    this.packs.addListener(_notify);
+  }
+  int cacheSize = 0;
+  bool managingStorage = false;
   bool get supported =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
   bool ready = false,
@@ -42,6 +50,10 @@ class OfflineAudio extends ChangeNotifier {
       rate = prefs.getDouble('teum.speed') ?? .9;
       extraTime = prefs.getBool('teum.extraTime') ?? false;
       await _worker.initialize();
+      if (!packs.hasVoice) {
+        speaker = 0;
+        rate = .9;
+      }
       ready = true;
       englishReady = true;
       await refresh();
@@ -50,7 +62,7 @@ class OfflineAudio extends ChangeNotifier {
         (_) => refresh(),
       );
     } catch (_) {
-      error = 'Couldn’t open the bundled voice. Try restarting the app.';
+      error = 'Couldn’t open your audio library. Try restarting the app.';
     }
     _notify();
   }
@@ -110,13 +122,21 @@ class OfflineAudio extends ChangeNotifier {
   }) async {
     if (!supported) throw StateError('Use the Android app for audio.');
     await initialize();
+    if (managingStorage || preparing) {
+      throw StateError('Wait for the current audio preparation.');
+    }
     final generation = ++_previewGeneration;
     await _channel.invokeMethod('pause');
+    final requestedSpeed = speed ?? (language == 'en' ? 1.0 : rate);
+    final recordedSpeed = language == 'en' ? 1.0 : .9;
+    final useRecording =
+        speaker == 0 &&
+        _worker.hasRecording(text, language, speed: recordedSpeed);
     final path = await _worker.clip(
       text,
       language,
       speaker: speaker,
-      speed: speed ?? (language == 'en' ? 1 : rate),
+      speed: useRecording ? recordedSpeed : requestedSpeed,
     );
     if (generation != _previewGeneration || _disposed) {
       throw PlatformException(code: 'CANCELLED');
@@ -129,7 +149,10 @@ class OfflineAudio extends ChangeNotifier {
       if (generation != _previewGeneration || _disposed) {
         throw PlatformException(code: 'CANCELLED');
       }
-      await _channel.invokeMethod('speak', {'path': previewPath});
+      await _channel.invokeMethod('speak', {
+        'path': previewPath,
+        'speed': useRecording ? requestedSpeed / recordedSpeed : 1.0,
+      });
     } finally {
       await _worker.releasePreview(previewPath);
     }
@@ -139,7 +162,7 @@ class OfflineAudio extends ChangeNotifier {
     if (!supported) {
       throw StateError('Use the Android app for offline listening.');
     }
-    if (lessons.isEmpty || preparing) return;
+    if (lessons.isEmpty || preparing || managingStorage) return;
     preparing = true;
     final generation = ++_generation;
     ++_previewGeneration;
@@ -147,6 +170,7 @@ class OfflineAudio extends ChangeNotifier {
     error = '';
     completed = false;
     preparationLabel = 'Preparing your lesson…';
+    _worker.beginPreparation();
     _notify();
     try {
       await initialize();
@@ -154,6 +178,15 @@ class OfflineAudio extends ChangeNotifier {
       await command('stop');
       final selectedSpeaker = speaker, selectedRate = rate;
       final steps = buildGuidedSteps(lessons, extraTime: extraTime);
+      _worker.requireClips([
+        for (final step in steps)
+          {
+            'text': step.text,
+            'language': step.language,
+            'speaker': selectedSpeaker,
+            'speed': step.language == 'en' ? 1.0 : selectedRate,
+          },
+      ]);
       final prepared = <Map<String, dynamic>>[];
       for (var i = 0; i < steps.length; i++) {
         if (generation != _generation || _disposed) return;
@@ -190,10 +223,13 @@ class OfflineAudio extends ChangeNotifier {
     } catch (e) {
       if (generation == _generation) {
         error =
-            'Couldn’t prepare the lesson. Please try again with the app open.';
+            e is DownloadNeeded
+                ? e.message
+                : 'Couldn’t prepare the lesson. Please try again with the app open.';
         rethrow;
       }
     } finally {
+      await _worker.endPreparation();
       if (generation == _generation) {
         preparing = false;
         _notify();
@@ -251,6 +287,49 @@ class OfflineAudio extends ChangeNotifier {
 
   Future<String?> sharedText() async =>
       supported ? _channel.invokeMethod<String>('sharedText') : null;
+
+  Future<void> refreshStorage() async {
+    if (!supported) return;
+    await initialize();
+    cacheSize = await _worker.cacheBytes();
+    _notify();
+  }
+
+  Future<void> clearAudioCache() async {
+    if (preparing || managingStorage) return;
+    managingStorage = true;
+    _notify();
+    try {
+      await command('stop');
+      await _worker.clearCache();
+      cacheSize = 0;
+    } finally {
+      managingStorage = false;
+      _notify();
+    }
+  }
+
+  Future<void> removePack(String id) async {
+    if (preparing || managingStorage || packs.busy) return;
+    managingStorage = true;
+    _notify();
+    try {
+      await command('stop');
+      await _worker.clearCache();
+      if (id == voicePackId) {
+        await _worker.unloadVoice();
+        await setSpeaker(0);
+        await setRate(.9);
+      }
+      await packs.remove(id);
+      cacheSize = 0;
+    } finally {
+      managingStorage = false;
+      _notify();
+    }
+  }
+
+  Future<void> openWebsite() => _channel.invokeMethod('openWebsite');
   @override
   void dispose() {
     _disposed = true;
@@ -258,6 +337,8 @@ class OfflineAudio extends ChangeNotifier {
     _previewGeneration++;
     _timer?.cancel();
     _worker.dispose();
+    packs.removeListener(_notify);
+    packs.dispose();
     super.dispose();
   }
 }

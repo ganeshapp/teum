@@ -43,15 +43,26 @@ class _TeumAppState extends State<TeumApp> {
   final model = AppModel();
   final audio = OfflineAudio();
   late Future<void> loading;
+  Object? _lastCatalog;
   @override
   void initState() {
     super.initState();
-    loading = model.load();
+    loading = model.load().then((_) => updateLessons());
+    audio.packs.addListener(updateLessons);
     audio.initialize();
+  }
+
+  void updateLessons() {
+    if (model.guidedLessons.isNotEmpty &&
+        !identical(_lastCatalog, audio.packs.catalog)) {
+      _lastCatalog = audio.packs.catalog;
+      model.addPackLessons(audio.packs.catalog);
+    }
   }
 
   @override
   void dispose() {
+    audio.packs.removeListener(updateLessons);
     model.dispose();
     audio.dispose();
     super.dispose();
