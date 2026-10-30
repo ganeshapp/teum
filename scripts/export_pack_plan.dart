@@ -9,7 +9,7 @@ void main() {
           as Map;
   final lessons = GuidedLesson.parse(jsonEncode(source));
   List<String> keys(List<GuidedLesson> group) =>
-      buildGuidedSteps(group)
+      buildGuidedSteps(group, spokenGuidance: true)
           .map(
             (s) => clipKey(s.text, s.language, 0, s.language == 'en' ? 1 : .9),
           )

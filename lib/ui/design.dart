@@ -87,9 +87,11 @@ ThemeData appTheme() {
 
 class PageBody extends StatelessWidget {
   final List<Widget> children;
-  const PageBody({super.key, required this.children});
+  final ScrollController? controller;
+  const PageBody({super.key, required this.children, this.controller});
   @override
   Widget build(BuildContext context) => ListView(
+    controller: controller,
     padding: const EdgeInsets.fromLTRB(24, 18, 24, 32),
     children: children,
   );

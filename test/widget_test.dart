@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:teum/core/app_model.dart';
 import 'package:teum/core/audio.dart';
 import 'package:teum/core/models.dart';
@@ -173,6 +174,109 @@ void main() {
     expect(find.text('Keep this little win'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+  testWidgets(
+    'Quiet coaching is the default and the optional switch is saved',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      expect(audio.spokenGuidance, false);
+      await phone(
+        tester,
+        Scaffold(
+          body: Builder(
+            builder:
+                (context) => TextButton(
+                  onPressed: () => showVoiceOptions(context, audio),
+                  child: const Text('Open voices'),
+                ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open voices'));
+      await tester.pumpAndSettle();
+      final coaching = find.widgetWithText(SwitchListTile, 'Spoken coaching');
+      await tester.ensureVisible(coaching);
+      await tester.tap(coaching);
+      await tester.pumpAndSettle();
+      expect(audio.spokenGuidance, true);
+      expect(
+        (await SharedPreferences.getInstance()).getBool('teum.spokenGuidance'),
+        true,
+      );
+      await tester.tap(coaching);
+      await tester.pumpAndSettle();
+      expect(audio.spokenGuidance, false);
+      expect(
+        (await SharedPreferences.getInstance()).getBool('teum.spokenGuidance'),
+        false,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets(
+    'Large catalogue pages, searches sentence text, and filters downloads',
+    (tester) async {
+      final shelf = ShelfStore();
+      final original = shelf.catalog.first.json;
+      shelf.catalog = List.generate(
+        213,
+        (i) => AssetPack.fromJson({
+          ...original,
+          'id': 'work-${(i + 1).toString().padLeft(3, '0')}',
+          'title': 'Sentence pack ${i + 1}',
+          'lessons': [
+            {
+              ...(original['lessons'] as List).first as Map<String, dynamic>,
+              'en': 'A distinctive sentence ${i + 1}.',
+            },
+          ],
+        }),
+      );
+      shelf.installed[shelf.catalog.last.id] = shelf.catalog.last;
+      final audio = PreviewAudio(packs: shelf);
+      addTearDown(audio.dispose);
+      model.addPackLessons(shelf.catalog);
+      await phone(
+        tester,
+        DownloadsScreen(audio: audio, model: model),
+        width: 360,
+      );
+      await tester.ensureVisible(find.byType(TextField));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byType(TextField),
+        'distinctive sentence 211.',
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Sentence pack 211'));
+      expect(find.text('Sentence pack 1'), findsNothing);
+      expect(find.text('Sentence pack 211'), findsOneWidget);
+      await tester.ensureVisible(find.byType(TextField));
+      await tester.enterText(find.byType(TextField), '');
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byTooltip('Next packs').first);
+      await tester.tap(find.byTooltip('Next packs').first);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Page 2 of 27').first);
+      expect(find.text('Page 2 of 27'), findsWidgets);
+      await tester.ensureVisible(
+        find.widgetWithText(ChoiceChip, 'On this phone'),
+      );
+      await tester.tap(find.widgetWithText(ChoiceChip, 'On this phone'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Sentence pack 213'));
+      expect(find.text('Sentence pack 213'), findsOneWidget);
+      expect(find.text('Sentence pack 9'), findsNothing);
+      await tester.ensureVisible(find.text('Explore 1 sentences'));
+      await tester.tap(find.text('Explore 1 sentences'));
+      await tester.pumpAndSettle();
+      expect(find.byType(PackLessonsScreen), findsOneWidget);
+      await tester.ensureVisible(find.text('Read this pack'));
+      await tester.tap(find.text('Read this pack'));
+      await tester.pumpAndSettle();
+      expect(find.byType(SentenceReadScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
   testWidgets(
     'A complete five-card session saves each answer and ends gently',
     (tester) async {

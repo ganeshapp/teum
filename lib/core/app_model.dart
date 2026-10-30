@@ -18,6 +18,8 @@ class AppModel extends ChangeNotifier {
   Set<String> saved = {};
   Set<String> practisedSentences = {};
   List<GuidedLesson> guidedLessons = [];
+  List<GuidedLesson>? _indexedLessons;
+  Map<String, GuidedLesson> _lessonIndex = {};
   int target = 5;
   bool romanization = true;
   bool haptics = true;
@@ -246,10 +248,11 @@ class AppModel extends ChangeNotifier {
   }
 
   GuidedLesson? lessonFor(WorkSentence sentence) {
-    for (final lesson in guidedLessons) {
-      if (lesson.key == sentence.key) return lesson;
+    if (!identical(_indexedLessons, guidedLessons)) {
+      _indexedLessons = guidedLessons;
+      _lessonIndex = {for (final l in guidedLessons) l.key: l};
     }
-    return null;
+    return _lessonIndex[sentence.key];
   }
 
   Future<void> toggleSentence(WorkSentence sentence) => toggleSaved(

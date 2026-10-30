@@ -1,18 +1,25 @@
 import 'package:flutter/material.dart';
 import '../core/audio.dart';
+import '../core/app_model.dart';
 import '../core/packs.dart';
 import '../ui/design.dart';
+import 'listen.dart';
 
 Future<bool> openDownloads(
   BuildContext context,
   OfflineAudio audio, {
   String? requestedPack,
+  AppModel? model,
 }) async =>
     await Navigator.push<bool>(
       context,
       MaterialPageRoute(
         builder:
-            (_) => DownloadsScreen(audio: audio, requestedPack: requestedPack),
+            (_) => DownloadsScreen(
+              audio: audio,
+              requestedPack: requestedPack,
+              model: model,
+            ),
       ),
     ) ??
     false;
@@ -20,14 +27,39 @@ Future<bool> openDownloads(
 class DownloadsScreen extends StatefulWidget {
   final OfflineAudio audio;
   final String? requestedPack;
-  const DownloadsScreen({super.key, required this.audio, this.requestedPack});
+  final AppModel? model;
+  const DownloadsScreen({
+    super.key,
+    required this.audio,
+    this.requestedPack,
+    this.model,
+  });
   @override
   State<DownloadsScreen> createState() => _DownloadsScreenState();
 }
 
 class _DownloadsScreenState extends State<DownloadsScreen> {
+  final scroll = ScrollController();
   bool loading = true;
   String loadError = '';
+  String query = '';
+  bool downloadedOnly = false;
+  int page = 0;
+  @override
+  void dispose() {
+    scroll.dispose();
+    super.dispose();
+  }
+
+  void changePage(int value) {
+    setState(() => page = value);
+    scroll.animateTo(
+      0,
+      duration: const Duration(milliseconds: 250),
+      curve: Curves.easeOut,
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -99,13 +131,41 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
         listenable: widget.audio,
         builder: (context, _) {
           final a = widget.audio, store = a.packs;
-          final ordered = [...store.catalog]..sort((x, y) {
-            if (x.id == widget.requestedPack) return -1;
-            if (y.id == widget.requestedPack) return 1;
-            return x.kind.compareTo(y.kind);
-          });
+          final q = query.trim().toLowerCase();
+          final ordered =
+              store.catalog
+                  .where(
+                    (p) =>
+                        (!downloadedOnly ||
+                            store.installed.containsKey(p.id)) &&
+                        (q.isEmpty ||
+                            '${p.id} ${p.title} ${p.description}'
+                                .toLowerCase()
+                                .contains(q) ||
+                            p.lessons.any(
+                              (l) => '${l.sentence.ko} ${l.sentence.en}'
+                                  .toLowerCase()
+                                  .contains(q),
+                            )),
+                  )
+                  .toList()
+                ..sort((x, y) {
+                  if (x.id == y.id) return 0;
+                  if (x.id == widget.requestedPack) return -1;
+                  if (y.id == widget.requestedPack) return 1;
+                  final kind = x.kind.compareTo(y.kind);
+                  return kind != 0 ? kind : x.id.compareTo(y.id);
+                });
+          const pageSize = 8;
+          final pageCount = ((ordered.length + pageSize - 1) ~/ pageSize).clamp(
+            1,
+            10000,
+          );
+          final visiblePage = page.clamp(0, pageCount - 1);
+          final visible = ordered.skip(visiblePage * pageSize).take(pageSize);
           final locked = a.preparing || a.managingStorage;
           return PageBody(
+            controller: scroll,
             children: [
               const PageHeading(
                 'Take a little Korean with you.',
@@ -162,12 +222,6 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                     style: TextStyle(color: muted),
                   ),
                 ),
-              const SectionHeading('Small packs. Plenty to practise.'),
-              for (final pack in ordered)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: _pack(pack, locked),
-                ),
               if (!loading && a.cacheSize > 0) ...[
                 const SectionHeading('A little housekeeping'),
                 Surface(
@@ -207,6 +261,65 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                   ),
                 ),
               ],
+              const SectionHeading('Small packs. Plenty to practise.'),
+              if (store.catalog.length > 3) ...[
+                Text(
+                  '${store.catalog.where((p) => !p.isVoice).length} packs · ${number(store.catalog.fold<int>(0, (n, p) => n + p.lessons.length))} sentence lessons',
+                  style: const TextStyle(color: muted, fontSize: 12),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  onChanged:
+                      (v) => setState(() {
+                        query = v;
+                        page = 0;
+                      }),
+                  decoration: const InputDecoration(
+                    hintText: 'Find a sentence, topic, or pack',
+                    prefixIcon: Icon(Icons.search_rounded),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    ChoiceChip(
+                      label: const Text('All packs'),
+                      selected: !downloadedOnly,
+                      onSelected:
+                          (_) => setState(() {
+                            downloadedOnly = false;
+                            page = 0;
+                          }),
+                    ),
+                    ChoiceChip(
+                      label: const Text('On this phone'),
+                      selected: downloadedOnly,
+                      onSelected:
+                          (_) => setState(() {
+                            downloadedOnly = true;
+                            page = 0;
+                          }),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                if (pageCount > 1) _pages(visiblePage, pageCount),
+              ],
+              if (ordered.isEmpty && !loading)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 20),
+                  child: Text(
+                    'No matching packs. Try another word or show all packs.',
+                    style: TextStyle(color: muted),
+                  ),
+                ),
+              for (final pack in visible)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: _pack(pack, locked),
+                ),
+              if (pageCount > 1) _pages(visiblePage, pageCount),
               const SizedBox(height: 16),
               const Text(
                 'Downloads come from teum-assets on GitHub. No account needed. Internet is used only when you download or check for new packs. Keep Teum open until a download finishes.',
@@ -217,6 +330,32 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
           );
         },
       ),
+    ),
+  );
+
+  Widget _pages(int selected, int count) => Padding(
+    padding: const EdgeInsets.only(bottom: 14),
+    child: Row(
+      children: [
+        IconButton(
+          tooltip: 'Previous packs',
+          onPressed: selected == 0 ? null : () => changePage(selected - 1),
+          icon: const Icon(Icons.chevron_left_rounded),
+        ),
+        Expanded(
+          child: Text(
+            'Page ${selected + 1} of $count',
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: muted),
+          ),
+        ),
+        IconButton(
+          tooltip: 'Next packs',
+          onPressed:
+              selected + 1 >= count ? null : () => changePage(selected + 1),
+          icon: const Icon(Icons.chevron_right_rounded),
+        ),
+      ],
     ),
   );
 
@@ -283,6 +422,25 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
               fontWeight: FontWeight.w600,
             ),
           ),
+          if (!pack.isVoice && widget.model != null) ...[
+            const SizedBox(height: 8),
+            TextButton.icon(
+              onPressed:
+                  () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder:
+                          (_) => PackLessonsScreen(
+                            model: widget.model!,
+                            audio: widget.audio,
+                            pack: pack,
+                          ),
+                    ),
+                  ),
+              icon: const Icon(Icons.menu_book_rounded, size: 20),
+              label: Text('Explore ${pack.lessons.length} sentences'),
+            ),
+          ],
           if (downloading) ...[
             const SizedBox(height: 16),
             LinearProgressIndicator(

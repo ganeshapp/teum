@@ -73,7 +73,12 @@ class PackStore extends ChangeNotifier {
     final cached = File('$root/catalog.json');
     if (await cached.exists()) {
       try {
-        catalog = parsePackCatalog(await cached.readAsString());
+        final newer = parsePackCatalog(await cached.readAsString());
+        final merged = {for (final p in catalog) p.id: p};
+        for (final p in newer) {
+          if ((merged[p.id]?.revision ?? 0) <= p.revision) merged[p.id] = p;
+        }
+        catalog = merged.values.toList();
       } catch (_) {
         /* Bundled catalogue remains usable. */
       }

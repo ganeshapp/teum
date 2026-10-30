@@ -4,6 +4,7 @@ import '../core/audio.dart';
 import '../core/sentences.dart';
 import '../core/packs.dart';
 import 'downloads.dart';
+import 'sentence_reader.dart';
 import '../ui/design.dart';
 
 String audioTime(int ms) =>
@@ -47,7 +48,7 @@ class ListenScreen extends StatelessWidget {
               subtitle: '25 lessons at a time · download & make space',
               icon: Icons.download_for_offline_outlined,
               color: mint,
-              onTap: () => openDownloads(context, audio),
+              onTap: () => openDownloads(context, audio, model: model),
             ),
             const SizedBox(height: 16),
             if (audio.active || audio.preparing || audio.completed) ...[
@@ -93,7 +94,7 @@ class ListenScreen extends StatelessWidget {
                                 context,
                                 model,
                                 audio,
-                                model.guidedLessons
+                                _readyLessons(model, audio)
                                         .where(
                                           (l) =>
                                               !model.practisedSentences
@@ -101,7 +102,7 @@ class ListenScreen extends StatelessWidget {
                                         )
                                         .take(3)
                                         .isNotEmpty
-                                    ? model.guidedLessons
+                                    ? _readyLessons(model, audio)
                                         .where(
                                           (l) =>
                                               !model.practisedSentences
@@ -109,7 +110,10 @@ class ListenScreen extends StatelessWidget {
                                         )
                                         .take(3)
                                         .toList()
-                                    : model.guidedLessons.take(3).toList(),
+                                    : _readyLessons(
+                                      model,
+                                      audio,
+                                    ).take(3).toList(),
                               ),
                       icon: const Icon(Icons.headphones_rounded),
                       label: const Text('Take three sentences'),
@@ -127,27 +131,175 @@ class ListenScreen extends StatelessWidget {
               icon: Icons.tune_rounded,
               onTap: () => showVoiceOptions(context, audio),
             ),
-            const SectionHeading('Or take just one'),
-            ...model.guidedLessons.map(
-              (lesson) => Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: ActionRow(
-                  title: lesson.title,
-                  subtitle: lesson.sentence.ko,
-                  icon:
-                      model.practisedSentences.contains(lesson.key)
-                          ? Icons.check_circle_outline
-                          : Icons.play_arrow_rounded,
-                  color:
-                      model.practisedSentences.contains(lesson.key)
-                          ? mint
-                          : lilac,
-                  onTap: () => openGuided(context, model, audio, [lesson]),
+            const SectionHeading('A few ready to practise'),
+            ..._readyLessons(model, audio)
+                .take(25)
+                .map(
+                  (lesson) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: ActionRow(
+                      title: lesson.title,
+                      subtitle: lesson.sentence.ko,
+                      icon:
+                          model.practisedSentences.contains(lesson.key)
+                              ? Icons.check_circle_outline
+                              : Icons.play_arrow_rounded,
+                      color:
+                          model.practisedSentences.contains(lesson.key)
+                              ? mint
+                              : lilac,
+                      onTap: () => openGuided(context, model, audio, [lesson]),
+                    ),
+                  ),
                 ),
+            if (model.guidedLessons.length > 25) ...[
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: () => openDownloads(context, audio, model: model),
+                icon: const Icon(Icons.library_books_outlined),
+                label: const Text('Browse all sentence packs'),
               ),
-            ),
+            ],
           ],
         ),
+  );
+}
+
+List<GuidedLesson> _readyLessons(AppModel model, OfflineAudio audio) {
+  final downloaded =
+      audio.packs.installed.values
+          .where((p) => !p.isVoice)
+          .expand((p) => p.lessons)
+          .toList();
+  return downloaded.isNotEmpty
+      ? downloaded
+      : model.guidedLessons.take(25).toList();
+}
+
+class PackLessonsScreen extends StatelessWidget {
+  final AppModel model;
+  final OfflineAudio audio;
+  final AssetPack pack;
+  const PackLessonsScreen({
+    super.key,
+    required this.model,
+    required this.audio,
+    required this.pack,
+  });
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      title: Text(pack.title, style: const TextStyle(fontSize: 18)),
+    ),
+    body: SafeArea(
+      child: ListenableBuilder(
+        listenable: Listenable.merge([model, audio.packs]),
+        builder:
+            (context, _) => ListView.builder(
+              padding: const EdgeInsets.fromLTRB(24, 18, 24, 32),
+              itemCount: pack.lessons.length + 1,
+              itemBuilder: (context, i) {
+                if (i == 0) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 20),
+                    child: Surface(
+                      color: mint,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${pack.lessons.length} small steps forward.',
+                            style: const TextStyle(
+                              fontSize: 25,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            pack.description,
+                            style: const TextStyle(color: green, height: 1.6),
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            audio.packs.isInstalled(pack)
+                                ? 'Ready offline · ${storageSize(pack.installedBytes)}'
+                                : '${storageSize(pack.downloadBytes)} to take this pack offline',
+                            style: const TextStyle(color: green),
+                          ),
+                          const SizedBox(height: 16),
+                          FilledButton.icon(
+                            onPressed:
+                                () => openGuided(
+                                  context,
+                                  model,
+                                  audio,
+                                  pack.lessons
+                                          .where(
+                                            (l) =>
+                                                !model.practisedSentences
+                                                    .contains(l.key),
+                                          )
+                                          .take(3)
+                                          .isNotEmpty
+                                      ? pack.lessons
+                                          .where(
+                                            (l) =>
+                                                !model.practisedSentences
+                                                    .contains(l.key),
+                                          )
+                                          .take(3)
+                                          .toList()
+                                      : pack.lessons.take(3).toList(),
+                                ),
+                            icon: const Icon(Icons.headphones_rounded),
+                            label: const Text('Take three sentences'),
+                          ),
+                          const SizedBox(height: 8),
+                          TextButton.icon(
+                            onPressed:
+                                () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder:
+                                        (_) => SentenceReadScreen(
+                                          model: model,
+                                          audio: audio,
+                                          sentences:
+                                              pack.lessons
+                                                  .map((l) => l.sentence)
+                                                  .toList(),
+                                        ),
+                                  ),
+                                ),
+                            icon: const Icon(Icons.menu_book_rounded),
+                            label: const Text('Read this pack'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }
+                final lesson = pack.lessons[i - 1];
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: ActionRow(
+                    title: lesson.title,
+                    subtitle: lesson.sentence.ko,
+                    color:
+                        model.practisedSentences.contains(lesson.key)
+                            ? mint
+                            : Colors.white,
+                    icon:
+                        model.practisedSentences.contains(lesson.key)
+                            ? Icons.check_circle_outline
+                            : Icons.play_arrow_rounded,
+                    onTap: () => openGuided(context, model, audio, [lesson]),
+                  ),
+                );
+              },
+            ),
+      ),
+    ),
   );
 }
 
@@ -743,6 +895,23 @@ void showVoiceOptions(BuildContext context, OfflineAudio audio) {
                               },
                             ),
                         ],
+                      ),
+                      SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text('Spoken coaching'),
+                        subtitle: const Text(
+                          'Extra spoken instructions. Off keeps the pauses and on-screen cues.',
+                        ),
+                        value: audio.spokenGuidance,
+                        onChanged: (v) async {
+                          try {
+                            await audio.setSpokenGuidance(v);
+                          } catch (_) {
+                            if (ctx.mounted) {
+                              toast(ctx, 'Couldn’t save that setting.');
+                            }
+                          }
+                        },
                       ),
                       SwitchListTile(
                         contentPadding: EdgeInsets.zero,

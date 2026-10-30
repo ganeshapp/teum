@@ -79,7 +79,8 @@ class AssetPack {
 
 List<AssetPack> parsePackCatalog(String text) {
   final json = jsonDecode(text) as Map;
-  if (json['schema'] != 1 || json['voiceRevision'] != 'supertonic3-v1') {
+  if (![1, 2].contains(json['schema']) ||
+      json['voiceRevision'] != 'supertonic3-v1') {
     throw const FormatException('Update Teum to use this catalogue.');
   }
   final packs =

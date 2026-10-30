@@ -66,7 +66,7 @@ class _SentenceLibraryScreenState extends State<SentenceLibraryScreen> {
     };
     final pool =
         section == 0
-            ? m.guidedLessons.map((l) => l.sentence)
+            ? m.guidedLessons.where((l) => l.curated).map((l) => l.sentence)
             : section == 2
             ? all.values.where((s) => m.saved.contains(s.key))
             : m.dataset.sentences.where((s) => !short || s.short);
@@ -133,7 +133,7 @@ class _SentenceLibraryScreenState extends State<SentenceLibraryScreen> {
                 const SizedBox(height: 12),
                 Text(
                   section == 0
-                      ? '25 gentle starting points · with guided audio'
+                      ? '${m.guidedLessons.where((l) => l.curated).length} gentle starting points · with guided audio'
                       : '${number(filtered.length)} sentences',
                   style: const TextStyle(color: muted, fontSize: 12),
                 ),

@@ -24,7 +24,8 @@ class OfflineAudio extends ChangeNotifier {
       active = false,
       preparing = false,
       completed = false,
-      extraTime = false;
+      extraTime = false,
+      spokenGuidance = false;
   int index = 0, count = 0, positionMs = 0, durationMs = 0, remainingMs = 0;
   int speaker = 0;
   double rate = .9, preparation = 0;
@@ -49,6 +50,7 @@ class OfflineAudio extends ChangeNotifier {
       speaker = prefs.getInt('teum.voice') ?? 0;
       rate = prefs.getDouble('teum.speed') ?? .9;
       extraTime = prefs.getBool('teum.extraTime') ?? false;
+      spokenGuidance = prefs.getBool('teum.spokenGuidance') ?? false;
       await _worker.initialize();
       if (!packs.hasVoice) {
         speaker = 0;
@@ -177,7 +179,11 @@ class OfflineAudio extends ChangeNotifier {
       if (generation != _generation || _disposed) return;
       await command('stop');
       final selectedSpeaker = speaker, selectedRate = rate;
-      final steps = buildGuidedSteps(lessons, extraTime: extraTime);
+      final steps = buildGuidedSteps(
+        lessons,
+        extraTime: extraTime,
+        spokenGuidance: spokenGuidance,
+      );
       _worker.requireClips([
         for (final step in steps)
           {
@@ -280,6 +286,15 @@ class OfflineAudio extends ChangeNotifier {
     extraTime = value;
     await (await SharedPreferences.getInstance()).setBool(
       'teum.extraTime',
+      value,
+    );
+    _notify();
+  }
+
+  Future<void> setSpokenGuidance(bool value) async {
+    spokenGuidance = value;
+    await (await SharedPreferences.getInstance()).setBool(
+      'teum.spokenGuidance',
       value,
     );
     _notify();

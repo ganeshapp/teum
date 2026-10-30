@@ -8,7 +8,7 @@ void main(List<String> args) {
     File('assets/data/guided_lessons.json').readAsStringSync(),
   );
   final jobs = <String, LessonStep>{};
-  for (final s in buildGuidedSteps(lessons)) {
+  for (final s in buildGuidedSteps(lessons, spokenGuidance: true)) {
     jobs[clipKey(s.text, s.language, 0, s.language == 'en' ? 1 : .9)] = s;
   }
   Directory('assets/audio').createSync(recursive: true);

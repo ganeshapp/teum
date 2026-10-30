@@ -48,6 +48,7 @@ class GuidedLesson {
     topic: j['topic'],
     chunks: (j['chunks'] as List).map((c) => LessonChunk.fromJson(c)).toList(),
     words: (j['words'] as List).map((c) => LessonChunk.fromJson(c)).toList(),
+    curated: j['curated'] != false,
   );
   static List<GuidedLesson> parse(String text) =>
       ((jsonDecode(text) as Map)['lessons'] as List)
@@ -111,13 +112,15 @@ class LessonStep {
 int responsePause(String korean, {bool extraTime = false}) {
   final syllables =
       korean.runes.where((r) => r >= 0xac00 && r <= 0xd7a3).length;
-  final seconds = (2.5 + syllables / 4.0).clamp(4.0, 14.0);
+  final latinWords = RegExp(r'[a-zA-Z]+').allMatches(korean).length;
+  final seconds = (2.5 + syllables / 4.0 + latinWords / 2.5).clamp(4.0, 90.0);
   return (seconds * (extraTime ? 1.6 : 1.0) * 1000).round();
 }
 
 List<LessonStep> buildGuidedSteps(
   List<GuidedLesson> lessons, {
   bool extraTime = false,
+  bool spokenGuidance = false,
 }) {
   final result = <LessonStep>[];
   for (final lesson in lessons) {
@@ -157,13 +160,17 @@ List<LessonStep> buildGuidedSteps(
         repeat: repeat,
       ),
     );
-    english('Listen to the whole sentence.', 'Listen first');
+    if (spokenGuidance) {
+      english('Listen to the whole sentence.', 'Listen first');
+    }
     korean(s.ko, s.en, 'The whole sentence', repeat: false);
     english(s.en, 'What it means', pause: 1200);
-    english(
-      'Let’s take it in small pieces. Listen, then repeat.',
-      'Build it together',
-    );
+    if (spokenGuidance) {
+      english(
+        'Let’s take it in small pieces. Listen, then repeat.',
+        'Build it together',
+      );
+    }
     for (final word in lesson.words.take(3)) {
       english(word.en, 'A useful word', target: word.ko);
       korean(word.ko, word.en, 'Say this word');
@@ -176,7 +183,9 @@ List<LessonStep> buildGuidedSteps(
       korean(chunk.ko, chunk.en, 'Say this part');
     }
     if (lesson.chunks.length > 1) {
-      english('Now put the pieces together.', 'Build the sentence');
+      if (spokenGuidance) {
+        english('Now put the pieces together.', 'Build the sentence');
+      }
       for (
         var count = math.min(2, lesson.chunks.length);
         count < lesson.chunks.length;
@@ -191,24 +200,26 @@ List<LessonStep> buildGuidedSteps(
     }
     korean(s.ko, s.en, 'The whole sentence');
     english(
-      'Now try it yourself. ${s.en}',
+      spokenGuidance ? 'Now try it yourself. ${s.en}' : s.en,
       'Your turn from English',
       pause: responsePause(s.ko, extraTime: extraTime) + 2000,
       recall: true,
     );
     korean(s.ko, s.en, 'Listen and compare');
-    english(
-      'Good. Let that settle for a moment.',
-      'A little breathing room',
-      pause: 1800,
-    );
+    if (spokenGuidance) {
+      english(
+        'Good. Let that settle for a moment.',
+        'A little breathing room',
+        pause: 1800,
+      );
+    }
   }
   if (lessons.length > 1) {
     for (final lesson in lessons) {
       final s = lesson.sentence;
       result.add(
         LessonStep(
-          text: 'One more time, from memory. ${s.en}',
+          text: spokenGuidance ? 'One more time, from memory. ${s.en}' : s.en,
           language: 'en',
           label: 'A little later: recall',
           english: s.en,

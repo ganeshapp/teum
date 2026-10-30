@@ -302,7 +302,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           subtitle: 'Download lessons · manage space on this phone',
           icon: Icons.download_for_offline_outlined,
           color: mint,
-          onTap: () => openDownloads(context, widget.audio),
+          onTap:
+              () => openDownloads(context, widget.audio, model: widget.model),
         ),
         const SizedBox(height: 10),
         ActionRow(
@@ -342,7 +343,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               () => showLicensePage(
                 context: context,
                 applicationName: 'Teum',
-                applicationVersion: '1.2.0',
+                applicationVersion: '1.3.0',
               ),
           child: const Text(
             'Open-source licenses',
@@ -352,7 +353,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         const SizedBox(height: 28),
         const Center(
           child: Text(
-            '틈 · TEUM\nA little space for workplace Korean.\nVersion 1.2.0',
+            '틈 · TEUM\nA little space for workplace Korean.\nVersion 1.3.0',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: muted,

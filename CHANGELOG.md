@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0 — 2026-10-31
+
+- Make spoken coaching optional and off by default. Keep the sentence, meaning, useful vocabulary, repetition chunks, pauses, and recall without repeating “listen,” “repeat,” or “let that settle” instructions.
+- Add pack search across Korean and English sentence text, an **On this phone** filter, and paging for a growing audio library.
+- Explore a pack's sentences before downloading, read the whole pack with swipe navigation and word help, or start a three-sentence listening session.
+- Keep the Listen screen focused on downloaded lessons and limit its quick list so a large catalogue stays usable.
+- Preserve newer bundled packs when an older catalogue was saved on the phone. Add support for the expanded catalogue format.
+- Give long sentences enough response time and keep the original 25 authored lessons in the Reader's **Start here** collection.
+
+The APK is released ahead of the full audio batch. New sentence packs will appear through **Your audio shelf → refresh** as they are completed; no further APK update is needed for each pack.
+
 ## 1.2.0 — 2026-10-31
 
 - Move lesson audio and the voice model out of the APK into optional ZIP downloads hosted in the public `teum-assets` repository. Audio downloads need no account.

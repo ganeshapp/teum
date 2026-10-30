@@ -27,9 +27,9 @@ String clipKey(String text, String language, int speaker, double speed) =>
 /// Own this object in a worker isolate. No system speech engine or network calls.
 class NeuralVoice {
   final sherpa.OfflineTts tts;
-  NeuralVoice(String directory, {String? library})
-    : tts = _load(directory, library);
-  static sherpa.OfflineTts _load(String d, String? library) {
+  NeuralVoice(String directory, {String? library, int numThreads = 2})
+    : tts = _load(directory, library, numThreads);
+  static sherpa.OfflineTts _load(String d, String? library, int numThreads) {
     sherpa.initBindings(library);
     return sherpa.OfflineTts(
       sherpa.OfflineTtsConfig(
@@ -43,7 +43,7 @@ class NeuralVoice {
             unicodeIndexer: '$d/unicode_indexer.bin',
             voiceStyle: '$d/voice.bin',
           ),
-          numThreads: 2,
+          numThreads: numThreads,
           debug: false,
           provider: 'cpu',
         ),

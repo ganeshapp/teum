@@ -191,6 +191,29 @@ void main() {
   );
 
   test(
+    'An old cached catalogue cannot hide packs bundled with an app update',
+    () async {
+      final root = Directory('${dir.path}/packs')..createSync();
+      File('${root.path}/catalog.json').writeAsStringSync(catalog(packJson()));
+      final packs = PackStore(
+        directoryProvider: () async => dir,
+        catalogProvider:
+            () async => jsonEncode({
+              ...actual,
+              'schema': 2,
+              'packs': [
+                packJson(),
+                {...packJson(), 'id': 'work-002'},
+              ],
+            }),
+      );
+      addTearDown(packs.dispose);
+      await packs.initialize();
+      expect(packs.catalog.map((p) => p.id), ['work-001', 'work-002']);
+    },
+  );
+
+  test(
     'Catalogue rejects unsafe paths, wrong origin, and incompatible schema',
     () {
       expect(
@@ -208,7 +231,7 @@ void main() {
         throwsFormatException,
       );
       expect(
-        () => parsePackCatalog(jsonEncode({...actual, 'schema': 2})),
+        () => parsePackCatalog(jsonEncode({...actual, 'schema': 99})),
         throwsFormatException,
       );
     },

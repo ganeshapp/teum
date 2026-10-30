@@ -152,7 +152,8 @@ void main() {
   test(
     'Guided teaching includes whole, meaning, repeat ladder and blind recall',
     () {
-      final l = lessons[1], steps = buildGuidedSteps([lessons[1]]);
+      final l = lessons[1],
+          steps = buildGuidedSteps([lessons[1]], spokenGuidance: true);
       expect(steps[1].text, l.sentence.ko);
       expect(steps[2].text, l.sentence.en);
       expect(steps[2].english, l.sentence.en);
@@ -186,6 +187,34 @@ void main() {
     expect(explainWord('자료를', dataset, lesson: l).meaning, isNotEmpty);
     expect(explainWord('뾰쀼쮸', dataset).note, contains('No reliable'));
   });
+  test(
+    'Regular practice omits spoken fillers while preserving meaning, repeats and recall',
+    () {
+      final steps = buildGuidedSteps(lessons.take(3).toList());
+      expect(steps.first.text, lessons.first.sentence.ko);
+      expect(steps[1].text, lessons.first.sentence.en);
+      expect(
+        steps.any(
+          (s) =>
+              s.text == 'Good. Let that settle for a moment.' ||
+              s.text == 'Listen to the whole sentence.' ||
+              s.text.startsWith('Now try it yourself.') ||
+              s.text.startsWith('One more time, from memory.'),
+        ),
+        false,
+      );
+      expect(steps.where((s) => s.recall).length, 6);
+      expect(
+        steps
+            .where((s) => s.recall)
+            .every((s) => s.korean.isEmpty && s.pauseMs >= 6000),
+        true,
+      );
+      expect(steps.any((s) => s.label == 'Say this part'), true);
+      expect(steps.any((s) => s.label == 'A little more'), true);
+      expect(responsePause(List.filled(120, '한').join()), greaterThan(14000));
+    },
+  );
   test(
     'Continuous track preserves speech, real response silence, and seek markers',
     () {
