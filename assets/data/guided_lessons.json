@@ -1,0 +1,881 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "ko": "대시보드 전달 드립니다",
+      "en": "I am sending you the dashboard.",
+      "title": "Send a dashboard",
+      "topic": "Sharing",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "대시보드",
+          "en": "the dashboard"
+        },
+        {
+          "ko": "전달 드립니다",
+          "en": "I am sending you"
+        }
+      ],
+      "words": [
+        {
+          "ko": "대시보드",
+          "en": "dashboard",
+          "note": "A familiar English loanword."
+        },
+        {
+          "ko": "전달",
+          "en": "sending; passing along",
+          "note": "전달 드립니다 is a polite way to say you are sending something."
+        }
+      ]
+    },
+    {
+      "ko": "내일 오전까지 자료를 보내드리겠습니다.",
+      "en": "I’ll send you the materials by tomorrow morning.",
+      "title": "By tomorrow morning",
+      "topic": "Sharing",
+      "source": "practice",
+      "chunks": [
+        {
+          "ko": "내일 오전까지",
+          "en": "by tomorrow morning"
+        },
+        {
+          "ko": "자료를",
+          "en": "the materials"
+        },
+        {
+          "ko": "보내드리겠습니다.",
+          "en": "I will send you"
+        }
+      ],
+      "words": [
+        {
+          "ko": "내일",
+          "en": "tomorrow",
+          "note": "A useful time word."
+        },
+        {
+          "ko": "오전까지",
+          "en": "by the morning",
+          "note": "오전 means morning; 까지 marks the deadline here."
+        },
+        {
+          "ko": "자료를",
+          "en": "the materials / data",
+          "note": "자료 means materials or data; 를 marks the object."
+        },
+        {
+          "ko": "보내드리겠습니다",
+          "en": "I will send you",
+          "note": "A respectful promise to send something. The base verb is 보내다."
+        }
+      ]
+    },
+    {
+      "ko": "작업 완료되면 말씀드리겠습니다",
+      "en": "I will let you know once the work is done.",
+      "title": "When the work is done",
+      "topic": "Updates",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "작업",
+          "en": "the work"
+        },
+        {
+          "ko": "완료되면",
+          "en": "once it is completed"
+        },
+        {
+          "ko": "말씀드리겠습니다",
+          "en": "I will let you know"
+        }
+      ],
+      "words": [
+        {
+          "ko": "작업",
+          "en": "work; task",
+          "note": "The task you are working on."
+        },
+        {
+          "ko": "완료되면",
+          "en": "once it is completed",
+          "note": "완료 means completion. 되면 adds “when it becomes / is done”."
+        },
+        {
+          "ko": "말씀드리겠습니다",
+          "en": "I will let you know",
+          "note": "A respectful way to say you will tell someone."
+        }
+      ]
+    },
+    {
+      "ko": "분석이 좀 시간이 걸려요",
+      "en": "The analysis takes a little while.",
+      "title": "It takes a little time",
+      "topic": "Updates",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "분석이",
+          "en": "the analysis"
+        },
+        {
+          "ko": "좀",
+          "en": "a little"
+        },
+        {
+          "ko": "시간이 걸려요",
+          "en": "takes time"
+        }
+      ],
+      "words": [
+        {
+          "ko": "분석",
+          "en": "analysis",
+          "note": "이 marks 분석 as the subject here."
+        },
+        {
+          "ko": "좀",
+          "en": "a little",
+          "note": "Often also softens what you are saying."
+        },
+        {
+          "ko": "시간이 걸려요",
+          "en": "it takes time",
+          "note": "걸리다 can mean “to take” when talking about time."
+        }
+      ]
+    },
+    {
+      "ko": "친절한 도움 감사드립니다",
+      "en": "Thank you for your kind help.",
+      "title": "Thank someone for their help",
+      "topic": "Everyday",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "친절한 도움",
+          "en": "your kind help"
+        },
+        {
+          "ko": "감사드립니다",
+          "en": "thank you"
+        }
+      ],
+      "words": [
+        {
+          "ko": "친절한",
+          "en": "kind",
+          "note": "친절하다 describes being kind."
+        },
+        {
+          "ko": "도움",
+          "en": "help",
+          "note": "Related to 돕다, “to help”."
+        },
+        {
+          "ko": "감사드립니다",
+          "en": "thank you",
+          "note": "A respectful workplace expression of thanks."
+        }
+      ]
+    },
+    {
+      "ko": "최대한 빨리 연락드리겠습니다",
+      "en": "I will contact you as soon as possible.",
+      "title": "Get back to someone",
+      "topic": "Updates",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "최대한",
+          "en": "as much as possible"
+        },
+        {
+          "ko": "빨리",
+          "en": "quickly"
+        },
+        {
+          "ko": "연락드리겠습니다",
+          "en": "I will contact you"
+        }
+      ],
+      "words": [
+        {
+          "ko": "최대한 빨리",
+          "en": "as soon as possible",
+          "note": "These words form a useful phrase together."
+        },
+        {
+          "ko": "연락",
+          "en": "contact",
+          "note": "연락드리겠습니다 politely promises future contact."
+        }
+      ]
+    },
+    {
+      "ko": "아 이거 수정해보겠습니다",
+      "en": "Ah, I'll fix this",
+      "title": "Fix something",
+      "topic": "Updates",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "아",
+          "en": "ah"
+        },
+        {
+          "ko": "이거",
+          "en": "this"
+        },
+        {
+          "ko": "수정해보겠습니다",
+          "en": "I'll try fixing it"
+        }
+      ],
+      "words": [
+        {
+          "ko": "이거",
+          "en": "this",
+          "note": "Conversational form of 이것."
+        },
+        {
+          "ko": "수정",
+          "en": "correction; modification",
+          "note": "해보겠습니다 means “I will try doing it”."
+        }
+      ]
+    },
+    {
+      "ko": "늦은 시간 감사합니다",
+      "en": "Thank you, even though it's late.",
+      "title": "Thanks, even this late",
+      "topic": "Everyday",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "늦은 시간",
+          "en": "this late hour"
+        },
+        {
+          "ko": "감사합니다",
+          "en": "thank you"
+        }
+      ],
+      "words": [
+        {
+          "ko": "늦은",
+          "en": "late",
+          "note": "늦다 describes being late."
+        },
+        {
+          "ko": "시간",
+          "en": "time",
+          "note": "늦은 시간 means “a late hour”."
+        }
+      ]
+    },
+    {
+      "ko": "삭제 완료 하였습니다",
+      "en": "Deletion is complete.",
+      "title": "Confirm completion",
+      "topic": "Updates",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "삭제",
+          "en": "deletion"
+        },
+        {
+          "ko": "완료 하였습니다",
+          "en": "has been completed"
+        }
+      ],
+      "words": [
+        {
+          "ko": "삭제",
+          "en": "deletion",
+          "note": "Used for removing a file, record or entry."
+        },
+        {
+          "ko": "완료",
+          "en": "completion",
+          "note": "하였습니다 is a formal past-tense form of 하다, “to do”."
+        }
+      ]
+    },
+    {
+      "ko": "서비스 코드는 그대로입니다",
+      "en": "The service code stays the same.",
+      "title": "Something stays the same",
+      "topic": "Updates",
+      "source": "drive-deck",
+      "chunks": [
+        {
+          "ko": "서비스 코드는",
+          "en": "the service code"
+        },
+        {
+          "ko": "그대로입니다",
+          "en": "stays as it is"
+        }
+      ],
+      "words": [
+        {
+          "ko": "코드는",
+          "en": "as for the code",
+          "note": "코드 is “code”; 는 marks the topic."
+        },
+        {
+          "ko": "그대로입니다",
+          "en": "it remains as it is",
+          "note": "그대로 means “unchanged / as it is”."
+        }
+      ]
+    },
+    {
+      "ko": "해당 미팅은 영어로 진행됩니다",
+      "en": "This meeting will be held in English.",
+      "title": "A meeting in English",
+      "topic": "Meetings",
+      "source": "gmail",
+      "chunks": [
+        {
+          "ko": "해당 미팅은",
+          "en": "this meeting"
+        },
+        {
+          "ko": "영어로",
+          "en": "in English"
+        },
+        {
+          "ko": "진행됩니다",
+          "en": "will be held"
+        }
+      ],
+      "words": [
+        {
+          "ko": "미팅은",
+          "en": "as for the meeting",
+          "note": "미팅 is a loanword; 은 marks the topic."
+        },
+        {
+          "ko": "영어로",
+          "en": "in English",
+          "note": "영어 means English; 로 indicates the language here."
+        },
+        {
+          "ko": "진행됩니다",
+          "en": "is conducted; will be held",
+          "note": "A common formal expression for how an event is run."
+        }
+      ]
+    },
+    {
+      "ko": "위의 문의 확인 부탁 드립니다",
+      "en": "Please check the inquiry above.",
+      "title": "Ask someone to check",
+      "topic": "Requests",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "위의 문의",
+          "en": "the inquiry above"
+        },
+        {
+          "ko": "확인",
+          "en": "checking"
+        },
+        {
+          "ko": "부탁 드립니다",
+          "en": "I ask you, politely"
+        }
+      ],
+      "words": [
+        {
+          "ko": "위의",
+          "en": "above",
+          "note": "의 connects 위, “above”, to the following noun."
+        },
+        {
+          "ko": "문의",
+          "en": "inquiry; question",
+          "note": "A common word in work messages."
+        },
+        {
+          "ko": "확인 부탁 드립니다",
+          "en": "please check",
+          "note": "A useful request phrase. The export uses spaces in 드립니다."
+        }
+      ]
+    },
+    {
+      "ko": "안녕하세요 문서번호 전달드립니다.",
+      "en": "Hello, I'm sending the document number.",
+      "title": "Send a document number",
+      "topic": "Sharing",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "안녕하세요",
+          "en": "hello"
+        },
+        {
+          "ko": "문서번호",
+          "en": "the document number"
+        },
+        {
+          "ko": "전달드립니다.",
+          "en": "I am sending you"
+        }
+      ],
+      "words": [
+        {
+          "ko": "문서",
+          "en": "document",
+          "note": "문서번호 combines “document” and “number”."
+        },
+        {
+          "ko": "번호",
+          "en": "number",
+          "note": "Used for identifiers, phone numbers and document numbers."
+        },
+        {
+          "ko": "전달드립니다",
+          "en": "I am sending you",
+          "note": "The same polite phrase as 전달 드립니다, written together."
+        }
+      ]
+    },
+    {
+      "ko": "첨부 하여 전달 드립니다",
+      "en": "I am sending it attached.",
+      "title": "Send an attachment",
+      "topic": "Sharing",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "첨부 하여",
+          "en": "having attached it"
+        },
+        {
+          "ko": "전달 드립니다",
+          "en": "I am sending you"
+        }
+      ],
+      "words": [
+        {
+          "ko": "첨부",
+          "en": "attachment; attaching",
+          "note": "Common in emails with an attached file."
+        },
+        {
+          "ko": "하여",
+          "en": "by doing; and then",
+          "note": "A formal connective form of 하다, “to do”."
+        }
+      ]
+    },
+    {
+      "ko": "문의 주신 사항 답변드립니다.",
+      "en": "Here is my answer to the matters you inquired about.",
+      "title": "Reply to an inquiry",
+      "topic": "Requests",
+      "source": "gmail",
+      "chunks": [
+        {
+          "ko": "문의 주신 사항",
+          "en": "the matters you asked about"
+        },
+        {
+          "ko": "답변드립니다.",
+          "en": "I am replying"
+        }
+      ],
+      "words": [
+        {
+          "ko": "문의 주신",
+          "en": "that you asked about",
+          "note": "주신 politely refers to the other person making the inquiry."
+        },
+        {
+          "ko": "사항",
+          "en": "matter; item",
+          "note": "A general workplace word for a point or matter."
+        },
+        {
+          "ko": "답변",
+          "en": "answer; response",
+          "note": "답변드립니다 is a polite way to introduce your reply."
+        }
+      ]
+    },
+    {
+      "ko": "이 쿼리에 대한 접근 권한 부탁드립니다",
+      "en": "Please grant me access to this query.",
+      "title": "Ask for access",
+      "topic": "Requests",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "이 쿼리에 대한",
+          "en": "for this query"
+        },
+        {
+          "ko": "접근 권한",
+          "en": "access permission"
+        },
+        {
+          "ko": "부탁드립니다",
+          "en": "please grant me"
+        }
+      ],
+      "words": [
+        {
+          "ko": "쿼리",
+          "en": "query",
+          "note": "A familiar data / database loanword."
+        },
+        {
+          "ko": "에 대한",
+          "en": "about; regarding; for",
+          "note": "Connects a noun to the thing it concerns."
+        },
+        {
+          "ko": "접근 권한",
+          "en": "access permission",
+          "note": "접근 means access; 권한 means permission or authority."
+        }
+      ]
+    },
+    {
+      "ko": "해당 오류 해결 방법 확인 부탁드립니다",
+      "en": "Please check how to resolve this error.",
+      "title": "Ask how to resolve an error",
+      "topic": "Requests",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "해당 오류",
+          "en": "this error"
+        },
+        {
+          "ko": "해결 방법",
+          "en": "how to resolve it"
+        },
+        {
+          "ko": "확인 부탁드립니다",
+          "en": "please check"
+        }
+      ],
+      "words": [
+        {
+          "ko": "오류",
+          "en": "error",
+          "note": "Used for system, data or process errors."
+        },
+        {
+          "ko": "해결",
+          "en": "resolution; solving",
+          "note": "해결 방법 is a method of resolving something."
+        },
+        {
+          "ko": "방법",
+          "en": "method; way",
+          "note": "A building-block word in instructions and questions."
+        }
+      ]
+    },
+    {
+      "ko": "한 번에 하나씩 적용해 주세요",
+      "en": "Please apply them one at a time.",
+      "title": "One at a time",
+      "topic": "Requests",
+      "source": "drive-deck",
+      "chunks": [
+        {
+          "ko": "한 번에",
+          "en": "at a time"
+        },
+        {
+          "ko": "하나씩",
+          "en": "one each"
+        },
+        {
+          "ko": "적용해 주세요",
+          "en": "please apply it"
+        }
+      ],
+      "words": [
+        {
+          "ko": "한 번에",
+          "en": "at one time",
+          "note": "한 is “one”; 번 counts occasions; 에 indicates the time."
+        },
+        {
+          "ko": "하나씩",
+          "en": "one at a time",
+          "note": "씩 distributes a quantity: one each."
+        },
+        {
+          "ko": "적용해 주세요",
+          "en": "please apply it",
+          "note": "적용 means application; 해 주세요 makes a polite request."
+        }
+      ]
+    },
+    {
+      "ko": "어느 테이블에서 변경되었나요",
+      "en": "In which table was it changed?",
+      "title": "Which table changed?",
+      "topic": "Data",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "어느 테이블에서",
+          "en": "in which table"
+        },
+        {
+          "ko": "변경되었나요",
+          "en": "was it changed?"
+        }
+      ],
+      "words": [
+        {
+          "ko": "어느",
+          "en": "which",
+          "note": "Asks which one among alternatives."
+        },
+        {
+          "ko": "테이블에서",
+          "en": "in the table",
+          "note": "테이블 means table; 에서 marks the place of an action."
+        },
+        {
+          "ko": "변경되었나요",
+          "en": "was it changed?",
+          "note": "변경 means change. 되었나요 asks politely about a past change."
+        }
+      ]
+    },
+    {
+      "ko": "수익은 모든 지원금을 포함한 추정액입니다.",
+      "en": "Revenue is an estimate that includes all subsidies.",
+      "title": "Understand an estimate",
+      "topic": "Finance",
+      "source": "gmail",
+      "chunks": [
+        {
+          "ko": "수익은",
+          "en": "as for revenue"
+        },
+        {
+          "ko": "모든 지원금을 포함한",
+          "en": "including all subsidies"
+        },
+        {
+          "ko": "추정액입니다.",
+          "en": "it is an estimate"
+        }
+      ],
+      "words": [
+        {
+          "ko": "수익",
+          "en": "revenue; earnings",
+          "note": "은 marks the topic in this sentence."
+        },
+        {
+          "ko": "지원금",
+          "en": "subsidy; financial support",
+          "note": "모든 means all; 을 marks the object."
+        },
+        {
+          "ko": "추정액",
+          "en": "estimated amount",
+          "note": "추정 is estimation; 액 is an amount of money."
+        }
+      ]
+    },
+    {
+      "ko": "불필요한 비용을 줄인다",
+      "en": "Reduce unnecessary costs.",
+      "title": "Reduce costs",
+      "topic": "Finance",
+      "source": "drive-deck",
+      "chunks": [
+        {
+          "ko": "불필요한 비용을",
+          "en": "unnecessary costs"
+        },
+        {
+          "ko": "줄인다",
+          "en": "reduce"
+        }
+      ],
+      "words": [
+        {
+          "ko": "불필요한",
+          "en": "unnecessary",
+          "note": "불필요하다 means “to be unnecessary”."
+        },
+        {
+          "ko": "비용",
+          "en": "cost; expense",
+          "note": "을 marks the thing being reduced."
+        },
+        {
+          "ko": "줄인다",
+          "en": "reduce",
+          "note": "Plain written form of 줄이다, suitable for notes and plans; not a polite request."
+        }
+      ]
+    },
+    {
+      "ko": "확인 후 발급하여 전달 드리겠습니다",
+      "en": "After checking, I will issue it and send it to you.",
+      "title": "Check, then send",
+      "topic": "Sharing",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "확인 후",
+          "en": "after checking"
+        },
+        {
+          "ko": "발급하여",
+          "en": "issue it and"
+        },
+        {
+          "ko": "전달 드리겠습니다",
+          "en": "I will send it to you"
+        }
+      ],
+      "words": [
+        {
+          "ko": "후",
+          "en": "after",
+          "note": "Follows an action noun: 확인 후, “after checking”."
+        },
+        {
+          "ko": "발급",
+          "en": "issuing",
+          "note": "Used for issuing documents or certificates."
+        },
+        {
+          "ko": "드리겠습니다",
+          "en": "I will do it for you",
+          "note": "A respectful ending used in promises and offers."
+        }
+      ]
+    },
+    {
+      "ko": "의견 주시면 좋을 것 같습니다",
+      "en": "It would be good to get your opinions.",
+      "title": "Ask for opinions",
+      "topic": "Meetings",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "의견 주시면",
+          "en": "if you give your opinions"
+        },
+        {
+          "ko": "좋을 것 같습니다",
+          "en": "I think that would be good"
+        }
+      ],
+      "words": [
+        {
+          "ko": "의견",
+          "en": "opinion; view",
+          "note": "Useful in meetings and feedback requests."
+        },
+        {
+          "ko": "주시면",
+          "en": "if you give",
+          "note": "A polite conditional form of 주다."
+        },
+        {
+          "ko": "것 같습니다",
+          "en": "it seems; I think",
+          "note": "Softens an opinion or suggestion."
+        }
+      ]
+    },
+    {
+      "ko": "이슈 상품 리스트 혹시 공유 가능하실까요?",
+      "en": "Could you possibly share the list of issue products?",
+      "title": "Ask for a list",
+      "topic": "Requests",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "이슈 상품 리스트",
+          "en": "the list of issue products"
+        },
+        {
+          "ko": "혹시",
+          "en": "by any chance"
+        },
+        {
+          "ko": "공유 가능하실까요?",
+          "en": "could you share it?"
+        }
+      ],
+      "words": [
+        {
+          "ko": "상품",
+          "en": "product; merchandise",
+          "note": "A common word throughout your work."
+        },
+        {
+          "ko": "혹시",
+          "en": "by any chance",
+          "note": "Makes a request less direct."
+        },
+        {
+          "ko": "공유 가능하실까요",
+          "en": "would it be possible for you to share?",
+          "note": "공유 means sharing; 가능 means possibility."
+        }
+      ]
+    },
+    {
+      "ko": "제가 잘못 이해한 부분이 있다면 말씀 부탁드립니다",
+      "en": "If there is anything I misunderstood, please tell me",
+      "title": "Check your understanding",
+      "topic": "Meetings",
+      "source": "slack-channel",
+      "chunks": [
+        {
+          "ko": "제가 잘못 이해한 부분이 있다면",
+          "en": "if there is anything I misunderstood"
+        },
+        {
+          "ko": "말씀 부탁드립니다",
+          "en": "please tell me"
+        }
+      ],
+      "words": [
+        {
+          "ko": "제가",
+          "en": "I",
+          "note": "The humble form 저 with subject marker 가."
+        },
+        {
+          "ko": "잘못 이해한",
+          "en": "misunderstood",
+          "note": "잘못 means wrongly; 이해 means understanding."
+        },
+        {
+          "ko": "있다면",
+          "en": "if there is",
+          "note": "A conditional form of 있다."
+        }
+      ]
+    }
+  ]
+}

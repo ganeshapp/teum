@@ -1,0 +1,282 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:teum/core/app_model.dart';
+import 'package:teum/core/audio.dart';
+import 'package:teum/core/models.dart';
+import 'package:teum/core/sentences.dart';
+import 'package:teum/screens/sentence_reader.dart';
+import 'package:teum/screens/listen.dart';
+import 'package:teum/main.dart';
+import 'package:teum/screens/lesson.dart';
+import 'package:teum/screens/study.dart';
+import 'package:teum/ui/design.dart';
+import 'core_test.dart' show MemoryStore;
+
+class PreviewAudio extends OfflineAudio {
+  final commands = <String>[];
+  String? incoming;
+  @override
+  Future<String?> sharedText() async {
+    final text = incoming;
+    incoming = null;
+    return text;
+  }
+
+  @override
+  Future<void> command(String name) async {
+    commands.add(name);
+  }
+
+  @override
+  bool get supported => false;
+}
+
+void main() {
+  late AppModel model;
+  late OfflineAudio audio;
+  setUp(() async {
+    final latin = FontLoader('Manrope')
+      ..addFont(rootBundle.load('assets/fonts/Manrope-400.ttf'));
+    await latin.load();
+    final korean = FontLoader('NotoSansKR')
+      ..addFont(rootBundle.load('assets/fonts/NotoSansKR-400.ttf'));
+    await korean.load();
+    final icons = FontLoader('MaterialIcons')
+      ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
+    await icons.load();
+    model = AppModel(store: MemoryStore())
+      ..dataset = Dataset.parse(
+        File('assets/data/musinsa_korean_dataset.json').readAsStringSync(),
+      );
+    model.guidedLessons = GuidedLesson.parse(
+      File('assets/data/guided_lessons.json').readAsStringSync(),
+    );
+    audio = PreviewAudio();
+  });
+  tearDown(() {
+    model.dispose();
+    audio.dispose();
+  });
+  Future<void> phone(
+    WidgetTester tester,
+    Widget child, {
+    double width = 390,
+    double scale = 1,
+  }) async {
+    tester.view.physicalSize = Size(width, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: appTheme(),
+        home: MediaQuery(
+          data: MediaQueryData(
+            size: Size(width, 844),
+            textScaler: TextScaler.linear(scale),
+          ),
+          child: child,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('Home, every tab, and search fit a narrow phone', (tester) async {
+    await phone(tester, AppShell(model: model, audio: audio), width: 360);
+    expect(find.text('A little Korean.\nA little closer.'), findsOneWidget);
+    for (final label in ['Learn', 'Listen', 'Reader', 'You', 'Today']) {
+      await tester.tap(find.text(label).last);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: '$label layout');
+    }
+  });
+  testWidgets('Hangul lesson completes a real knowledge check and persists', (
+    tester,
+  ) async {
+    await phone(tester, LessonScreen(model: model, audio: audio, index: 0));
+    await tester.tap(find.text('Show me'));
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 2; i++) {
+      await tester.ensureVisible(find.text('Got it. Next block.'));
+      await tester.tap(find.text('Got it. Next block.'));
+      await tester.pumpAndSettle();
+    }
+    await tester.ensureVisible(find.text('Try a tiny check'));
+    await tester.tap(find.text('Try a tiny check'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('수'));
+    await tester.pumpAndSettle();
+    expect(model.lessons, isEmpty);
+    await tester.tap(find.text('무'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Save my little win'));
+    await tester.tap(find.text('Save my little win'));
+    await tester.pumpAndSettle();
+    expect(model.lessons.contains(0), true);
+    expect(find.text('Keep this little win'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets(
+    'A complete five-card session saves each answer and ends gently',
+    (tester) async {
+      await phone(
+        tester,
+        StudyScreen(
+          model: model,
+          audio: audio,
+          skill: Skill.reading,
+          entries: model.queue(Skill.reading),
+        ),
+      );
+      for (var i = 0; i < 5; i++) {
+        await tester.ensureVisible(find.text('Reveal the meaning'));
+        await tester.tap(find.text('Reveal the meaning'));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Good'));
+        await tester.tap(find.text('Good'));
+        await tester.pumpAndSettle();
+      }
+      expect(model.totalReviews, 5);
+      expect(model.cards.length, 5);
+      expect(find.text('Lovely. I’m done.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets('Large text remains usable', (tester) async {
+    await phone(
+      tester,
+      AppShell(model: model, audio: audio),
+      width: 390,
+      scale: 1.5,
+    );
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('Swipe cards directly and undo the persistent review', (
+    tester,
+  ) async {
+    await phone(
+      tester,
+      StudyScreen(
+        model: model,
+        audio: audio,
+        skill: Skill.reading,
+        entries: model.queue(Skill.reading),
+      ),
+    );
+    await tester.drag(find.byType(ListView).first, const Offset(260, 0));
+    await tester.pumpAndSettle();
+    expect(model.totalReviews, 1);
+    await tester.tap(find.byTooltip('Undo last card'));
+    await tester.pumpAndSettle();
+    expect(model.totalReviews, 0);
+    expect(model.cards, isEmpty);
+    expect(find.text('1 / 5'), findsOneWidget);
+  });
+  testWidgets('Sentence reader offers word help, meaning, save and swipe', (
+    tester,
+  ) async {
+    await phone(
+      tester,
+      SentenceReadScreen(
+        model: model,
+        audio: audio,
+        sentences: model.guidedLessons.take(2).map((l) => l.sentence).toList(),
+      ),
+    );
+    await tester.tap(find.text('대시보드').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Hear this word'), findsOneWidget);
+    expect(find.text('dashboard'), findsOneWidget);
+    Navigator.of(tester.element(find.text('Hear this word'))).pop();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Save sentence'));
+    await tester.pumpAndSettle();
+    expect(model.saved, contains(model.guidedLessons.first.key));
+    await tester.tap(find.text('Tap when you want a little help.'));
+    await tester.pumpAndSettle();
+    expect(find.text(model.guidedLessons.first.sentence.en), findsOneWidget);
+    await tester.drag(find.byType(PageView), const Offset(-300, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('2 / 2'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('Five-second controls and repeat part issue distinct commands', (
+    tester,
+  ) async {
+    audio
+      ..active = true
+      ..playing = true
+      ..durationMs = 120000
+      ..positionMs = 30000
+      ..title = 'By tomorrow morning'
+      ..phase = 'Say this part'
+      ..currentKorean = '자료를'
+      ..currentEnglish = 'the materials';
+    await phone(
+      tester,
+      Scaffold(
+        body: SingleChildScrollView(
+          child: PlayerPanel(model: model, audio: audio),
+        ),
+      ),
+      width: 360,
+      scale: 1.5,
+    );
+    for (final label in ['Back 5s', 'Forward 5s', 'Repeat this part']) {
+      await tester.ensureVisible(find.text(label));
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+    }
+    expect((audio as PreviewAudio).commands, [
+      'back5',
+      'forward5',
+      'repeatPart',
+    ]);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('Incoming shared text opens the reader over a pushed lesson', (
+    tester,
+  ) async {
+    await phone(tester, AppShell(model: model, audio: audio));
+    await tester.tap(find.text('Read first'));
+    await tester.pumpAndSettle();
+    expect(find.text('One thought at a time'), findsOneWidget);
+    (audio as PreviewAudio).incoming = '비용 확인';
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(find.text('One thought at a time'), findsNothing);
+    expect(find.text('Sentence library'), findsOneWidget);
+    expect(find.text('비용 확인'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('Render local home preview with bundled typography', (
+    tester,
+  ) async {
+    final font = FontLoader('Manrope')
+      ..addFont(rootBundle.load('assets/fonts/Manrope-400.ttf'));
+    await font.load();
+    final key = GlobalKey();
+    await phone(
+      tester,
+      RepaintBoundary(key: key, child: AppShell(model: model, audio: audio)),
+    );
+    await tester.runAsync(() async {
+      final image = await (key.currentContext!.findRenderObject()
+              as RenderRepaintBoundary)
+          .toImage(pixelRatio: 2);
+      final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+      await Directory('artifacts').create(recursive: true);
+      await File(
+        'artifacts/teum-home.png',
+      ).writeAsBytes(bytes!.buffer.asUint8List());
+      image.dispose();
+    });
+    expect(tester.takeException(), isNull);
+  });
+}
