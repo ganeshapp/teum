@@ -102,6 +102,18 @@ python3 scripts/build_asset_packs.py
 
 The Python script requires FFmpeg. It groups lessons into packs of up to 25, encodes AAC, writes deterministic ZIPs, and updates the app and public catalogue snapshots. Publish ZIPs before updating the remote catalogue. See the public repository's [pack format](https://github.com/ganeshapp/teum-assets/blob/main/FORMAT.md). Never replace a published revision with different bytes.
 
+For the full sentence-only expansion, create and validate the frozen plan, then run the resumable background batch:
+
+```sh
+dart run scripts/plan_sentence_library.dart
+dart run scripts/verify_sentence_plan.dart
+python3 scripts/run_sentence_library.py --detach
+```
+
+The runner uses four local speech workers and publishes verified packs incrementally to the existing `sentence-library-v1` release. It keeps the Mac awake during this finite job. Logs and `batch-status.json` are in `artifacts/sentence-library/`; the public repository's `library-status.json` tracks published lessons. It requires the local `artifacts/teum-assets` checkout and an authenticated `gh` CLI. The current runner paths target this Mac's Dart/FFmpeg/Sherpa installation.
+
+Resume from the same frozen plan and encoded cache. Do not regenerate or reorder the plan while workers run. A fresh synthesis with changed recordings requires new asset revisions; never overwrite the published ZIPs. New catalogue entries are committed only after GitHub confirms the uploaded checksum. The first pack and optional model keep their original URLs and bytes.
+
 Model source: [Supertonic 3](https://huggingface.co/Supertone/supertonic-3). Converted model: [sherpa-onnx Korean Supertonic 3](https://k2-fsa.github.io/sherpa/onnx/tts/all/Korean/supertonic-3-ko.html). Model terms are included in `assets/voice/MODEL_LICENSE`; upstream code notice is in `assets/voice/LICENSE`.
 
 The media notification uses Android’s media-session permission exemption, so starting a lesson does not prompt for general notification access. [Android documentation](https://developer.android.com/develop/ui/compose/notifications/notification-permission).
