@@ -71,6 +71,15 @@ class MainActivity : FlutterActivity() {
                             catch (e: Exception) { runOnUiThread { result.error("DECODE", "Could not open this recording.", null) } }
                         }
                     }
+                    "courseProgress" -> {
+                        val values = getSharedPreferences("life-progress", MODE_PRIVATE).all.mapNotNull { (key, raw) ->
+                            try {
+                                val json = JSONObject(raw as String)
+                                key to json.keys().asSequence().associateWith { json.get(it) }
+                            } catch (_: Exception) { null }
+                        }.toMap()
+                        result.success(values)
+                    }
                     "status" -> result.success(WalkService.status())
                     "lessonDetails" -> result.success(WalkService.details())
                     "sharedText" -> { result.success(shared); shared = null }
@@ -103,7 +112,7 @@ class MainActivity : FlutterActivity() {
                         finishPreview()
                         val config = File(filesDir, "lesson-playback.json")
                         val pendingConfig = File(filesDir, "lesson-playback.pending")
-                        pendingConfig.writeText(JSONObject(mapOf("path" to file.path, "steps" to steps, "title" to call.argument<String>("title"))).toString())
+                        pendingConfig.writeText(JSONObject(mapOf("path" to file.path, "steps" to steps, "title" to call.argument<String>("title"), "courseId" to (call.argument<String>("courseId") ?: ""), "revision" to (call.argument<Int>("revision") ?: 1), "positionMs" to (call.argument<Int>("positionMs") ?: 0))).toString())
                         check(pendingConfig.renameTo(config))
                         // Media-session notifications are exempt from POST_NOTIFICATIONS.
                         // Start without a permission dialog interrupting the first sentence.
@@ -115,6 +124,7 @@ class MainActivity : FlutterActivity() {
                     "back5" -> { WalkService.instance?.jump(-5000); result.success(null) }
                     "forward5" -> { WalkService.instance?.jump(5000); result.success(null) }
                     "repeatPart" -> { WalkService.instance?.repeatPart(); result.success(null) }
+                    "seekTo" -> { WalkService.instance?.seek(call.argument<Int>("positionMs") ?: 0); result.success(null) }
                     "seekStep" -> { WalkService.instance?.seekStep(call.argument<Int>("index") ?: 0); result.success(null) }
                     "stop" -> { finishPreview(); WalkService.instance?.finish(); WalkService.completed = false; result.success(null) }
                     else -> result.notImplemented()

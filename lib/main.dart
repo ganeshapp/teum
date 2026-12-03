@@ -7,6 +7,7 @@ import 'ui/design.dart';
 import 'screens/home.dart';
 import 'screens/learn.dart';
 import 'screens/listen.dart';
+import 'screens/life_course.dart';
 import 'screens/sentence_reader.dart';
 import 'screens/profile.dart';
 
@@ -225,7 +226,13 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                             ? Material(
                               color: navy,
                               child: InkWell(
-                                onTap: () => setState(() => selected = 2),
+                                onTap: () {
+                                  if (widget.audio.courseId.isNotEmpty) {
+                                    openLifeCourse(context, widget.audio);
+                                  } else {
+                                    setState(() => selected = 2);
+                                  }
+                                },
                                 child: Padding(
                                   padding: const EdgeInsets.only(
                                     left: 24,

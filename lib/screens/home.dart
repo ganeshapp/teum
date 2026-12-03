@@ -8,6 +8,7 @@ import 'study.dart';
 import 'lesson.dart';
 import 'sentence_reader.dart';
 import 'listen.dart';
+import 'life_course.dart';
 
 class HomeScreen extends StatelessWidget {
   final AppModel model;
@@ -103,6 +104,14 @@ class HomeScreen extends StatelessWidget {
           style: const TextStyle(color: muted, fontSize: 13, height: 1.7),
         ),
         const SizedBox(height: 25),
+        ActionRow(
+          title: 'Life in Korea',
+          subtitle: 'Everyday conversations · listen & look things up',
+          icon: Icons.explore_outlined,
+          color: peach,
+          onTap: () => openLifeCourse(context, audio),
+        ),
+        const SizedBox(height: 16),
         if (nextSentence != null)
           Surface(
             color: ink,

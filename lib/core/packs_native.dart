@@ -19,7 +19,10 @@ class PackStore extends ChangeNotifier {
   final Future<String> Function() _catalogProvider;
   final PackExtractor _extract;
   final HttpClient Function() _clientFactory;
+  final String catalogUrl, directoryName;
   PackStore({
+    this.catalogUrl = packCatalogUrl,
+    this.directoryName = 'packs',
     Future<Directory> Function()? directoryProvider,
     Future<String> Function()? catalogProvider,
     PackExtractor? extract,
@@ -67,7 +70,7 @@ class PackStore extends ChangeNotifier {
       });
   Future<void> _initialize() async {
     final support = await _directoryProvider();
-    root = '${support.path}/packs';
+    root = '${support.path}/$directoryName';
     await Directory(root).create(recursive: true);
     catalog = parsePackCatalog(await _catalogProvider());
     final cached = File('$root/catalog.json');
@@ -145,7 +148,9 @@ class PackStore extends ChangeNotifier {
         installed[pack.id] = pack;
       }
     }
-    if (await legacy.exists()) await legacy.delete(recursive: true);
+    if (directoryName == 'packs' && await legacy.exists()) {
+      await legacy.delete(recursive: true);
+    }
     _mergeInstalled();
     _notify();
   }
@@ -173,7 +178,7 @@ class PackStore extends ChangeNotifier {
     try {
       await initialize();
       final response = await (await client.getUrl(
-        Uri.parse(packCatalogUrl),
+        Uri.parse(catalogUrl),
       )).close().timeout(const Duration(seconds: 30));
       if (response.statusCode != 200) {
         throw const HttpException('Catalogue unavailable');

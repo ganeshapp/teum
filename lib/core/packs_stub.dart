@@ -2,6 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'pack_manifest.dart';
 
 class PackStore extends ChangeNotifier {
+  PackStore({
+    String? catalogUrl,
+    String? directoryName,
+    Future<String> Function()? catalogProvider,
+  });
+  String root = '';
   List<AssetPack> catalog = [];
   Map<String, AssetPack> installed = {};
   String busyId = '', stage = '', error = '';

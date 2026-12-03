@@ -6,7 +6,7 @@ A personal, offline Flutter app for learning workplace Korean in small moments. 
 
 ## Install on Android
 
-On your phone, sign in to GitHub and open the [latest release](https://github.com/ganeshapp/teum/releases/latest). Download **teum-1.3.0.apk** for a modern ARM64 phone (Android 8+). A separate **teum-1.3.0-arm32.apk** is included for older 32-bit ARM phones. Local copies are in `artifacts/`.
+On your phone, sign in to GitHub and open the [latest release](https://github.com/ganeshapp/teum/releases/latest). Download **teum-1.4.0.apk** for a modern ARM64 phone (Android 8+). A separate **teum-1.4.0-arm32.apk** is included for older 32-bit ARM phones. Local copies are in `artifacts/`.
 
 1. Copy the APK to your phone and open it. Allow installation from that file source if Android asks.
 2. Open **틈 · Teum**. Reading, quizzes, your workplace dataset, and one guided audio lesson are already bundled.
@@ -23,10 +23,29 @@ The optional **Speak any Korean** pack is a 124 MB download (145 MB installed). 
 For USB installation later:
 
 ```sh
-adb install -r artifacts/teum-1.3.0.apk
+adb install -r artifacts/teum-1.4.0.apk
 ```
 
 Install updates over the existing app to preserve progress. Uninstalling removes local data. This personal APK uses this computer’s Android development signing key; future updates must use the same key. There is no cloud restore.
+
+## Life in Korea
+
+Open **Today → Life in Korea** or **Listen → Life in Korea**. Version 1.4 includes a 30-lesson course outline and two fully produced 30-minute pilots:
+
+1. **A little Korean:** start an exchange, describe your language level, and ask for help understanding.
+2. **Where we call home:** introductions, where you are from, and where you live, with recall from lesson 1.
+
+Download either lesson individually (about 6.5 MB / 7.2 MB) from the public assets repository. Voice A leads the lesson, with a second Korean voice in the opening and closing conversations. The continuous recording includes meaningful pronunciation practice, brief pattern explanations, recall, varied situations, and room to answer. Every response/repetition pause lasts at least 4.5 seconds. The chapter near 13 minutes is a natural stopping point for a shorter sitting. Pause whenever you want more time.
+
+**Sentences**, **Words**, and **Patterns** remain immediately accessible above the player. Search Korean or English, select text to copy it, and play an individual sentence or word without scrubbing the lesson. Each pattern includes a short explanation and playable examples. Reference playback pauses the lesson and preserves its bookmark. Text references remain available offline even after deleting the audio. The entire outline is readable; lessons 3–30 are marked as planned until their audio is produced.
+
+Android saves listening position every five seconds in the native playback service, including when the screen is off, and on pause/stop. **Continue** resumes with two seconds of context, including after the app process exits or the phone restarts. Completed recordings are tracked separately from word mastery. The lesson menu can restart playback or delete audio while keeping progress. Downloading the same revision again restores access to the bookmark. A different audio revision starts safely from the beginning rather than applying an old timestamp to changed content.
+
+The app makes no network requests merely to read the course. Refresh checks the [course catalogue](https://raw.githubusercontent.com/ganeshapp/teum-assets/main/life-course.json) for additional lessons. Course audio plays directly as compressed AAC, so a half-hour lesson does not create a large decoded WAV on the phone.
+
+### Producing course audio
+
+`scripts/life/course_content.py` writes the original 30-lesson plan and full first-two scripts to `assets/data/life_course_plan.json`. Korean examples within English explanations are rendered in their own language. `scripts/life/render.dart SHARD SHARDS` synthesizes resumable local Voice A/B clips using the restored optional voice model. `scripts/life/package.py` assembles continuous AAC, fits the response pauses to 30 minutes without speeding up speech, emits exact chapter timelines and playable references, and writes the app catalogue. Published ZIP revisions are immutable. Verify and upload them before publishing the catalogue; future edits need a new revision.
 
 ## What is included
 
@@ -41,7 +60,7 @@ Install updates over the existing app to preserve progress. Uninstalling removes
 - **Progress:** frequency-weighted reading coverage across all terms; separate listening coverage over meaning terms. Retained means at least three successful recalls, review state, stability of at least seven days, and current predicted recall of at least 80%. Passive listening and multiple-choice quizzes do not inflate FSRS mastery.
 - **Imports:** choose a regenerated JSON dataset from **You**. Validation completes before replacement. Card identities use normalized Korean text, item type, and skill—not generated IDs. Retired cards are preserved for later reintroduction.
 
-Sentence audio is being generated and published incrementally in packs of up to 25. Version 1.3 ships now with the existing starter catalogue; use **Your audio shelf → refresh** to see each completed batch. The target is the complete sentence library: 5,313 source sentences plus the labelled practice example. Word-only and phrase-only packs are outside this expansion.
+The workplace sentence library is complete: 213 packs covering 5,313 source sentences plus the labelled practice example. Use **Your audio shelf → refresh** to load the full catalogue. Word-only and phrase-only packs are outside this expansion.
 
 ## Privacy and offline behavior
 
@@ -118,6 +137,6 @@ Model source: [Supertonic 3](https://huggingface.co/Supertone/supertonic-3). Con
 
 The media notification uses Android’s media-session permission exemption, so starting a lesson does not prompt for general notification access. [Android documentation](https://developer.android.com/develop/ui/compose/notifications/notification-permission).
 
-The delivered ARM64 split uses Android version code 2004. Future releases should keep `--split-per-abi` and increase the base version code in `pubspec.yaml` to preserve the update path.
+The delivered ARM64 split uses Android version code 2005. Future releases should keep `--split-per-abi` and increase the base version code in `pubspec.yaml` to preserve the update path.
 
 Made by [gapp](https://www.gapp.in).

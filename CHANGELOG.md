@@ -1,3 +1,12 @@
+# 1.4.0 — Life in Korea pilots
+
+- Add a 30-lesson everyday Korean course plan and two original 30-minute audio lessons.
+- Add searchable sentence, vocabulary, and grammar references with individual example playback.
+- Save long-lesson position in Android’s playback service, with resume after app exit and two seconds of context.
+- Download/delete lessons independently; preserve reference notes, bookmarks, and completion history.
+- Play course AAC directly, retaining five-second skip controls and chapter navigation without large decoded tracks.
+- Keep the complete workplace sentence library and existing learning progress.
+
 # Changelog
 
 ## 1.3.0 — 2026-10-31

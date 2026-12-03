@@ -5,12 +5,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'sentences.dart';
 import 'speech_worker.dart';
 import 'packs.dart';
+import 'life_course.dart';
 
 class OfflineAudio extends ChangeNotifier {
   static const _channel = MethodChannel('app.teum/device');
   final PackStore packs;
+  final LifeLibrary life;
+  String courseId = '';
   late final SpeechWorker _worker;
-  OfflineAudio({PackStore? packs}) : packs = packs ?? PackStore() {
+  OfflineAudio({PackStore? packs, LifeLibrary? life})
+    : packs = packs ?? PackStore(),
+      life = life ?? LifeLibrary() {
     _worker = SpeechWorker(packs: this.packs);
     this.packs.addListener(_notify);
   }
@@ -81,6 +86,7 @@ class OfflineAudio extends ChangeNotifier {
       playing = r['playing'] == true;
       active = r['active'] == true;
       completed = r['completed'] == true;
+      courseId = r['courseId'] as String? ?? '';
       index = r['index'] ?? 0;
       count = r['count'] ?? 0;
       positionMs = r['positionMs'] ?? 0;
@@ -243,6 +249,51 @@ class OfflineAudio extends ChangeNotifier {
     }
   }
 
+  Future<void> startCourse(LifeLesson lesson, {int? fromMs}) async {
+    if (!supported) {
+      throw StateError('Use the Android app for offline listening.');
+    }
+    if (preparing || managingStorage) return;
+    await initialize();
+    await life.initialize();
+    await life.refreshProgress();
+    final pack = life.packs.installed[lesson.id];
+    final path = life.file(lesson.id, 'lesson.m4a');
+    if (pack == null || path == null) {
+      throw StateError('Download this lesson first.');
+    }
+    final installedLesson = LifeLesson(
+      Map<String, dynamic>.from(pack.json['course']),
+    );
+    await command('stop');
+    ++_previewGeneration;
+    timeline = installedLesson.timeline;
+    lessonKeys = [lesson.id];
+    courseId = lesson.id;
+    await _channel.invokeMethod('start', {
+      'path': path,
+      'steps': timeline,
+      'title': lesson.title,
+      'courseId': lesson.id,
+      'revision': pack.revision,
+      'positionMs': fromMs ?? life.state(lesson.id).resumeAt(pack.revision),
+    });
+    await refresh();
+  }
+
+  Future<void> playReference(String path) async {
+    if (!supported) throw StateError('Use the Android app for audio.');
+    await command('pause');
+    await _channel.invokeMethod('speak', {'path': path, 'speed': 1.0});
+    await refresh();
+  }
+
+  Future<void> seekTo(int milliseconds) async {
+    if (!supported) return;
+    await _channel.invokeMethod('seekTo', {'positionMs': milliseconds});
+    await refresh();
+  }
+
   void cancelPreparation() {
     _generation++;
     preparing = false;
@@ -354,6 +405,7 @@ class OfflineAudio extends ChangeNotifier {
     _worker.dispose();
     packs.removeListener(_notify);
     packs.dispose();
+    life.dispose();
     super.dispose();
   }
 }

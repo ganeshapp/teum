@@ -4,6 +4,7 @@ import '../core/audio.dart';
 import '../core/sentences.dart';
 import '../core/packs.dart';
 import 'downloads.dart';
+import 'life_course.dart';
 import 'sentence_reader.dart';
 import '../ui/design.dart';
 
@@ -44,6 +45,15 @@ class ListenScreen extends StatelessWidget {
               'One sentence. Small pieces. Plenty of room to reply.',
             ),
             ActionRow(
+              title: 'Life in Korea',
+              subtitle:
+                  'Everyday conversations · 30-minute lessons & reference packs',
+              icon: Icons.explore_outlined,
+              color: peach,
+              onTap: () => openLifeCourse(context, audio),
+            ),
+            const SizedBox(height: 12),
+            ActionRow(
               title: 'Your audio shelf',
               subtitle: '25 lessons at a time · download & make space',
               icon: Icons.download_for_offline_outlined,
@@ -51,7 +61,8 @@ class ListenScreen extends StatelessWidget {
               onTap: () => openDownloads(context, audio, model: model),
             ),
             const SizedBox(height: 16),
-            if (audio.active || audio.preparing || audio.completed) ...[
+            if (audio.courseId.isEmpty &&
+                (audio.active || audio.preparing || audio.completed)) ...[
               PlayerPanel(model: model, audio: audio),
               const SizedBox(height: 20),
             ],

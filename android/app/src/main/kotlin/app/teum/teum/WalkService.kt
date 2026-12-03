@@ -23,6 +23,8 @@ class WalkService : Service() {
         private var position = 0
         private var duration = 0
         private var title = ""
+        private var courseId = ""
+        private var revision = 1
         private var error = ""
         private var steps = JSONArray()
         private const val CHANNEL = "teum_walk"
@@ -35,13 +37,20 @@ class WalkService : Service() {
             instance?.updatePosition()
             val step = steps.optJSONObject(index) ?: JSONObject()
             val yourTurn = position >= step.optInt("speechEndMs", Int.MAX_VALUE) && (step.optBoolean("repeat") || step.optBoolean("recall")) && active
-            return mapOf("active" to active, "playing" to playing, "completed" to completed, "index" to index, "count" to steps.length(), "positionMs" to position, "durationMs" to duration, "title" to title, "error" to error,
+            return mapOf("courseId" to courseId, "active" to active, "playing" to playing, "completed" to completed, "index" to index, "count" to steps.length(), "positionMs" to position, "durationMs" to duration, "title" to title, "error" to error,
                 "phase" to if (yourTurn) "Your turn" else step.optString("label"), "korean" to step.optString("korean"), "english" to step.optString("english"), "yourTurn" to yourTurn, "recall" to step.optBoolean("recall"), "remainingMs" to (step.optInt("endMs") - position).coerceAtLeast(0))
         }
     }
     private var player: MediaPlayer? = null
     private var prepared = false
     private var wantPlay = true
+    private var initialSeek = false
+    private val checkpoint = object : Runnable {
+        override fun run() {
+            if (active) saveProgress()
+            handler.postDelayed(this, 5000)
+        }
+    }
     private lateinit var session: MediaSession
     private lateinit var audio: AudioManager
     private lateinit var focus: AudioFocusRequest
@@ -51,6 +60,7 @@ class WalkService : Service() {
     private val noisyReceiver = object : BroadcastReceiver() { override fun onReceive(context: Context?, intent: Intent?) { pause() } }
     override fun onCreate() {
         super.onCreate(); instance = this
+        handler.postDelayed(checkpoint, 5000)
         audio = getSystemService(AUDIO_SERVICE) as AudioManager
         focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(attributes).setOnAudioFocusChangeListener(focusListener).setWillPauseWhenDucked(true).build()
         (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).createNotificationChannel(NotificationChannel(CHANNEL,"Korean lessons",NotificationManager.IMPORTANCE_LOW).apply { setSound(null,null) })
@@ -72,18 +82,31 @@ class WalkService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when(intent?.action) {
             "start" -> {
-                player?.release(); player = null; prepared = false; wantPlay = true
+                saveProgress()
+                player?.release(); player = null; prepared = false; wantPlay = true; initialSeek = false
                 active = true; playing = false; completed = false; error = ""; position = 0; index = 0; duration = 0
                 val note = notification()
                 if (Build.VERSION.SDK_INT >= 29) startForeground(NOTIFICATION,note,ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK) else startForeground(NOTIFICATION,note)
                 try {
                     val config = JSONObject(File(filesDir,"lesson-playback.json").readText())
                     steps = config.getJSONArray("steps"); title = config.getString("title")
+                    courseId = config.optString("courseId"); revision = config.optInt("revision", 1)
+                    val resumePosition = config.optInt("positionMs", 0)
                     player = MediaPlayer().apply {
                         setAudioAttributes(attributes); setWakeMode(applicationContext,PowerManager.PARTIAL_WAKE_LOCK)
                         setDataSource(config.getString("path"))
-                        setOnPreparedListener { prepared = true; WalkService.duration = it.duration; if (wantPlay) resume() else updateNotification() }
-                        setOnSeekCompleteListener { updatePosition(); updateNotification() }
+                        setOnPreparedListener {
+                            prepared = true; WalkService.duration = it.duration
+                            if (resumePosition > 0) {
+                                initialSeek = true
+                                position = resumePosition.coerceIn(0, (it.duration-1).coerceAtLeast(0))
+                                it.seekTo(position.toLong(), MediaPlayer.SEEK_CLOSEST)
+                            } else if (wantPlay) resume() else updateNotification()
+                        }
+                        setOnSeekCompleteListener {
+                            updatePosition(); saveProgress(); updateNotification()
+                            if (initialSeek) { initialSeek = false; if (wantPlay) resume() }
+                        }
                         setOnCompletionListener { position = duration; completed = true; finish(true) }
                         setOnErrorListener { _, _, _ -> fail("The lesson could not play. Try preparing it again."); true }
                         prepareAsync()
@@ -106,7 +129,7 @@ class WalkService : Service() {
     fun resume() {
         if (!active || playing) return
         wantPlay = true
-        if (!prepared) return
+        if (!prepared || initialSeek) return
         if (audio.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) { error = "Audio is in use. Tap play when you’re ready."; updateNotification(); return }
         error = ""; player?.start(); playing = true; updateNotification()
     }
@@ -114,16 +137,27 @@ class WalkService : Service() {
         wantPlay = false
         if (!active) return
         if (prepared) { player?.pause(); updatePosition() }
-        playing = false; audio.abandonAudioFocusRequest(focus); updateNotification()
+        playing = false; saveProgress(); audio.abandonAudioFocusRequest(focus); updateNotification()
     }
     fun repeatPart() { updatePosition(); seekStep(index) }
     fun jump(delta: Int) { updatePosition(); seek(position + delta) }
     fun seekStep(step: Int) { if (steps.length() > 0) seek(steps.getJSONObject(step.coerceIn(0,steps.length()-1)).optInt("startMs")) }
-    private fun seek(ms: Int) {
+    fun seek(ms: Int) {
         if (!active || !prepared) return
         val target = ms.coerceIn(0,(duration-1).coerceAtLeast(0))
         player?.seekTo(target.toLong(),MediaPlayer.SEEK_CLOSEST); position = target
         updateNotification()
+    }
+    private fun saveProgress(done: Boolean = false) {
+        if (courseId.isEmpty() || !prepared || duration <= 0) return
+        if (!done) updatePosition()
+        val value = JSONObject(mapOf(
+            "positionMs" to if (done) duration else position,
+            "durationMs" to duration, "revision" to revision,
+            "completed" to done, "lastPlayed" to System.currentTimeMillis()
+        ))
+        getSharedPreferences("life-progress", MODE_PRIVATE).edit()
+            .putString(courseId, value.toString()).apply()
     }
     private fun pending(action: String) = PendingIntent.getService(this,action.hashCode(),Intent(this,WalkService::class.java).setAction(action),PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     private fun notification(): Notification {
@@ -145,12 +179,15 @@ class WalkService : Service() {
     }
     private fun fail(message: String) { error = message; finish() }
     fun finish(done: Boolean = false) {
+        saveProgress(done)
         active = false; playing = false; completed = done; prepared = false; wantPlay = false
         player?.release(); player = null; audio.abandonAudioFocusRequest(focus)
         stopForeground(STOP_FOREGROUND_REMOVE); stopSelf()
     }
     override fun onBind(intent: Intent?) = null
     override fun onDestroy() {
+        handler.removeCallbacks(checkpoint)
+        if (active) saveProgress(completed)
         player?.release(); player = null; active = false; playing = false; prepared = false
         if (instance === this) instance = null
         audio.abandonAudioFocusRequest(focus); session.release(); unregisterReceiver(noisyReceiver); super.onDestroy()

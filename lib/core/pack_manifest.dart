@@ -42,7 +42,7 @@ class AssetPack {
     final uri = Uri.parse(url);
     if (!RegExp(r'^[a-z0-9-]+$').hasMatch(id) ||
         revision < 1 ||
-        !['lessons', 'voice'].contains(kind) ||
+        !['lessons', 'voice', 'course'].contains(kind) ||
         uri.scheme != 'https' ||
         uri.host != 'github.com' ||
         !uri.path.startsWith('/ganeshapp/teum-assets/releases/download/') ||
@@ -52,6 +52,16 @@ class AssetPack {
         installedBytes <= 0 ||
         installedBytes > 500000000 ||
         files.isEmpty ||
+        (kind == 'course' &&
+            (!files.containsKey('lesson.m4a') ||
+                json['course'] is! Map ||
+                json['course']['id'] != id ||
+                files.keys.any(
+                  (f) =>
+                      f != 'lesson.m4a' &&
+                      f != 'reference.json' &&
+                      !RegExp(r'^reference/[a-z0-9-]+\.m4a$').hasMatch(f),
+                ))) ||
         files.length > 5000 ||
         files.entries.any(
           (e) =>
