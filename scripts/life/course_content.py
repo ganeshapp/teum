@@ -231,5 +231,6 @@ for i,(title,outcome,patterns,review) in enumerate(SYLLABUS,1):
         lesson.update(references=refs,grammar=G1 if i==1 else G2,events=s1.events if i==1 else s2.events)
     course.append(lesson)
 plan=dict(schema=1,title='Life in Korea',lessons=course)
-(ROOT/'assets/data/life_course_plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n')
-print('Planned',len(course),'lessons;',len(s1.events),len(s2.events),'pilot events')
+if __name__ == '__main__':
+    (ROOT/'assets/data/life_course_plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n')
+    print('Planned',len(course),'lessons;',len(s1.events),len(s2.events),'pilot events')

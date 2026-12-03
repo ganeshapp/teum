@@ -1,3 +1,13 @@
+# Life in Korea — complete course · 2026-12-03
+
+Content update for Teum 1.4.0; no new APK required. Open **Life in Korea → refresh**.
+
+- Publish lessons 3–30, completing 30 half-hour lessons (15 hours) for everyday life in Korea.
+- Build from cafés, shopping, directions, and transport into food, friendships, routines, reservations, deliveries, household problems, appointments, and connected conversations.
+- Include cumulative recall, two-voice conversations, speaking pauses, brief pattern explanations, and practice taking both sides of an exchange.
+- Include searchable sentences, words, and grammar notes with individual audio in every lesson.
+- Preserve the approved first two recordings and existing progress; download and remove each lesson independently.
+
 # 1.4.0 — Life in Korea pilots
 
 - Add a 30-lesson everyday Korean course plan and two original 30-minute audio lessons.

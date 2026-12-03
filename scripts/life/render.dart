@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:teum/core/neural_voice.dart';
 
-// Two independent shards, restarting from complete WAVs when interrupted.
+// Independent shards over a selected lesson range; skips completed clips on restart.
 void main(List<String> args) {
   final shard = int.parse(args[0]), shards = int.parse(args[1]);
   final plan = jsonDecode(
@@ -19,7 +19,14 @@ void main(List<String> args) {
     };
   }
 
+  final first = args.length > 2 ? int.parse(args[2]) : 3;
+  final last = args.length > 3 ? int.parse(args[3]) : 30;
   for (final lesson in plan['lessons']) {
+    if (lesson['number'] < first ||
+        lesson['number'] > last ||
+        lesson['available'] != true) {
+      continue;
+    }
     for (final event in lesson['events']) {
       add(event['text'], event['language'], event['speaker']);
     }

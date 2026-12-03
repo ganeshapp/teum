@@ -2,7 +2,7 @@
 
 [**Download the latest Android release**](https://github.com/ganeshapp/teum/releases/latest) · [Changelog](CHANGELOG.md)
 
-A personal, offline Flutter app for learning workplace Korean in small moments. Android is the supported release target. The UI, dataset, learning model, FSRS scheduling, and storage are shared Dart code; iOS, macOS, and Linux project scaffolds are included for later work.
+A personal, offline Flutter app for learning workplace Korean in small moments and everyday Korean through guided audio lessons. Android is the supported release target. The UI, dataset, learning model, FSRS scheduling, and storage are shared Dart code; iOS, macOS, and Linux project scaffolds are included for later work.
 
 ## Install on Android
 
@@ -30,14 +30,13 @@ Install updates over the existing app to preserve progress. Uninstalling removes
 
 ## Life in Korea
 
-Open **Today → Life in Korea** or **Listen → Life in Korea**. Version 1.4 includes a 30-lesson course outline and two fully produced 30-minute pilots:
+Open **Today → Life in Korea** or **Listen → Life in Korea**, then tap **refresh**. All **30 lessons are available: 15 hours of guided everyday Korean**. Teum 1.4 already supports the complete course; there is no APK update for this content expansion.
 
-1. **A little Korean:** start an exchange, describe your language level, and ask for help understanding.
-2. **Where we call home:** introductions, where you are from, and where you live, with recall from lesson 1.
+The course begins with greetings, language level, and introductions. It develops through cafés, shops, directions, public transport, food, making plans, hobbies, weather, and routines, then moves into reservations, deliveries, household problems, appointments, lost belongings, and connected conversations. Later lessons recall earlier language and combine familiar patterns in new situations. See the [full course plan](https://github.com/ganeshapp/teum-assets/blob/main/life-course-plan.json).
 
-Download either lesson individually (about 6.5 MB / 7.2 MB) from the public assets repository. Voice A leads the lesson, with a second Korean voice in the opening and closing conversations. The continuous recording includes meaningful pronunciation practice, brief pattern explanations, recall, varied situations, and room to answer. Every response/repetition pause lasts at least 4.5 seconds. The chapter near 13 minutes is a natural stopping point for a shorter sitting. Pause whenever you want more time.
+Download each lesson independently (about 5–8 MB) from the public assets repository. Voice A leads the lesson, with a second Korean voice in the opening and closing conversations. Each continuous 30-minute recording includes pronunciation practice, brief pattern explanations, recall, situations, both sides of a conversation, and room to answer. Response/repetition pauses last at least 4.5 seconds. A chapter offers a natural stopping point for a shorter sitting. Pause whenever you want more time.
 
-**Sentences**, **Words**, and **Patterns** remain immediately accessible above the player. Search Korean or English, select text to copy it, and play an individual sentence or word without scrubbing the lesson. Each pattern includes a short explanation and playable examples. Reference playback pauses the lesson and preserves its bookmark. Text references remain available offline even after deleting the audio. The entire outline is readable; lessons 3–30 are marked as planned until their audio is produced.
+**Sentences**, **Words**, and **Patterns** remain immediately accessible above the player. Search Korean or English, select text to copy it, and play an individual sentence or word without scrubbing the lesson. Each pattern includes a short explanation and playable examples. Reference playback pauses the lesson and preserves its bookmark. Text references remain available offline even after deleting the audio. Refresh also saves the full course references locally, so you can look things up without downloading every recording.
 
 Android saves listening position every five seconds in the native playback service, including when the screen is off, and on pause/stop. **Continue** resumes with two seconds of context, including after the app process exits or the phone restarts. Completed recordings are tracked separately from word mastery. The lesson menu can restart playback or delete audio while keeping progress. Downloading the same revision again restores access to the bookmark. A different audio revision starts safely from the beginning rather than applying an old timestamp to changed content.
 
@@ -45,7 +44,11 @@ The app makes no network requests merely to read the course. Refresh checks the 
 
 ### Producing course audio
 
-`scripts/life/course_content.py` writes the original 30-lesson plan and full first-two scripts to `assets/data/life_course_plan.json`. Korean examples within English explanations are rendered in their own language. `scripts/life/render.dart SHARD SHARDS` synthesizes resumable local Voice A/B clips using the restored optional voice model. `scripts/life/package.py` assembles continuous AAC, fits the response pauses to 30 minutes without speeding up speech, emits exact chapter timelines and playable references, and writes the app catalogue. Published ZIP revisions are immutable. Verify and upload them before publishing the catalogue; future edits need a new revision.
+`scripts/life/course_content.py` preserves the original pilots; `scripts/life/units.py` authors lessons 3–30. `python3 scripts/life/expand.py` compiles the complete source plan into `assets/data/life_course_plan.json`. Korean examples within English explanations are rendered in their own language. The existing pilot recordings and metadata are unchanged.
+
+For unpublished lessons, restore the optional voice model in `assets/voice/`, run `flutter pub get`, and use `python3 scripts/life/run_batch.py FIRST LAST`. This finite runner synthesizes four resumable shards, assembles continuous AAC and individual reference clips, verifies each GitHub upload, and only then publishes the catalogue. It uses this Mac's Dart, Sherpa, FFmpeg, and authenticated `gh` installation and the checkout at `artifacts/teum-assets`. Run one batch at a time. Its logs and upload receipts are in `artifacts/life-build/`.
+
+`python3 scripts/life/verify.py --media --remote` checks all lesson timelines and references, unchanged pilot metadata, local AAC decoding, remote checksums, and anonymous sample downloads. Omit `--media` after local generation files have been removed. The source, published ZIPs, metadata, and receipts are retained; local speech/model caches can be discarded after verification. Published revisions are immutable. Changed recordings require a new revision and filename; do not rerender or overwrite existing `v1` assets.
 
 ## What is included
 

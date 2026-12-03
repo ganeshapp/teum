@@ -1,5 +1,6 @@
-"""Assemble pilot M4As, exact chapter timings, and independently playable references."""
-import array, hashlib, json, shutil, subprocess, wave, zipfile
+"""Assemble unpublished lessons, exact timings, and independently playable references."""
+import array, hashlib, json, subprocess, wave, zipfile, sys
+from functools import lru_cache
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BUILD=ROOT/'artifacts/life-build'
@@ -7,12 +8,12 @@ RATE=44100
 FF='/opt/homebrew/bin/ffmpeg'
 
 def key(text,lang,speaker=0):
-    speed='.90' if lang=='ko' else '1.00'
     # Dart toStringAsFixed includes a leading zero.
     speed='0.90' if lang=='ko' else '1.00'
     return hashlib.sha256(f'supertonic3-v1|{speaker}|{speed}|{lang}|{text.strip()}'.encode()).hexdigest()
 def encode(src,dst):
     subprocess.run([FF,'-nostdin','-y','-v','error','-i',str(src),'-c:a','aac','-b:a','64k','-movflags','+faststart',str(dst)],check=True)
+@lru_cache(maxsize=64)
 def readclip(text,lang,speaker=0):
     path=BUILD/'clips'/f'{key(text,lang,speaker)}.wav'
     with wave.open(str(path),'rb') as w:
@@ -23,19 +24,33 @@ def readclip(text,lang,speaker=0):
     return pcm
 plan=json.loads((ROOT/'assets/data/life_course_plan.json').read_text())
 packs=[]
+selected={int(n) for n in sys.argv[1:]}
+if not selected: raise SystemExit('Specify unpublished lesson numbers; published pilots are immutable.')
 for lesson in plan['lessons']:
-    if not lesson['available']: continue
+    if lesson['number'] not in selected: continue
+    if lesson['number'] < 3: raise SystemExit('The approved pilots must not be regenerated.')
+    if not lesson['available']: raise SystemExit('Lesson has not been authored.')
     lid=lesson['id']; folder=BUILD/lid; folder.mkdir(exist_ok=True)
     audio=folder/'lesson.m4a'; wav=BUILD/f'{lid}.wav'
     timeline=[]; frames=0
     # Target a real half hour by modestly adjusting pauses, never by speeding up speech.
     # Every answer/repetition gap remains at least 4.5s (shorter base gaps keep their original floor).
     events=lesson['events']
+    # Retain every teaching step and dialogue; trim only optional retrieval groups if needed.
+    def minimum(events):
+        speech=sum(len(readclip(e['text'],e['language'],e['speaker']))//2 for e in events)*1000/RATE
+        gaps=sum(4500 if e['pauseMs']>=4500 else min(e['pauseMs'],300) for e in events)
+        return speech+gaps+900
+    groups=list(dict.fromkeys(e['optionalGroup'] for e in events if 'optionalGroup' in e))
+    removed=[]
+    while minimum(events)>1795000 and groups:
+        group=groups.pop();removed.append(group)
+        events=[e for e in events if e.get('optionalGroup')!=group]
     spoken_frames=sum(len(readclip(e['text'],e['language'],e['speaker']))//2 for e in events)
     budget=1800000-900-round(spoken_frames*1000/RATE)
     floors=[4500 if e['pauseMs']>=4500 else min(e['pauseMs'],300) for e in events]
     assert sum(floors)<budget, 'Script needs editing: too much speech for a comfortable half hour'
-    lo,hi=0.0,2.0
+    lo,hi=0.0,3.0
     for _ in range(40):
         scale=(lo+hi)/2
         if sum(max(f,round(e['pauseMs']*scale)) for f,e in zip(floors,events))>budget:hi=scale
@@ -69,6 +84,7 @@ for lesson in plan['lessons']:
         if not lesson['chapters'] or lesson['chapters'][-1]['id']!=t['chapterId']:
             lesson['chapters'].append(dict(id=t['chapterId'],title=t['label'],startMs=t['startMs']))
     lesson.pop('events',None)
+    lesson['production']={'targetMs':1800000,'minResponseMs':4500,'trimmedOptionalRecallGroups':removed}
     # Keep the reference usable outside Teum, too.
     (folder/'reference.json').write_text(json.dumps({k:v for k,v in lesson.items() if k!='timeline'},ensure_ascii=False,indent=2)+'\n')
     files={str(p.relative_to(folder)):p.stat().st_size for p in sorted(folder.rglob('*')) if p.is_file()}
@@ -80,8 +96,5 @@ for lesson in plan['lessons']:
         sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),downloadBytes=archive.stat().st_size,
         installedBytes=sum(files.values()),files=files,lessons=[],course=lesson))
     print(lid,round(lesson['durationMs']/60000,2),'minutes;',len(timeline),'events;',archive.stat().st_size,'bytes',flush=True)
-# The catalogue includes every course outline; published pilot packs carry full references/timelines.
-outline=[{k:v for k,v in l.items() if k not in ('events','timeline','references','grammar','chapters')} for l in plan['lessons']]
-catalog=dict(schema=2,voiceRevision='supertonic3-v1',title='Life in Korea',course=outline,packs=packs)
-(ROOT/'assets/data/life_course.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n')
-(BUILD/'life-course.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n')
+    (BUILD/'metadata').mkdir(exist_ok=True)
+    (BUILD/'metadata'/f'{lid}.json').write_text(json.dumps(packs[-1],ensure_ascii=False,indent=2)+'\n')
