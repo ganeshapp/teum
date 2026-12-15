@@ -6,7 +6,7 @@ A personal, offline Flutter app for learning workplace Korean in small moments a
 
 ## Install on Android
 
-On your phone, sign in to GitHub and open the [latest release](https://github.com/ganeshapp/teum/releases/latest). Download **teum-1.4.0.apk** for a modern ARM64 phone (Android 8+). A separate **teum-1.4.0-arm32.apk** is included for older 32-bit ARM phones. Local copies are in `artifacts/`.
+On your phone, sign in to GitHub and open the [latest release](https://github.com/ganeshapp/teum/releases/latest). Download **teum-1.5.0.apk** for a modern ARM64 phone (Android 8+). A separate **teum-1.5.0-arm32.apk** is included for older 32-bit ARM phones. Local copies are in `artifacts/`.
 
 1. Copy the APK to your phone and open it. Allow installation from that file source if Android asks.
 2. Open **틈 · Teum**. Reading, quizzes, your workplace dataset, and one guided audio lesson are already bundled.
@@ -23,12 +23,26 @@ The optional **Speak any Korean** pack is a 124 MB download (145 MB installed). 
 For USB installation later:
 
 ```sh
-adb install -r artifacts/teum-1.4.0.apk
+adb install -r artifacts/teum-1.5.0.apk
 ```
 
 Install updates over the existing app to preserve progress. Uninstalling removes local data. This personal APK uses this computer’s Android development signing key; future updates must use the same key. There is no cloud restore.
 
 ## Life in Korea
+
+### New in 1.5
+
+[Version 1.5.0](https://github.com/ganeshapp/teum/releases/tag/v1.5.0) includes `teum-1.5.0.apk` for ARM64 (125.3 MB), `teum-1.5.0-arm32.apk` for ARM32 (114.5 MB), and SHA-256 checksums. Install over the existing app to retain progress. The visual course's illustrations and recordings are included in these APKs.
+
+Every lesson now offers **Guided learning** (30 minutes), **Conversation rehearsal** (about 3–5 minutes), and **Short review** (about 2–5 minutes). The shorter sessions play complete conversation/recall chapters from the same downloaded lesson. Each session keeps its own position and completion; finishing a review does not mark the guided lesson complete.
+
+Open a lesson’s **Practise** tab for **Understand the reply** and **Change one thing**. All 30 lessons have two of each exercise. Try without support, request a small hint, reveal the sentence pattern, then compare with the model. Spoken answers use your own assessment; there is no microphone or speech scoring. If lesson audio is unavailable, the reply exercise explicitly offers text practice and records it as supported recall.
+
+Open **Life in Korea → Visual lessons** for a 30-unit companion course with 256 vocabulary items and 842 bundled Korean clips. Six groups cover first connections, food and shopping, finding your way, home, free time, and everyday services. Each unit combines a warm-up, visual vocabulary with useful phrases, a short conversation and recall prompts. Maps, clocks, quantities and family diagrams support concepts that benefit from a different visual format.
+
+Choose **Explore**, **Cover Korean**, **Cover English**, or **Picture only** for vocabulary. Reveal one item at a time, listen to its word or useful sentence, then practise what to say in a conversation. All illustrations, diagrams, vocabulary and recordings ship with the app. Recall notes stay separate for each direction and activity; **Revisit** brings back items you wanted to practise again. The Spanish app remains separate and parked. See [implementation and extension notes](docs/life_learning.md).
+
+### The downloadable course
 
 Open **Today → Life in Korea** or **Listen → Life in Korea**, then tap **refresh**. All **30 lessons are available: 15 hours of guided everyday Korean**. Teum 1.4 already supports the complete course; there is no APK update for this content expansion.
 
@@ -112,7 +126,7 @@ Manrope and Noto Sans KR are bundled under the SIL Open Font License; licenses a
 
 ### Rebuilding lesson audio
 
-A fresh checkout builds the small APK without model or full WAV sources. One compressed starter lesson is in `assets/starter/`; the rest is downloaded from releases. Large local synthesis inputs are ignored by Git.
+A fresh checkout builds the APK without model or full WAV sources. One compressed starter lesson is in `assets/starter/`, and visual-course recordings are in `assets/scenes/audio/`; the other listening lessons are downloaded from releases. Large local synthesis inputs are ignored by Git.
 
 To regenerate audio, extract the optional voice ZIP into `assets/voice/`, then run `dart run scripts/precache_audio.dart /path/to/sherpa_onnx_macos/package/macos`. The argument is the platform package root used by `sherpa.initBindings`, not the dylib itself. `scripts/build_lessons.py` rebuilds and validates the authored lesson JSON. Then:
 
@@ -140,6 +154,6 @@ Model source: [Supertonic 3](https://huggingface.co/Supertone/supertonic-3). Con
 
 The media notification uses Android’s media-session permission exemption, so starting a lesson does not prompt for general notification access. [Android documentation](https://developer.android.com/develop/ui/compose/notifications/notification-permission).
 
-The delivered ARM64 split uses Android version code 2005. Future releases should keep `--split-per-abi` and increase the base version code in `pubspec.yaml` to preserve the update path.
+The delivered ARM64 split uses Android version code 2006 (ARM32: 1006). Future releases should keep `--split-per-abi` and increase the base version code in `pubspec.yaml` to preserve the update path.
 
 Made by [gapp](https://www.gapp.in).

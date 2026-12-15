@@ -10,10 +10,12 @@ import android.net.Uri
 import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.FlutterInjector
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
 import org.json.JSONObject
 import java.util.concurrent.Executors
+import java.security.MessageDigest
 
 /** Flutter synthesizes locally; Android plays the resulting private audio files. */
 class MainActivity : FlutterActivity() {
@@ -83,6 +85,34 @@ class MainActivity : FlutterActivity() {
                     "status" -> result.success(WalkService.status())
                     "lessonDetails" -> result.success(WalkService.details())
                     "sharedText" -> { result.success(shared); shared = null }
+                    "bundledReference" -> {
+                        val asset = call.argument<String>("asset") ?: ""
+                        require(Regex("^assets/scenes/audio/[a-z0-9][a-z0-9_-]*\\.m4a$").matches(asset))
+                        val assetKey = FlutterInjector.instance().flutterLoader().getLookupKeyForAsset(asset)
+                        fileWorker.execute {
+                            try {
+                                val bytes = assets.open(assetKey).use { stream ->
+                                    val resultBytes = stream.readBytes()
+                                    require(resultBytes.size in 1..2_000_000)
+                                    resultBytes
+                                }
+                                val hash = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+                                val directory = File(cacheDir, "scene-clips").apply { mkdirs() }
+                                val target = File(directory, "$hash.m4a")
+                                if (!target.exists()) {
+                                    val pending = File(directory, "$hash.pending")
+                                    pending.writeBytes(bytes)
+                                    check(pending.renameTo(target))
+                                }
+                                target.setLastModified(System.currentTimeMillis())
+                                directory.listFiles()?.filter { it.extension == "m4a" && it != target }
+                                    ?.sortedByDescending { it.lastModified() }?.drop(63)?.forEach { it.delete() }
+                                runOnUiThread { result.success(target.path) }
+                            } catch (_: Exception) {
+                                runOnUiThread { result.error("SCENE_AUDIO", "Could not open this scene recording.", null) }
+                            }
+                        }
+                    }
                     "speak" -> {
                         val file = privateAudio(call.argument<String>("path"))
                         WalkService.instance?.pause(); finishPreview(); previewResult = result
@@ -95,12 +125,19 @@ class MainActivity : FlutterActivity() {
                             preview = MediaPlayer().apply {
                                 setAudioAttributes(attributes); setDataSource(file.path)
                                 setOnPreparedListener {
+                                    if (it !== preview) return@setOnPreparedListener
                                     val speed = (call.argument<Double>("speed") ?: 1.0).toFloat().coerceIn(0.5f, 1.5f)
                                     it.playbackParams = PlaybackParams().setSpeed(speed).setPitch(1f)
                                     it.start()
                                 }
-                                setOnCompletionListener { finishPreview(true) }
-                                setOnErrorListener { _, _, _ -> val pending = previewResult; previewResult = null; finishPreview(); pending?.error("PLAYBACK", "Could not play this clip.", null); true }
+                                setOnCompletionListener { if (it === preview) finishPreview(true) }
+                                setOnErrorListener { source, _, _ ->
+                                    if (source === preview) {
+                                        val pending = previewResult; previewResult = null; finishPreview()
+                                        pending?.error("PLAYBACK", "Could not play this clip.", null)
+                                    }
+                                    true
+                                }
                                 prepareAsync()
                             }
                         }
@@ -112,7 +149,16 @@ class MainActivity : FlutterActivity() {
                         finishPreview()
                         val config = File(filesDir, "lesson-playback.json")
                         val pendingConfig = File(filesDir, "lesson-playback.pending")
-                        pendingConfig.writeText(JSONObject(mapOf("path" to file.path, "steps" to steps, "title" to call.argument<String>("title"), "courseId" to (call.argument<String>("courseId") ?: ""), "revision" to (call.argument<Int>("revision") ?: 1), "positionMs" to (call.argument<Int>("positionMs") ?: 0))).toString())
+                        pendingConfig.writeText(JSONObject(mapOf(
+                            "path" to file.path, "steps" to steps, "title" to call.argument<String>("title"),
+                            "courseId" to (call.argument<String>("courseId") ?: ""),
+                            "courseMode" to (call.argument<String>("courseMode") ?: "guided"),
+                            "progressKey" to (call.argument<String>("progressKey") ?: call.argument<String>("courseId") ?: ""),
+                            "revision" to (call.argument<Int>("revision") ?: 1),
+                            "sourceStartMs" to (call.argument<Int>("sourceStartMs") ?: 0),
+                            "sourceEndMs" to (call.argument<Int>("sourceEndMs") ?: -1),
+                            "positionMs" to (call.argument<Int>("positionMs") ?: 0)
+                        )).toString())
                         check(pendingConfig.renameTo(config))
                         // Media-session notifications are exempt from POST_NOTIFICATIONS.
                         // Start without a permission dialog interrupting the first sentence.

@@ -1,3 +1,13 @@
+# 1.5.0 — Everyday practice · 2026-12-15
+
+- Give all 30 Life in Korea lessons three sessions: guided learning, conversation rehearsal, and short review. Each keeps its own bookmark and completion history.
+- Reuse complete chapters from the existing recordings, including response time and model answers; no additional lesson download or runtime synthesis.
+- Add 120 authored practice exercises: understanding replies and changing one thing, with two levels of optional hints and honest self-checks.
+- Add a 30-unit visual companion course across family, numbers/time, food/shopping, places/directions, transport, home, clothing, hobbies, weather, and everyday services.
+- Combine original illustrations, maps, relationship diagrams, clocks and quantity pictures with warm-ups, useful phrases, six-turn conversations and short recall activities. Cover either language and reveal one answer at a time.
+- Bundle every visual unit’s Korean word, phrase, warm-up, conversation and recall recording for offline use without the optional voice model.
+- Store exercise and scene recall separately from guided completion and word mastery. Preserve existing workplace learning and listening progress.
+
 # Life in Korea — complete course · 2026-12-03
 
 Content update for Teum 1.4.0; no new APK required. Open **Life in Korea → refresh**.

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'packs.dart';
+import 'life_modes.dart';
 
 const lifeCatalogUrl =
     'https://raw.githubusercontent.com/ganeshapp/teum-assets/main/life-course.json';
@@ -122,7 +123,10 @@ class LifeLibrary extends ChangeNotifier {
     return available.isEmpty ? null : available.last;
   }
 
-  LifeProgress state(String id) => progress[id] ?? const LifeProgress();
+  LifeProgress state(
+    String id, {
+    LifeLessonMode mode = LifeLessonMode.guided,
+  }) => progress[mode.progressKey(id)] ?? const LifeProgress();
   Future<void> initialize() =>
       _loading ??= _load().catchError((Object e) {
         error = 'Couldn’t open the course. Tap retry.';

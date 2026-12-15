@@ -1,3 +1,41 @@
+# Verification — Teum 1.5.0 · checked 2026-12-14
+
+## Automated and content checks
+
+- All **87 Flutter tests** pass. `flutter analyze --no-pub` reports no issues, and `git diff --check` is clean.
+- Tests cover all 30 listening-mode plans and independent bookmarks, 120 practice exercises, hint/transcript accounting, hidden-answer semantics, 200% text, failed saves, and leaving/reopening visual lessons while a save is pending.
+- Visual-course validation confirms 30 units, six groups, 256 vocabulary items, 330 warm-up/conversation/recall models, 19 images, and 842 referenced audio files. The curriculum generator reproduces the checked-in JSON exactly.
+- Every bundled AAC file fully decodes and matches its current Korean text-hash cache: 687 unique spoken models, 13,999,170 bytes, duration range 2.216–4.990 seconds.
+- Representative family, clock, quantity, spatial and town-map diagrams were rendered and visually reviewed. Regression tests preserve map/diagram proportions in the actual 622×170 overview and tall constraints. All 19 image assets were visually inspected.
+- Browser preview checks covered the expanded library, topic filters, vocabulary search, family explanations, clothing picture crops, staged conversation reveals, recall prompts and the corrected town map.
+
+Evidence: `artifacts/scene-build/flutter-tests.txt`, `flutter-analysis.txt`, `audio-manifest.json`, `audio-summary.json`, and `diagram-review.png`.
+
+## Android runtime
+
+The isolated ARM64 Android emulator passed the native lesson harness:
+
+- The existing course archive installs through the native exact allowlist.
+- Rehearsal and review use the correct source windows and zero-based player clocks, including queued seeks, ±5 seconds, repeat, chapter starts, and playback stopping at the window end.
+- Completion and periodic checkpoints update only the active mode.
+- Bundled pronunciation plays offline and preserves the listening bookmark.
+- All three mode bookmarks survive process death; deleting and reinstalling audio preserves independent history and resume behavior.
+
+The final release APK then installed in place successfully. Its normal `MainActivity` cold-launched in 1.358 seconds, the release process remained running, and the inspected startup log contained no application crash. Package metadata confirms version 1.5.0 / 2006 and no debuggable flag. Evidence: `artifacts/scene-build/life-mode-device-result.json` and `release-launch.txt`.
+
+## Release artifacts
+
+| Artifact | Bytes | Version code |
+| --- | ---: | ---: |
+| `artifacts/teum-1.5.0.apk` (ARM64) | 125,335,246 | 2006 |
+| `artifacts/teum-1.5.0-arm32.apk` | 114,490,850 | 1006 |
+
+Both signatures verify and match the certificate used by 1.4.0. Each APK contains all 30 visual units, 19 PNG images and 842 audio files, byte-for-byte equal to the source assets. Neither contains an ONNX model or WAV library. The standard `lib/main.dart` entry point is used. Exact hashes and the packaging audit are in `artifacts/teum-1.5.0-sha256.txt` and `artifacts/scene-build/release-assets.json`.
+
+The APKs and checksums are published in the private app repository's [1.5.0 release](https://github.com/ganeshapp/teum/releases/tag/v1.5.0). Existing downloadable lesson archives are unchanged. Physical phone/headphone acoustics, Bluetooth interruptions and vendor battery behavior remain checks on the intended device. The browser is a reading/layout preview; Android is the supported audio target.
+
+---
+
 # Verification — Teum 1.2.0
 
 ## Automated checks

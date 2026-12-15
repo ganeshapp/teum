@@ -6,12 +6,14 @@ import 'sentences.dart';
 import 'speech_worker.dart';
 import 'packs.dart';
 import 'life_course.dart';
+import 'life_modes.dart';
 
 class OfflineAudio extends ChangeNotifier {
   static const _channel = MethodChannel('app.teum/device');
   final PackStore packs;
   final LifeLibrary life;
   String courseId = '';
+  LifeLessonMode courseMode = LifeLessonMode.guided;
   late final SpeechWorker _worker;
   OfflineAudio({PackStore? packs, LifeLibrary? life})
     : packs = packs ?? PackStore(),
@@ -87,6 +89,7 @@ class OfflineAudio extends ChangeNotifier {
       active = r['active'] == true;
       completed = r['completed'] == true;
       courseId = r['courseId'] as String? ?? '';
+      courseMode = LifeLessonMode.fromName(r['courseMode'] as String?);
       index = r['index'] ?? 0;
       count = r['count'] ?? 0;
       positionMs = r['positionMs'] ?? 0;
@@ -249,14 +252,17 @@ class OfflineAudio extends ChangeNotifier {
     }
   }
 
-  Future<void> startCourse(LifeLesson lesson, {int? fromMs}) async {
+  Future<void> startCourse(
+    LifeLesson lesson, {
+    int? fromMs,
+    LifeLessonMode mode = LifeLessonMode.guided,
+  }) async {
     if (!supported) {
       throw StateError('Use the Android app for offline listening.');
     }
     if (preparing || managingStorage) return;
     await initialize();
     await life.initialize();
-    await life.refreshProgress();
     final pack = life.packs.installed[lesson.id];
     final path = life.file(lesson.id, 'lesson.m4a');
     if (pack == null || path == null) {
@@ -265,27 +271,80 @@ class OfflineAudio extends ChangeNotifier {
     final installedLesson = LifeLesson(
       Map<String, dynamic>.from(pack.json['course']),
     );
+    final plan = LifePlaybackPlan.forLesson(installedLesson, mode);
     await command('stop');
+    // Stopping checkpoints the live native position. Read it before choosing
+    // the resume point, including when restarting the same lesson mode.
+    await life.refreshProgress();
     ++_previewGeneration;
-    timeline = installedLesson.timeline;
+    timeline = plan.timeline;
     lessonKeys = [lesson.id];
     courseId = lesson.id;
+    courseMode = mode;
     await _channel.invokeMethod('start', {
       'path': path,
       'steps': timeline,
-      'title': lesson.title,
+      'title': '${lesson.title} · ${mode.label}',
       'courseId': lesson.id,
-      'revision': pack.revision,
-      'positionMs': fromMs ?? life.state(lesson.id).resumeAt(pack.revision),
+      'courseMode': mode.name,
+      'progressKey': mode.progressKey(lesson.id),
+      'revision': mode.progressRevision(pack.revision),
+      'sourceStartMs': plan.sourceStartMs,
+      'sourceEndMs': plan.sourceEndMs,
+      'positionMs':
+          fromMs ??
+          life
+              .state(lesson.id, mode: mode)
+              .resumeAt(mode.progressRevision(pack.revision)),
     });
     await refresh();
   }
 
   Future<void> playReference(String path) async {
     if (!supported) throw StateError('Use the Android app for audio.');
-    await command('pause');
+    final generation = await _beginReference();
+    await _playReference(path, generation);
+  }
+
+  Future<int> _beginReference() async {
+    // Claim the request before any await. A later preview or playback command
+    // must win even when this pause or an asset read has not finished yet.
+    final generation = ++_previewGeneration;
+    await _channel.invokeMethod('pause');
+    _checkReference(generation);
+    await refresh();
+    _checkReference(generation);
+    return generation;
+  }
+
+  void _checkReference(int generation) {
+    if (generation != _previewGeneration || _disposed) {
+      throw PlatformException(code: 'CANCELLED');
+    }
+  }
+
+  Future<void> _playReference(String path, int generation) async {
+    _checkReference(generation);
     await _channel.invokeMethod('speak', {'path': path, 'speed': 1.0});
     await refresh();
+  }
+
+  /// Play a reviewed clip shipped with a visual scene. The native cache is
+  /// content-addressed so updated assets cannot reuse stale recorded bytes.
+  Future<void> playBundledReference(String assetPath) async {
+    if (!supported) throw StateError('Use the Android app for audio.');
+    if (!RegExp(
+      r'^assets/scenes/audio/[a-z0-9][a-z0-9_-]*\.m4a$',
+    ).hasMatch(assetPath)) {
+      throw ArgumentError.value(assetPath, 'assetPath', 'Unknown scene clip');
+    }
+    final generation = await _beginReference();
+    final path = await _channel.invokeMethod<String>('bundledReference', {
+      'asset': assetPath,
+    });
+    _checkReference(generation);
+    if (path == null) throw StateError('Could not open the scene clip.');
+    await _playReference(path, generation);
   }
 
   Future<void> seekTo(int milliseconds) async {

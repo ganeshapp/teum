@@ -1,0 +1,431 @@
+{
+  "schema": 1,
+  "title": "Words around you",
+  "scenes": [
+    {
+      "id": "restaurant-table",
+      "title": "At the restaurant table",
+      "description": "Name what is in front of you, then ask for what you need.",
+      "image": "assets/scenes/restaurant.png",
+      "imageDescription": "An illustrated Korean restaurant table. Numbered markers match the words below.",
+      "imageAspectRatio": 1.5,
+      "lessonIds": [
+        "life-11",
+        "life-12",
+        "life-15"
+      ],
+      "items": [
+        {
+          "id": "rice",
+          "ko": "밥",
+          "en": "cooked rice",
+          "x": 0.32,
+          "y": 0.72,
+          "phraseKo": "밥 좀 주세요.",
+          "phraseEn": "Some rice, please.",
+          "note": "밥 can mean cooked rice or a meal. Here the marker points to the rice.",
+          "wordAudioAsset": "assets/scenes/audio/restaurant-table-rice-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/restaurant-table-rice-phrase.m4a"
+        },
+        {
+          "id": "stew",
+          "ko": "찌개",
+          "en": "stew",
+          "x": 0.62,
+          "y": 0.73,
+          "phraseKo": "찌개 하나 주세요.",
+          "phraseEn": "One stew, please.",
+          "note": "찌개 is a stew, often served in an earthenware pot. Here the marker names the food, not the bowl.",
+          "wordAudioAsset": "assets/scenes/audio/restaurant-table-stew-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/restaurant-table-stew-phrase.m4a"
+        },
+        {
+          "id": "side-dishes",
+          "ko": "반찬",
+          "en": "side dishes",
+          "x": 0.48,
+          "y": 0.25,
+          "phraseKo": "반찬 좀 더 주세요.",
+          "phraseEn": "Some more side dishes, please.",
+          "note": "반찬 refers to the side dishes served with a meal.",
+          "wordAudioAsset": "assets/scenes/audio/restaurant-table-side-dishes-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/restaurant-table-side-dishes-phrase.m4a"
+        },
+        {
+          "id": "chopsticks",
+          "ko": "젓가락",
+          "en": "chopsticks",
+          "x": 0.93,
+          "y": 0.87,
+          "phraseKo": "젓가락 좀 주세요.",
+          "phraseEn": "Chopsticks, please.",
+          "note": "",
+          "wordAudioAsset": "assets/scenes/audio/restaurant-table-chopsticks-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/restaurant-table-chopsticks-phrase.m4a"
+        },
+        {
+          "id": "spoon",
+          "ko": "숟가락",
+          "en": "spoon",
+          "x": 0.85,
+          "y": 0.54,
+          "phraseKo": "숟가락 좀 주세요.",
+          "phraseEn": "A spoon, please.",
+          "note": "",
+          "wordAudioAsset": "assets/scenes/audio/restaurant-table-spoon-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/restaurant-table-spoon-phrase.m4a"
+        },
+        {
+          "id": "cup",
+          "ko": "컵",
+          "en": "cup / glass",
+          "x": 0.135,
+          "y": 0.265,
+          "phraseKo": "컵 좀 주세요.",
+          "phraseEn": "A cup, please.",
+          "note": "The marker points to the drinking vessel, not what is inside.",
+          "wordAudioAsset": "assets/scenes/audio/restaurant-table-cup-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/restaurant-table-cup-phrase.m4a"
+        },
+        {
+          "id": "water",
+          "ko": "물",
+          "en": "water",
+          "x": 0.855,
+          "y": 0.21,
+          "phraseKo": "물 좀 주세요.",
+          "phraseEn": "Some water, please.",
+          "note": "The jug is the visual cue for water.",
+          "wordAudio": {
+            "lessonId": "life-04",
+            "referenceId": "w03"
+          },
+          "phraseAudio": {
+            "lessonId": "life-11",
+            "referenceId": "s07"
+          },
+          "wordAudioAsset": "assets/scenes/audio/restaurant-table-water-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/restaurant-table-water-phrase.m4a"
+        },
+        {
+          "id": "napkin",
+          "ko": "냅킨",
+          "en": "napkin",
+          "x": 0.1,
+          "y": 0.785,
+          "phraseKo": "냅킨 좀 주세요.",
+          "phraseEn": "A napkin, please.",
+          "note": "The marker points to the folded paper napkins. 휴지 is the broader everyday word for tissue.",
+          "wordAudioAsset": "assets/scenes/audio/restaurant-table-napkin-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/restaurant-table-napkin-phrase.m4a"
+        }
+      ]
+    },
+    {
+      "id": "cafe-counter",
+      "title": "At the café counter",
+      "description": "Add useful choices to your first café conversation.",
+      "image": "assets/scenes/cafe.png",
+      "imageDescription": "An illustrated café counter. Numbered markers match the words below.",
+      "imageAspectRatio": 1.5,
+      "lessonIds": [
+        "life-04",
+        "life-10",
+        "life-17"
+      ],
+      "items": [
+        {
+          "id": "coffee",
+          "ko": "커피",
+          "en": "coffee",
+          "x": 0.205,
+          "y": 0.32,
+          "phraseKo": "커피 한 잔 주세요.",
+          "phraseEn": "One coffee, please.",
+          "note": "한 잔 counts one cup or glass of a drink.",
+          "wordAudio": {
+            "lessonId": "life-04",
+            "referenceId": "w01"
+          },
+          "phraseAudio": {
+            "lessonId": "life-04",
+            "referenceId": "s01"
+          },
+          "wordAudioAsset": "assets/scenes/audio/cafe-counter-coffee-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/cafe-counter-coffee-phrase.m4a"
+        },
+        {
+          "id": "tea",
+          "ko": "차",
+          "en": "tea",
+          "x": 0.46,
+          "y": 0.33,
+          "phraseKo": "차 한 잔 주세요.",
+          "phraseEn": "One tea, please.",
+          "note": "In this setting, 차 means tea.",
+          "wordAudio": {
+            "lessonId": "life-04",
+            "referenceId": "w02"
+          },
+          "phraseAudio": {
+            "lessonId": "life-04",
+            "referenceId": "s02"
+          },
+          "wordAudioAsset": "assets/scenes/audio/cafe-counter-tea-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/cafe-counter-tea-phrase.m4a"
+        },
+        {
+          "id": "milk",
+          "ko": "우유",
+          "en": "milk",
+          "x": 0.675,
+          "y": 0.29,
+          "phraseKo": "우유는 안 마셔요.",
+          "phraseEn": "I don’t drink milk.",
+          "note": "안 before the verb makes this a negative statement.",
+          "wordAudio": {
+            "lessonId": "life-12",
+            "referenceId": "w04"
+          },
+          "phraseAudio": {
+            "lessonId": "life-12",
+            "referenceId": "s09"
+          },
+          "wordAudioAsset": "assets/scenes/audio/cafe-counter-milk-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/cafe-counter-milk-phrase.m4a"
+        },
+        {
+          "id": "sugar",
+          "ko": "설탕",
+          "en": "sugar",
+          "x": 0.86,
+          "y": 0.36,
+          "phraseKo": "설탕은 빼 주세요.",
+          "phraseEn": "Please leave out the sugar.",
+          "note": "은 highlights the thing you want left out.",
+          "wordAudio": {
+            "lessonId": "life-04",
+            "referenceId": "w07"
+          },
+          "phraseAudio": {
+            "lessonId": "life-04",
+            "referenceId": "s10"
+          },
+          "wordAudioAsset": "assets/scenes/audio/cafe-counter-sugar-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/cafe-counter-sugar-phrase.m4a"
+        },
+        {
+          "id": "water",
+          "ko": "물",
+          "en": "water",
+          "x": 0.105,
+          "y": 0.67,
+          "phraseKo": "물도 주세요.",
+          "phraseEn": "Water too, please.",
+          "note": "도 adds “too” or “also”.",
+          "wordAudio": {
+            "lessonId": "life-04",
+            "referenceId": "w03"
+          },
+          "phraseAudio": {
+            "lessonId": "life-04",
+            "referenceId": "s03"
+          },
+          "wordAudioAsset": "assets/scenes/audio/cafe-counter-water-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/cafe-counter-water-phrase.m4a"
+        },
+        {
+          "id": "cup",
+          "ko": "컵",
+          "en": "cup / glass",
+          "x": 0.33,
+          "y": 0.69,
+          "phraseKo": "컵 좀 주세요.",
+          "phraseEn": "A cup, please.",
+          "note": "The empty ceramic cup makes the object clear.",
+          "wordAudioAsset": "assets/scenes/audio/cafe-counter-cup-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/cafe-counter-cup-phrase.m4a"
+        },
+        {
+          "id": "paper-cup",
+          "ko": "종이컵",
+          "en": "paper cup",
+          "x": 0.56,
+          "y": 0.69,
+          "phraseKo": "종이컵 주세요.",
+          "phraseEn": "A paper cup, please.",
+          "note": "종이 means paper. This names the cup itself.",
+          "wordAudioAsset": "assets/scenes/audio/cafe-counter-paper-cup-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/cafe-counter-paper-cup-phrase.m4a"
+        },
+        {
+          "id": "bread",
+          "ko": "빵",
+          "en": "bread",
+          "x": 0.83,
+          "y": 0.69,
+          "phraseKo": "빵 하나 주세요.",
+          "phraseEn": "One piece of bread, please.",
+          "note": "하나 counts one item here.",
+          "wordAudioAsset": "assets/scenes/audio/cafe-counter-bread-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/cafe-counter-bread-phrase.m4a"
+        }
+      ]
+    },
+    {
+      "id": "corner-shop",
+      "title": "At the corner shop",
+      "description": "Find everyday items and practise the words around paying.",
+      "image": "assets/scenes/shop.png",
+      "imageDescription": "An illustrated convenience-shop counter. Numbered markers match the words below.",
+      "imageAspectRatio": 1.5,
+      "lessonIds": [
+        "life-05",
+        "life-13",
+        "life-15"
+      ],
+      "items": [
+        {
+          "id": "water",
+          "ko": "물",
+          "en": "water",
+          "x": 0.18,
+          "y": 0.3,
+          "phraseKo": "물은 어디에 있어요?",
+          "phraseEn": "Where is the water?",
+          "note": "The bottle is a visual cue; the word names water.",
+          "wordAudio": {
+            "lessonId": "life-04",
+            "referenceId": "w03"
+          },
+          "phraseAudio": {
+            "lessonId": "life-05",
+            "referenceId": "s12"
+          },
+          "wordAudioAsset": "assets/scenes/audio/corner-shop-water-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/corner-shop-water-phrase.m4a"
+        },
+        {
+          "id": "milk",
+          "ko": "우유",
+          "en": "milk",
+          "x": 0.37,
+          "y": 0.35,
+          "phraseKo": "우유 하나 주세요.",
+          "phraseEn": "One milk, please.",
+          "note": "Here 하나 means one carton of milk.",
+          "wordAudio": {
+            "lessonId": "life-12",
+            "referenceId": "w04"
+          },
+          "wordAudioAsset": "assets/scenes/audio/corner-shop-milk-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/corner-shop-milk-phrase.m4a"
+        },
+        {
+          "id": "gimbap",
+          "ko": "삼각김밥",
+          "en": "triangular gimbap",
+          "x": 0.58,
+          "y": 0.37,
+          "phraseKo": "삼각김밥 하나 주세요.",
+          "phraseEn": "One triangular gimbap, please.",
+          "note": "삼각 means triangular. The wrapper and triangular shape help identify it.",
+          "wordAudioAsset": "assets/scenes/audio/corner-shop-gimbap-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/corner-shop-gimbap-phrase.m4a"
+        },
+        {
+          "id": "cup-noodles",
+          "ko": "컵라면",
+          "en": "cup noodles",
+          "x": 0.82,
+          "y": 0.35,
+          "phraseKo": "컵라면 하나 주세요.",
+          "phraseEn": "One cup of instant noodles, please.",
+          "note": "컵라면 names instant noodles sold in a cup or bowl.",
+          "wordAudioAsset": "assets/scenes/audio/corner-shop-cup-noodles-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/corner-shop-cup-noodles-phrase.m4a"
+        },
+        {
+          "id": "bag",
+          "ko": "봉투",
+          "en": "bag",
+          "x": 0.14,
+          "y": 0.73,
+          "phraseKo": "봉투 주세요.",
+          "phraseEn": "A bag, please.",
+          "note": "At the checkout, 봉투 is the shopping bag.",
+          "wordAudio": {
+            "lessonId": "life-05",
+            "referenceId": "w08"
+          },
+          "phraseAudio": {
+            "lessonId": "life-05",
+            "referenceId": "s09"
+          },
+          "wordAudioAsset": "assets/scenes/audio/corner-shop-bag-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/corner-shop-bag-phrase.m4a"
+        },
+        {
+          "id": "receipt",
+          "ko": "영수증",
+          "en": "receipt",
+          "x": 0.35,
+          "y": 0.73,
+          "phraseKo": "영수증 주세요.",
+          "phraseEn": "A receipt, please.",
+          "note": "The marker points to the printed receipt.",
+          "wordAudio": {
+            "lessonId": "life-05",
+            "referenceId": "w09"
+          },
+          "phraseAudio": {
+            "lessonId": "life-05",
+            "referenceId": "s10"
+          },
+          "wordAudioAsset": "assets/scenes/audio/corner-shop-receipt-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/corner-shop-receipt-phrase.m4a"
+        },
+        {
+          "id": "card",
+          "ko": "카드",
+          "en": "card",
+          "x": 0.56,
+          "y": 0.73,
+          "phraseKo": "카드로 할게요.",
+          "phraseEn": "I’ll pay by card.",
+          "note": "로 tells how you will pay.",
+          "wordAudio": {
+            "lessonId": "life-05",
+            "referenceId": "w06"
+          },
+          "phraseAudio": {
+            "lessonId": "life-05",
+            "referenceId": "s06"
+          },
+          "wordAudioAsset": "assets/scenes/audio/corner-shop-card-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/corner-shop-card-phrase.m4a"
+        },
+        {
+          "id": "cash",
+          "ko": "현금",
+          "en": "cash",
+          "x": 0.82,
+          "y": 0.71,
+          "phraseKo": "현금으로 할게요.",
+          "phraseEn": "I’ll pay in cash.",
+          "note": "This picture represents cash rather than a particular price.",
+          "wordAudio": {
+            "lessonId": "life-05",
+            "referenceId": "w07"
+          },
+          "phraseAudio": {
+            "lessonId": "life-05",
+            "referenceId": "s07"
+          },
+          "wordAudioAsset": "assets/scenes/audio/corner-shop-cash-word.m4a",
+          "phraseAudioAsset": "assets/scenes/audio/corner-shop-cash-phrase.m4a"
+        }
+      ]
+    }
+  ]
+}

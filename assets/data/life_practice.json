@@ -1,0 +1,3696 @@
+{
+  "schema": 1,
+  "title": "Life in Korea · Put it into practice",
+  "lessons": [
+    {
+      "lessonId": "life-01",
+      "exercises": [
+        {
+          "id": "life-01-reply-1",
+          "kind": "reply",
+          "title": "Which language?",
+          "prompt": "You ask which languages a new acquaintance speaks. Listen to the answer. What do they say?",
+          "sourceRefId": "little-en",
+          "answerRefId": "little-en",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I speak a little Korean.",
+              "correct": false,
+              "feedback": "Compare the meaning: 영어 is English and 조금 is a little. The speaker says they speak a little English."
+            },
+            {
+              "id": "option-2",
+              "text": "I do not speak English well.",
+              "correct": false,
+              "feedback": "Compare the meaning: 영어 is English and 조금 is a little. The speaker says they speak a little English."
+            },
+            {
+              "id": "option-3",
+              "text": "I speak a little English.",
+              "correct": true,
+              "feedback": "Yes. 영어 is English and 조금 is a little. The speaker says they speak a little English."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the language before the amount they speak."
+            },
+            {
+              "label": "A useful piece",
+              "text": "영어 조금…"
+            }
+          ],
+          "explanation": "영어 is English and 조금 is a little. The speaker says they speak a little English."
+        },
+        {
+          "id": "life-01-reply-2",
+          "kind": "reply",
+          "title": "How much Korean?",
+          "prompt": "Someone answers a question about their Korean. Which meaning matches?",
+          "sourceRefId": "poor-ko",
+          "answerRefId": "poor-ko",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I speak a little English.",
+              "correct": false,
+              "feedback": "Compare the meaning: 잘 못해요 means not doing something well. 한국어 identifies Korean."
+            },
+            {
+              "id": "option-2",
+              "text": "I don’t speak Korean well.",
+              "correct": true,
+              "feedback": "Yes. 잘 못해요 means not doing something well. 한국어 identifies Korean."
+            },
+            {
+              "id": "option-3",
+              "text": "I speak Korean well.",
+              "correct": false,
+              "feedback": "Compare the meaning: 잘 못해요 means not doing something well. 한국어 identifies Korean."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the small negative word before 해요."
+            },
+            {
+              "label": "A useful piece",
+              "text": "잘 못…"
+            }
+          ],
+          "explanation": "잘 못해요 means not doing something well. 한국어 identifies Korean."
+        },
+        {
+          "id": "life-01-change-1",
+          "kind": "change",
+          "title": "Change the language",
+          "prompt": "Keep “I speak a little”, but change Korean to English.",
+          "sourceRefId": "little-ko",
+          "baseRefId": "little-ko",
+          "answerRefId": "little-en",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 조금 해요. Replace the language at the beginning."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "영어…"
+            }
+          ],
+          "explanation": "한국어 changes to 영어; 조금 해요 stays the same."
+        },
+        {
+          "id": "life-01-change-2",
+          "kind": "change",
+          "title": "Ask for slower speech",
+          "prompt": "You need slower speech now, rather than another repetition. Change the request.",
+          "sourceRefId": "again",
+          "baseRefId": "again",
+          "answerRefId": "slow",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 말해 주세요. Change the word that describes how to speak."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "천천히…"
+            }
+          ],
+          "explanation": "다시 asks for repetition. 천천히 asks for a slower pace."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-02",
+      "exercises": [
+        {
+          "id": "life-02-reply-1",
+          "kind": "reply",
+          "title": "Origin or home?",
+          "prompt": "You ask where someone is from. Listen to the reply.",
+          "sourceRefId": "from-korea",
+          "answerRefId": "from-korea",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I am from India.",
+              "correct": false,
+              "feedback": "Compare the meaning: 한국에서 왔어요 gives origin: Korea. It does not say where the person currently lives."
+            },
+            {
+              "id": "option-2",
+              "text": "I’m from Korea.",
+              "correct": true,
+              "feedback": "Yes. 한국에서 왔어요 gives origin: Korea. It does not say where the person currently lives."
+            },
+            {
+              "id": "option-3",
+              "text": "I live in Korea.",
+              "correct": false,
+              "feedback": "Compare the meaning: 한국에서 왔어요 gives origin: Korea. It does not say where the person currently lives."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the country and the verb at the end."
+            },
+            {
+              "label": "A useful piece",
+              "text": "한국에서…"
+            }
+          ],
+          "explanation": "한국에서 왔어요 gives origin: Korea. It does not say where the person currently lives."
+        },
+        {
+          "id": "life-02-reply-2",
+          "kind": "reply",
+          "title": "Which city?",
+          "prompt": "You ask where a new acquaintance lives. What do you hear?",
+          "sourceRefId": "busan",
+          "answerRefId": "busan",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I live in Busan.",
+              "correct": true,
+              "feedback": "Yes. 부산에 살아요 means the person lives in Busan. 왔어요 would describe where they came from."
+            },
+            {
+              "id": "option-2",
+              "text": "I live in Seoul.",
+              "correct": false,
+              "feedback": "Compare the meaning: 부산에 살아요 means the person lives in Busan. 왔어요 would describe where they came from."
+            },
+            {
+              "id": "option-3",
+              "text": "I am from Busan.",
+              "correct": false,
+              "feedback": "Compare the meaning: 부산에 살아요 means the person lives in Busan. 왔어요 would describe where they came from."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "The ending 살아요 tells you this is about living somewhere."
+            },
+            {
+              "label": "A useful piece",
+              "text": "부산에…"
+            }
+          ],
+          "explanation": "부산에 살아요 means the person lives in Busan. 왔어요 would describe where they came from."
+        },
+        {
+          "id": "life-02-change-1",
+          "kind": "change",
+          "title": "Change the city",
+          "prompt": "Keep “I live in”, but change Seoul to Busan.",
+          "sourceRefId": "seoul",
+          "baseRefId": "seoul",
+          "answerRefId": "busan",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "The location marker 에 and 살아요 stay."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "부산…"
+            }
+          ],
+          "explanation": "Replace 서울 with 부산 and keep 에 살아요."
+        },
+        {
+          "id": "life-02-change-2",
+          "kind": "change",
+          "title": "Change the origin",
+          "prompt": "Using fictional details, change “I am from India” to “I am from Korea”.",
+          "sourceRefId": "from-india",
+          "baseRefId": "from-india",
+          "answerRefId": "from-korea",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 에서 왔어요; replace the country."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "한국…"
+            }
+          ],
+          "explanation": "The country changes from 인도 to 한국. 에서 왔어요 stays."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-03",
+      "exercises": [
+        {
+          "id": "life-03-reply-1",
+          "kind": "reply",
+          "title": "Was that right?",
+          "prompt": "You try a Korean expression and ask if it is right. What does the other person answer?",
+          "sourceRefId": "s09",
+          "answerRefId": "s09",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "Yes, that’s right.",
+              "correct": true,
+              "feedback": "Yes. 네, 맞아요 confirms that it is right. It is not a request to repeat."
+            },
+            {
+              "id": "option-2",
+              "text": "Please say it again.",
+              "correct": false,
+              "feedback": "Compare the meaning: 네, 맞아요 confirms that it is right. It is not a request to repeat."
+            },
+            {
+              "id": "option-3",
+              "text": "No, I am not sure.",
+              "correct": false,
+              "feedback": "Compare the meaning: 네, 맞아요 confirms that it is right. It is not a request to repeat."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for an affirmative opening and the word about being correct."
+            },
+            {
+              "label": "A useful piece",
+              "text": "네, …"
+            }
+          ],
+          "explanation": "네, 맞아요 confirms that it is right. It is not a request to repeat."
+        },
+        {
+          "id": "life-03-reply-2",
+          "kind": "reply",
+          "title": "What is this?",
+          "prompt": "You point to an object and ask what it is. Listen to its name.",
+          "sourceRefId": "s13",
+          "answerRefId": "s13",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "It is a bag.",
+              "correct": false,
+              "feedback": "Compare the meaning: 컵 means cup. 이에요 identifies what the object is."
+            },
+            {
+              "id": "option-2",
+              "text": "It is water.",
+              "correct": false,
+              "feedback": "Compare the meaning: 컵 means cup. 이에요 identifies what the object is."
+            },
+            {
+              "id": "option-3",
+              "text": "It’s a cup.",
+              "correct": true,
+              "feedback": "Yes. 컵 means cup. 이에요 identifies what the object is."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "The object name comes before 이에요."
+            },
+            {
+              "label": "A useful piece",
+              "text": "컵…"
+            }
+          ],
+          "explanation": "컵 means cup. 이에요 identifies what the object is."
+        },
+        {
+          "id": "life-03-change-1",
+          "kind": "change",
+          "title": "Change the help you need",
+          "prompt": "Change “Please say it one more time” into a request to speak slowly.",
+          "sourceRefId": "s06",
+          "baseRefId": "s06",
+          "answerRefId": "r01-slow",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 말해 주세요. Describe the speed instead of the number of repeats."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "천천히…"
+            }
+          ],
+          "explanation": "천천히 말해 주세요 asks for slower speech. 한 번 더 asks for one more repetition."
+        },
+        {
+          "id": "life-03-change-2",
+          "kind": "change",
+          "title": "Ask for the Korean name",
+          "prompt": "You already know what the object is. Change the question to ask what it is called in Korean.",
+          "sourceRefId": "s03",
+          "baseRefId": "s03",
+          "answerRefId": "s04",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Use the word for Korean plus 로 to specify the language."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "한국어로…"
+            }
+          ],
+          "explanation": "이게 뭐예요? asks what this is. 한국어로 뭐예요? asks for the Korean word."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-04",
+      "exercises": [
+        {
+          "id": "life-04-reply-1",
+          "kind": "reply",
+          "title": "Here or takeaway?",
+          "prompt": "After you order coffee, the server asks a follow-up question. What are they asking?",
+          "sourceRefId": "s06",
+          "answerRefId": "s06",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "Would you like two coffees?",
+              "correct": false,
+              "feedback": "Compare the meaning: 여기서 드세요? asks whether you are having it here. It does not ask about temperature or quantity."
+            },
+            {
+              "id": "option-2",
+              "text": "Would you like it cold?",
+              "correct": false,
+              "feedback": "Compare the meaning: 여기서 드세요? asks whether you are having it here. It does not ask about temperature or quantity."
+            },
+            {
+              "id": "option-3",
+              "text": "Are you having it here?",
+              "correct": true,
+              "feedback": "Yes. 여기서 드세요? asks whether you are having it here. It does not ask about temperature or quantity."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for 여기서, the place where you will have it."
+            },
+            {
+              "label": "A useful piece",
+              "text": "여기서…"
+            }
+          ],
+          "explanation": "여기서 드세요? asks whether you are having it here. It does not ask about temperature or quantity."
+        },
+        {
+          "id": "life-04-reply-2",
+          "kind": "reply",
+          "title": "Did they understand?",
+          "prompt": "You ask the server to leave out the sugar. Listen to the response.",
+          "sourceRefId": "s12",
+          "answerRefId": "s12",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I am sorry; I do not understand.",
+              "correct": false,
+              "feedback": "Compare the meaning: 네, 알겠습니다 acknowledges and accepts the request: yes, understood."
+            },
+            {
+              "id": "option-2",
+              "text": "Yes, understood.",
+              "correct": true,
+              "feedback": "Yes. 네, 알겠습니다 acknowledges and accepts the request: yes, understood."
+            },
+            {
+              "id": "option-3",
+              "text": "Please say it in English.",
+              "correct": false,
+              "feedback": "Compare the meaning: 네, 알겠습니다 acknowledges and accepts the request: yes, understood."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the affirmative opening."
+            },
+            {
+              "label": "A useful piece",
+              "text": "네, …"
+            }
+          ],
+          "explanation": "네, 알겠습니다 acknowledges and accepts the request: yes, understood."
+        },
+        {
+          "id": "life-04-change-1",
+          "kind": "change",
+          "title": "Change the drink",
+          "prompt": "Keep the order for one cup, but ask for tea instead of coffee.",
+          "sourceRefId": "s01",
+          "baseRefId": "s01",
+          "answerRefId": "s02",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 한 잔 주세요 and replace the drink."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "차…"
+            }
+          ],
+          "explanation": "커피 changes to 차. The counter 한 잔 remains one cup."
+        },
+        {
+          "id": "life-04-change-2",
+          "kind": "change",
+          "title": "Make it two",
+          "prompt": "A friend joins you. Change one coffee to two coffees.",
+          "sourceRefId": "s01",
+          "baseRefId": "s01",
+          "answerRefId": "s09",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 커피 and 주세요. Change the number before 잔."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "커피 두…"
+            }
+          ],
+          "explanation": "한 잔 changes to 두 잔. 잔 is the cup/glass counter."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-05",
+      "exercises": [
+        {
+          "id": "life-05-reply-1",
+          "kind": "reply",
+          "title": "Hear the price",
+          "prompt": "You ask the cashier how much an item costs. Which price do you hear?",
+          "sourceRefId": "s02",
+          "answerRefId": "s02",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "It is thirty thousand won.",
+              "correct": false,
+              "feedback": "Compare the meaning: 삼천 is three thousand. The cashier says 삼천 원, not 오천 원 or 삼만 원."
+            },
+            {
+              "id": "option-2",
+              "text": "It’s three thousand won.",
+              "correct": true,
+              "feedback": "Yes. 삼천 is three thousand. The cashier says 삼천 원, not 오천 원 or 삼만 원."
+            },
+            {
+              "id": "option-3",
+              "text": "It is five thousand won.",
+              "correct": false,
+              "feedback": "Compare the meaning: 삼천 is three thousand. The cashier says 삼천 원, not 오천 원 or 삼만 원."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen to the number before 원."
+            },
+            {
+              "label": "A useful piece",
+              "text": "삼천…"
+            }
+          ],
+          "explanation": "삼천 is three thousand. The cashier says 삼천 원, not 오천 원 or 삼만 원."
+        },
+        {
+          "id": "life-05-reply-2",
+          "kind": "reply",
+          "title": "The checkout question",
+          "prompt": "The cashier asks one more question. What do they want to know?",
+          "sourceRefId": "s08",
+          "answerRefId": "s08",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "Do you need a bag?",
+              "correct": true,
+              "feedback": "Yes. 봉투 is a bag. 필요하세요? asks whether you need it."
+            },
+            {
+              "id": "option-2",
+              "text": "Do you need a receipt?",
+              "correct": false,
+              "feedback": "Compare the meaning: 봉투 is a bag. 필요하세요? asks whether you need it."
+            },
+            {
+              "id": "option-3",
+              "text": "Will you pay by card?",
+              "correct": false,
+              "feedback": "Compare the meaning: 봉투 is a bag. 필요하세요? asks whether you need it."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the item before 필요하세요."
+            },
+            {
+              "label": "A useful piece",
+              "text": "봉투…"
+            }
+          ],
+          "explanation": "봉투 is a bag. 필요하세요? asks whether you need it."
+        },
+        {
+          "id": "life-05-change-1",
+          "kind": "change",
+          "title": "Change how you pay",
+          "prompt": "You decide to use cash. Change your card-payment sentence.",
+          "sourceRefId": "s06",
+          "baseRefId": "s06",
+          "answerRefId": "s07",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Replace the payment method. Cash uses 현금으로."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "현금으로…"
+            }
+          ],
+          "explanation": "카드로 changes to 현금으로. 할게요 expresses what you will do."
+        },
+        {
+          "id": "life-05-change-2",
+          "kind": "change",
+          "title": "One more item",
+          "prompt": "Change one of these to two of these.",
+          "sourceRefId": "s04",
+          "baseRefId": "s04",
+          "answerRefId": "s05",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "For two items, use 두 개 after 이거."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "이거 두…"
+            }
+          ],
+          "explanation": "하나 becomes 두 개 here. The counter belongs with the new number."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-06",
+      "exercises": [
+        {
+          "id": "life-06-reply-1",
+          "kind": "reply",
+          "title": "Beside which place?",
+          "prompt": "You ask where a café is. Listen to the location.",
+          "sourceRefId": "s09",
+          "answerRefId": "s09",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "It’s next to the bank.",
+              "correct": true,
+              "feedback": "Yes. 은행 is the bank and 옆 means beside. 뒤 would be behind; 앞 would be in front."
+            },
+            {
+              "id": "option-2",
+              "text": "It is behind the bank.",
+              "correct": false,
+              "feedback": "Compare the meaning: 은행 is the bank and 옆 means beside. 뒤 would be behind; 앞 would be in front."
+            },
+            {
+              "id": "option-3",
+              "text": "It is in front of the convenience store.",
+              "correct": false,
+              "feedback": "Compare the meaning: 은행 is the bank and 옆 means beside. 뒤 would be behind; 앞 would be in front."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for both the landmark and the location word."
+            },
+            {
+              "label": "A useful piece",
+              "text": "은행 옆…"
+            }
+          ],
+          "explanation": "은행 is the bank and 옆 means beside. 뒤 would be behind; 앞 would be in front."
+        },
+        {
+          "id": "life-06-reply-2",
+          "kind": "reply",
+          "title": "Near or far?",
+          "prompt": "You ask whether the place is nearby. What does the person say?",
+          "sourceRefId": "s08",
+          "answerRefId": "s08",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "It is close to here.",
+              "correct": false,
+              "feedback": "Compare the meaning: 멀어요 means it is far. 조금 makes it a little far, not close."
+            },
+            {
+              "id": "option-2",
+              "text": "It is over there.",
+              "correct": false,
+              "feedback": "Compare the meaning: 멀어요 means it is far. 조금 makes it a little far, not close."
+            },
+            {
+              "id": "option-3",
+              "text": "It’s a little far.",
+              "correct": true,
+              "feedback": "Yes. 멀어요 means it is far. 조금 makes it a little far, not close."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen to the description after 조금."
+            },
+            {
+              "label": "A useful piece",
+              "text": "조금…"
+            }
+          ],
+          "explanation": "멀어요 means it is far. 조금 makes it a little far, not close."
+        },
+        {
+          "id": "life-06-change-1",
+          "kind": "change",
+          "title": "Find a different place",
+          "prompt": "Keep the location question, but ask for the subway station instead of the bathroom.",
+          "sourceRefId": "s01",
+          "baseRefId": "s01",
+          "answerRefId": "s02",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Replace 화장실 with 지하철역. Keep 이 어디에 있어요."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "지하철역이…"
+            }
+          ],
+          "explanation": "Both nouns end in a consonant, so the marker 이 stays."
+        },
+        {
+          "id": "life-06-change-2",
+          "kind": "change",
+          "title": "Change the answer",
+          "prompt": "You discover there is no café nearby. Change the positive answer to a negative one.",
+          "sourceRefId": "s04",
+          "baseRefId": "s04",
+          "answerRefId": "s05",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Change both the yes/no word and 있어요."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "아니요…"
+            }
+          ],
+          "explanation": "The matching negative is 아니요, 없어요. Keep both parts consistent."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-07",
+      "exercises": [
+        {
+          "id": "life-07-reply-1",
+          "kind": "reply",
+          "title": "Hear the correction",
+          "prompt": "You check whether you should go left. Listen carefully to the correction.",
+          "sourceRefId": "s11",
+          "answerRefId": "s11",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "Yes, go left.",
+              "correct": false,
+              "feedback": "Compare the meaning: 아니요 rejects left; 오른쪽 identifies right."
+            },
+            {
+              "id": "option-2",
+              "text": "No, go straight.",
+              "correct": false,
+              "feedback": "Compare the meaning: 아니요 rejects left; 오른쪽 identifies right."
+            },
+            {
+              "id": "option-3",
+              "text": "No, to the right.",
+              "correct": true,
+              "feedback": "Yes. 아니요 rejects left; 오른쪽 identifies right."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "The first word rejects your guess. Listen to the direction after it."
+            },
+            {
+              "label": "A useful piece",
+              "text": "아니요, …"
+            }
+          ],
+          "explanation": "아니요 rejects left; 오른쪽 identifies right."
+        },
+        {
+          "id": "life-07-reply-2",
+          "kind": "reply",
+          "title": "How long on foot?",
+          "prompt": "You ask how far the station is. What does the person tell you?",
+          "sourceRefId": "s09",
+          "answerRefId": "s09",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "It takes five minutes by subway.",
+              "correct": false,
+              "feedback": "Compare the meaning: 걸어서 means on foot. 오 분 is five minutes."
+            },
+            {
+              "id": "option-2",
+              "text": "It takes five minutes on foot.",
+              "correct": true,
+              "feedback": "Yes. 걸어서 means on foot. 오 분 is five minutes."
+            },
+            {
+              "id": "option-3",
+              "text": "It takes ten minutes on foot.",
+              "correct": false,
+              "feedback": "Compare the meaning: 걸어서 means on foot. 오 분 is five minutes."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the way of travelling, then the number of minutes."
+            },
+            {
+              "label": "A useful piece",
+              "text": "걸어서 오…"
+            }
+          ],
+          "explanation": "걸어서 means on foot. 오 분 is five minutes."
+        },
+        {
+          "id": "life-07-change-1",
+          "kind": "change",
+          "title": "Reverse the direction",
+          "prompt": "Change the instruction from left to right.",
+          "sourceRefId": "s02",
+          "baseRefId": "s02",
+          "answerRefId": "s03",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 으로 가세요. Replace the direction."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "오른쪽…"
+            }
+          ],
+          "explanation": "왼쪽 and 오른쪽 are left and right; the rest of the instruction stays."
+        },
+        {
+          "id": "life-07-change-2",
+          "kind": "change",
+          "title": "Move behind the bank",
+          "prompt": "The landmark is still the bank. Change beside it to behind it.",
+          "sourceRefId": "r06-s09",
+          "baseRefId": "r06-s09",
+          "answerRefId": "s07",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Replace the position word 옆 with 뒤."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "은행 뒤…"
+            }
+          ],
+          "explanation": "은행 옆에 becomes 은행 뒤에. The landmark and 있어요 stay the same."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-08",
+      "exercises": [
+        {
+          "id": "life-08-reply-1",
+          "kind": "reply",
+          "title": "Which stop?",
+          "prompt": "You ask where to get off. What instruction do you hear?",
+          "sourceRefId": "s07",
+          "answerRefId": "s07",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "Change to line two.",
+              "correct": false,
+              "feedback": "Compare the meaning: 다음 역 is the next station. 내리세요 tells you to get off there."
+            },
+            {
+              "id": "option-2",
+              "text": "Get off at the next station.",
+              "correct": true,
+              "feedback": "Yes. 다음 역 is the next station. 내리세요 tells you to get off there."
+            },
+            {
+              "id": "option-3",
+              "text": "Get on here.",
+              "correct": false,
+              "feedback": "Compare the meaning: 다음 역 is the next station. 내리세요 tells you to get off there."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the stop and the action."
+            },
+            {
+              "label": "A useful piece",
+              "text": "다음 역에서…"
+            }
+          ],
+          "explanation": "다음 역 is the next station. 내리세요 tells you to get off there."
+        },
+        {
+          "id": "life-08-reply-2",
+          "kind": "reply",
+          "title": "Check the direction",
+          "prompt": "You show someone the platform you are about to use. What do they tell you?",
+          "sourceRefId": "s12",
+          "answerRefId": "s12",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "It’s the opposite direction.",
+              "correct": true,
+              "feedback": "Yes. 반대 방향 means the opposite direction. Check your route before continuing."
+            },
+            {
+              "id": "option-2",
+              "text": "It is exit three.",
+              "correct": false,
+              "feedback": "Compare the meaning: 반대 방향 means the opposite direction. Check your route before continuing."
+            },
+            {
+              "id": "option-3",
+              "text": "Yes, this bus goes there.",
+              "correct": false,
+              "feedback": "Compare the meaning: 반대 방향 means the opposite direction. Check your route before continuing."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for a description of direction."
+            },
+            {
+              "label": "A useful piece",
+              "text": "반대…"
+            }
+          ],
+          "explanation": "반대 방향 means the opposite direction. Check your route before continuing."
+        },
+        {
+          "id": "life-08-change-1",
+          "kind": "change",
+          "title": "Getting off, not on",
+          "prompt": "Keep asking where, but ask where to get off.",
+          "sourceRefId": "s04",
+          "baseRefId": "s04",
+          "answerRefId": "s06",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Replace 타요 with the verb for getting off."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "내려요?"
+            }
+          ],
+          "explanation": "타요 is get on or ride; 내려요 is get off."
+        },
+        {
+          "id": "life-08-change-2",
+          "kind": "change",
+          "title": "Change the destination answer",
+          "prompt": "You are answering about the bus. Change “Yes, it does” to “No, it does not go there”.",
+          "sourceRefId": "s02",
+          "baseRefId": "s02",
+          "answerRefId": "s03",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Use 아니요 and place 안 before 가요."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "아니요, 안…"
+            }
+          ],
+          "explanation": "The negative answer needs both 아니요 and 안 가요."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-09",
+      "exercises": [
+        {
+          "id": "life-09-reply-1",
+          "kind": "reply",
+          "title": "Hear a time estimate",
+          "prompt": "You ask the taxi driver how long the trip will take. What is the estimate?",
+          "sourceRefId": "s06",
+          "answerRefId": "s06",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "It takes about ten minutes.",
+              "correct": true,
+              "feedback": "Yes. 십 분 is ten minutes. 정도 makes it approximate; this is a duration, not a price."
+            },
+            {
+              "id": "option-2",
+              "text": "It takes about five minutes.",
+              "correct": false,
+              "feedback": "Compare the meaning: 십 분 is ten minutes. 정도 makes it approximate; this is a duration, not a price."
+            },
+            {
+              "id": "option-3",
+              "text": "It costs ten thousand won.",
+              "correct": false,
+              "feedback": "Compare the meaning: 십 분 is ten minutes. 정도 makes it approximate; this is a duration, not a price."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the number and the unit."
+            },
+            {
+              "label": "A useful piece",
+              "text": "십 분 정도…"
+            }
+          ],
+          "explanation": "십 분 is ten minutes. 정도 makes it approximate; this is a duration, not a price."
+        },
+        {
+          "id": "life-09-reply-2",
+          "kind": "reply",
+          "title": "Why are we slow?",
+          "prompt": "The taxi is moving slowly. Listen to the driver’s explanation.",
+          "sourceRefId": "s07",
+          "answerRefId": "s07",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "It is the opposite direction.",
+              "correct": false,
+              "feedback": "Compare the meaning: 길이 막혀요 means traffic is holding things up."
+            },
+            {
+              "id": "option-2",
+              "text": "We are at the destination.",
+              "correct": false,
+              "feedback": "Compare the meaning: 길이 막혀요 means traffic is holding things up."
+            },
+            {
+              "id": "option-3",
+              "text": "There’s traffic.",
+              "correct": true,
+              "feedback": "Yes. 길이 막혀요 means traffic is holding things up."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for a description of the road."
+            },
+            {
+              "label": "A useful piece",
+              "text": "길이…"
+            }
+          ],
+          "explanation": "길이 막혀요 means traffic is holding things up."
+        },
+        {
+          "id": "life-09-change-1",
+          "kind": "change",
+          "title": "Stop a little further on",
+          "prompt": "Change “Stop here” to “Stop up ahead”.",
+          "sourceRefId": "s03",
+          "baseRefId": "s03",
+          "answerRefId": "s04",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 세워 주세요. Change the place at the beginning."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "저 앞에서…"
+            }
+          ],
+          "explanation": "여기서 becomes 저 앞에서, pointing to a place up ahead."
+        },
+        {
+          "id": "life-09-change-2",
+          "kind": "change",
+          "title": "Use the address",
+          "prompt": "You have the address ready. Ask the driver to go to this address instead of Seoul Station.",
+          "sourceRefId": "s01",
+          "baseRefId": "s01",
+          "answerRefId": "s02",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 가 주세요. Start with this address and 로."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "이 주소로…"
+            }
+          ],
+          "explanation": "서울역으로 is replaced by 이 주소로; both introduce the destination."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-10",
+      "exercises": [
+        {
+          "id": "life-10-reply-1",
+          "kind": "reply",
+          "title": "Locate the café",
+          "prompt": "You ask where the café is. Listen to the answer.",
+          "sourceRefId": "s04",
+          "answerRefId": "s04",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "It is next to the bank.",
+              "correct": false,
+              "feedback": "Compare the meaning: 맞은편 means opposite/across from. The landmark is the bank."
+            },
+            {
+              "id": "option-2",
+              "text": "It is in front of the station.",
+              "correct": false,
+              "feedback": "Compare the meaning: 맞은편 means opposite/across from. The landmark is the bank."
+            },
+            {
+              "id": "option-3",
+              "text": "It’s over there, opposite the bank.",
+              "correct": true,
+              "feedback": "Yes. 맞은편 means opposite/across from. The landmark is the bank."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the landmark and whether it is beside or across from it."
+            },
+            {
+              "label": "A useful piece",
+              "text": "은행 맞은편…"
+            }
+          ],
+          "explanation": "맞은편 means opposite/across from. The landmark is the bank."
+        },
+        {
+          "id": "life-10-reply-2",
+          "kind": "reply",
+          "title": "Can you get off?",
+          "prompt": "You ask whether you can get off here. What do you hear?",
+          "sourceRefId": "s12",
+          "answerRefId": "s12",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "Please get on here.",
+              "correct": false,
+              "feedback": "Compare the meaning: The answer is yes, followed by an instruction to get off here."
+            },
+            {
+              "id": "option-2",
+              "text": "Yes, get off here.",
+              "correct": true,
+              "feedback": "Yes. The answer is yes, followed by an instruction to get off here."
+            },
+            {
+              "id": "option-3",
+              "text": "No, get off at the next station.",
+              "correct": false,
+              "feedback": "Compare the meaning: The answer is yes, followed by an instruction to get off here."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for permission and the action after 여기서."
+            },
+            {
+              "label": "A useful piece",
+              "text": "네, 여기서…"
+            }
+          ],
+          "explanation": "The answer is yes, followed by an instruction to get off here."
+        },
+        {
+          "id": "life-10-change-1",
+          "kind": "change",
+          "title": "Take the coffee away",
+          "prompt": "Your coffee was for here. Change the plan and ask for the coffee to go.",
+          "sourceRefId": "s07",
+          "baseRefId": "s07",
+          "answerRefId": "s09",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Name the coffee, then ask for takeaway."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "커피는…"
+            }
+          ],
+          "explanation": "여기서 마실게요 says you will drink here. 커피는 포장해 주세요 changes the coffee to takeaway."
+        },
+        {
+          "id": "life-10-change-2",
+          "kind": "change",
+          "title": "Take the other part",
+          "prompt": "Now you are answering the passenger. Give permission and tell them to get off here.",
+          "sourceRefId": "s11",
+          "baseRefId": "s11",
+          "answerRefId": "s12",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Begin with yes. Turn the passenger’s question into an instruction."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "네, 여기서…"
+            }
+          ],
+          "explanation": "내려도 돼요? asks permission. 내리세요 gives the instruction in the reply."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-11",
+      "exercises": [
+        {
+          "id": "life-11-reply-1",
+          "kind": "reply",
+          "title": "Follow the server",
+          "prompt": "You ask for a table. What does the server say next?",
+          "sourceRefId": "s03",
+          "answerRefId": "s03",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "Please give me the menu.",
+              "correct": false,
+              "feedback": "Compare the meaning: 이쪽으로 오세요 invites you to come this way. Follow the server."
+            },
+            {
+              "id": "option-2",
+              "text": "Yes, please come this way.",
+              "correct": true,
+              "feedback": "Yes. 이쪽으로 오세요 invites you to come this way. Follow the server."
+            },
+            {
+              "id": "option-3",
+              "text": "There are two of us.",
+              "correct": false,
+              "feedback": "Compare the meaning: 이쪽으로 오세요 invites you to come this way. Follow the server."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for a direction followed by an invitation to move."
+            },
+            {
+              "label": "A useful piece",
+              "text": "이쪽으로…"
+            }
+          ],
+          "explanation": "이쪽으로 오세요 invites you to come this way. Follow the server."
+        },
+        {
+          "id": "life-11-reply-2",
+          "kind": "reply",
+          "title": "How spicy?",
+          "prompt": "You ask whether a dish is spicy. What is the answer?",
+          "sourceRefId": "s10",
+          "answerRefId": "s10",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "It’s a little spicy.",
+              "correct": true,
+              "feedback": "Yes. 조금 means a little. The answer still says the dish is spicy."
+            },
+            {
+              "id": "option-2",
+              "text": "It is not spicy.",
+              "correct": false,
+              "feedback": "Compare the meaning: 조금 means a little. The answer still says the dish is spicy."
+            },
+            {
+              "id": "option-3",
+              "text": "It is very spicy.",
+              "correct": false,
+              "feedback": "Compare the meaning: 조금 means a little. The answer still says the dish is spicy."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the amount before 매워요."
+            },
+            {
+              "label": "A useful piece",
+              "text": "조금…"
+            }
+          ],
+          "explanation": "조금 means a little. The answer still says the dish is spicy."
+        },
+        {
+          "id": "life-11-change-1",
+          "kind": "change",
+          "title": "Ask for a refill",
+          "prompt": "You have already had water. Change the request to ask for more water.",
+          "sourceRefId": "s07",
+          "baseRefId": "s07",
+          "answerRefId": "s08",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Add the word for more before 주세요."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "물 좀 더…"
+            }
+          ],
+          "explanation": "더 adds more. The original polite request 물 좀 주세요 stays recognizable."
+        },
+        {
+          "id": "life-11-change-2",
+          "kind": "change",
+          "title": "Coffee for both of you",
+          "prompt": "At the end of the meal, change the order from one coffee to two.",
+          "sourceRefId": "r04-s01",
+          "baseRefId": "r04-s01",
+          "answerRefId": "r04-s09",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Coffee still uses the cup counter 잔. Change 한 to 두."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "커피 두…"
+            }
+          ],
+          "explanation": "두 잔 is two cups. Keep the drink and 주세요."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-12",
+      "exercises": [
+        {
+          "id": "life-12-reply-1",
+          "kind": "reply",
+          "title": "Listen to the ingredient answer",
+          "prompt": "You ask whether the dish contains meat. Which answer do you hear?",
+          "sourceRefId": "s02",
+          "answerRefId": "s02",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "Yes, it contains meat.",
+              "correct": true,
+              "feedback": "Yes. 네 confirms that 고기, meat, is included. This says nothing about peanuts."
+            },
+            {
+              "id": "option-2",
+              "text": "No, it does not contain meat.",
+              "correct": false,
+              "feedback": "Compare the meaning: 네 confirms that 고기, meat, is included. This says nothing about peanuts."
+            },
+            {
+              "id": "option-3",
+              "text": "Yes, it contains peanuts.",
+              "correct": false,
+              "feedback": "Compare the meaning: 네 confirms that 고기, meat, is included. This says nothing about peanuts."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for both the yes/no word and the named ingredient."
+            },
+            {
+              "label": "A useful piece",
+              "text": "네, 고기…"
+            }
+          ],
+          "explanation": "네 confirms that 고기, meat, is included. This says nothing about peanuts."
+        },
+        {
+          "id": "life-12-reply-2",
+          "kind": "reply",
+          "title": "They need to check",
+          "prompt": "You ask the server to check an ingredient. What is their response?",
+          "sourceRefId": "s12",
+          "answerRefId": "s12",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I have already checked; it is fine.",
+              "correct": false,
+              "feedback": "Compare the meaning: The server asks for a moment and says they will check. They have not yet confirmed the ingredient."
+            },
+            {
+              "id": "option-2",
+              "text": "Please leave out the egg too.",
+              "correct": false,
+              "feedback": "Compare the meaning: The server asks for a moment and says they will check. They have not yet confirmed the ingredient."
+            },
+            {
+              "id": "option-3",
+              "text": "One moment. I’ll check.",
+              "correct": true,
+              "feedback": "Yes. The server asks for a moment and says they will check. They have not yet confirmed the ingredient."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the request to wait and a promised action."
+            },
+            {
+              "label": "A useful piece",
+              "text": "잠시만요. 확인해…"
+            }
+          ],
+          "explanation": "The server asks for a moment and says they will check. They have not yet confirmed the ingredient."
+        },
+        {
+          "id": "life-12-change-1",
+          "kind": "change",
+          "title": "Check a different ingredient",
+          "prompt": "Change your ingredient question from meat to peanuts.",
+          "sourceRefId": "s01",
+          "baseRefId": "s01",
+          "answerRefId": "s07",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Use 땅콩 with 들어가요? to ask whether it is included."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "땅콩…"
+            }
+          ],
+          "explanation": "The ingredient changes from 고기 to 땅콩. The model uses a short natural question."
+        },
+        {
+          "id": "life-12-change-2",
+          "kind": "change",
+          "title": "Leave out a different ingredient",
+          "prompt": "Keep the leave-it-out request, but change sugar to meat.",
+          "sourceRefId": "r04-s10",
+          "baseRefId": "r04-s10",
+          "answerRefId": "s03",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Use 고기는 before 빼 주세요."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "고기는…"
+            }
+          ],
+          "explanation": "설탕은 becomes 고기는. The topic marker changes with the noun’s ending."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-13",
+      "exercises": [
+        {
+          "id": "life-13-reply-1",
+          "kind": "reply",
+          "title": "Another colour",
+          "prompt": "You ask about available colours. What does the shop assistant say?",
+          "sourceRefId": "s03",
+          "answerRefId": "s03",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "Do you have black?",
+              "correct": false,
+              "feedback": "Compare the meaning: 흰색 is white; 도 adds too. The assistant says white is available too."
+            },
+            {
+              "id": "option-2",
+              "text": "We only have black.",
+              "correct": false,
+              "feedback": "Compare the meaning: 흰색 is white; 도 adds too. The assistant says white is available too."
+            },
+            {
+              "id": "option-3",
+              "text": "We have white too.",
+              "correct": true,
+              "feedback": "Yes. 흰색 is white; 도 adds too. The assistant says white is available too."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the colour and the small word meaning too."
+            },
+            {
+              "label": "A useful piece",
+              "text": "흰색도…"
+            }
+          ],
+          "explanation": "흰색 is white; 도 adds too. The assistant says white is available too."
+        },
+        {
+          "id": "life-13-reply-2",
+          "kind": "reply",
+          "title": "Trying it on",
+          "prompt": "You ask permission to try on an item. Listen to the answer.",
+          "sourceRefId": "s07",
+          "answerRefId": "s07",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "Please wait; you cannot try it on yet.",
+              "correct": false,
+              "feedback": "Compare the meaning: 입어 보세요 means go ahead and try it on. This is permission, not a comment about fit."
+            },
+            {
+              "id": "option-2",
+              "text": "Yes, go ahead and try it on.",
+              "correct": true,
+              "feedback": "Yes. 입어 보세요 means go ahead and try it on. This is permission, not a comment about fit."
+            },
+            {
+              "id": "option-3",
+              "text": "It is a little small.",
+              "correct": false,
+              "feedback": "Compare the meaning: 입어 보세요 means go ahead and try it on. This is permission, not a comment about fit."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for an affirmative answer and an invitation to try."
+            },
+            {
+              "label": "A useful piece",
+              "text": "네, 입어…"
+            }
+          ],
+          "explanation": "입어 보세요 means go ahead and try it on. This is permission, not a comment about fit."
+        },
+        {
+          "id": "life-13-change-1",
+          "kind": "change",
+          "title": "Change the size direction",
+          "prompt": "You need the opposite size change: ask for a slightly smaller one.",
+          "sourceRefId": "s04",
+          "baseRefId": "s04",
+          "answerRefId": "s05",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 좀 더 and 거 있어요. Replace the size description."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "좀 더 작은…"
+            }
+          ],
+          "explanation": "큰 means larger here; 작은 means smaller. The surrounding question stays."
+        },
+        {
+          "id": "life-13-change-2",
+          "kind": "change",
+          "title": "Keep looking",
+          "prompt": "Change your decision from buying this one to looking a little more.",
+          "sourceRefId": "s11",
+          "baseRefId": "s11",
+          "answerRefId": "s12",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Use the familiar 볼게요 ending for what you will do next."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "조금 더…"
+            }
+          ],
+          "explanation": "이걸로 할게요 commits to this item. 조금 더 볼게요 politely keeps the decision open."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-14",
+      "exercises": [
+        {
+          "id": "life-14-reply-1",
+          "kind": "reply",
+          "title": "Does Saturday work?",
+          "prompt": "You suggest Saturday. What does the other person say?",
+          "sourceRefId": "s06",
+          "answerRefId": "s06",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "Sunday does not work.",
+              "correct": false,
+              "feedback": "Compare the meaning: 토요일 is Saturday. 안 돼요 says that option does not work."
+            },
+            {
+              "id": "option-2",
+              "text": "Saturday doesn’t work.",
+              "correct": true,
+              "feedback": "Yes. 토요일 is Saturday. 안 돼요 says that option does not work."
+            },
+            {
+              "id": "option-3",
+              "text": "Saturday works for me.",
+              "correct": false,
+              "feedback": "Compare the meaning: 토요일 is Saturday. 안 돼요 says that option does not work."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the day, then the negative before 돼요."
+            },
+            {
+              "label": "A useful piece",
+              "text": "토요일은 안…"
+            }
+          ],
+          "explanation": "토요일 is Saturday. 안 돼요 says that option does not work."
+        },
+        {
+          "id": "life-14-reply-2",
+          "kind": "reply",
+          "title": "Hear both times",
+          "prompt": "You ask when an event starts and ends. Which answer matches?",
+          "sourceRefId": "s11",
+          "answerRefId": "s11",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "It’s from two until five.",
+              "correct": true,
+              "feedback": "Yes. The interval begins at two and ends at five: 두 시부터 다섯 시까지."
+            },
+            {
+              "id": "option-2",
+              "text": "It is from five until two.",
+              "correct": false,
+              "feedback": "Compare the meaning: The interval begins at two and ends at five: 두 시부터 다섯 시까지."
+            },
+            {
+              "id": "option-3",
+              "text": "Let’s meet at half past three.",
+              "correct": false,
+              "feedback": "Compare the meaning: The interval begins at two and ends at five: 두 시부터 다섯 시까지."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "부터 marks the beginning; 까지 marks the end."
+            },
+            {
+              "label": "A useful piece",
+              "text": "두 시부터…"
+            }
+          ],
+          "explanation": "The interval begins at two and ends at five: 두 시부터 다섯 시까지."
+        },
+        {
+          "id": "life-14-change-1",
+          "kind": "change",
+          "title": "Ask where instead",
+          "prompt": "You have settled the time. Change your meeting question to ask where.",
+          "sourceRefId": "s01",
+          "baseRefId": "s01",
+          "answerRefId": "s08",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 만날까요. Replace the question about time with one about place."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "어디에서…"
+            }
+          ],
+          "explanation": "몇 시에 asks when; 어디에서 asks where the meeting happens."
+        },
+        {
+          "id": "life-14-change-2",
+          "kind": "change",
+          "title": "Suggest half an hour later",
+          "prompt": "Move the proposed three o’clock meeting half an hour later, asking whether that suits them.",
+          "sourceRefId": "s02",
+          "baseRefId": "s02",
+          "answerRefId": "s03",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Add 반 after 세 시, then use the familiar suggestion 어때요."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "세 시 반은…"
+            }
+          ],
+          "explanation": "세 시 반 is half past three. 은 어때요? presents the changed time as a suggestion."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-15",
+      "exercises": [
+        {
+          "id": "life-15-reply-1",
+          "kind": "reply",
+          "title": "Where is that café?",
+          "prompt": "You ask where the café is. Which location do you hear?",
+          "sourceRefId": "s05",
+          "answerRefId": "s05",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "It’s opposite the station.",
+              "correct": true,
+              "feedback": "Yes. The café is opposite the station: 역 맞은편. It is not described as in front of the café."
+            },
+            {
+              "id": "option-2",
+              "text": "It is in front of the café.",
+              "correct": false,
+              "feedback": "Compare the meaning: The café is opposite the station: 역 맞은편. It is not described as in front of the café."
+            },
+            {
+              "id": "option-3",
+              "text": "It is next to the bank.",
+              "correct": false,
+              "feedback": "Compare the meaning: The café is opposite the station: 역 맞은편. It is not described as in front of the café."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Identify the landmark before the word for opposite."
+            },
+            {
+              "label": "A useful piece",
+              "text": "역 맞은편…"
+            }
+          ],
+          "explanation": "The café is opposite the station: 역 맞은편. It is not described as in front of the café."
+        },
+        {
+          "id": "life-15-reply-2",
+          "kind": "reply",
+          "title": "Check the plan",
+          "prompt": "Your friend checks the meeting arrangement. Which details are they confirming?",
+          "sourceRefId": "s12",
+          "answerRefId": "s12",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "Saturday at half past three, right?",
+              "correct": false,
+              "feedback": "Compare the meaning: 일요일 is Sunday and 세 시 반 is 3:30. 맞죠? checks those details."
+            },
+            {
+              "id": "option-2",
+              "text": "Sunday at three, right?",
+              "correct": false,
+              "feedback": "Compare the meaning: 일요일 is Sunday and 세 시 반 is 3:30. 맞죠? checks those details."
+            },
+            {
+              "id": "option-3",
+              "text": "Sunday at half past three, right?",
+              "correct": true,
+              "feedback": "Yes. 일요일 is Sunday and 세 시 반 is 3:30. 맞죠? checks those details."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the day and whether 반 is present."
+            },
+            {
+              "label": "A useful piece",
+              "text": "일요일 세 시 반…"
+            }
+          ],
+          "explanation": "일요일 is Sunday and 세 시 반 is 3:30. 맞죠? checks those details."
+        },
+        {
+          "id": "life-15-change-1",
+          "kind": "change",
+          "title": "Switch the missing detail",
+          "prompt": "The meeting time is now settled. Ask where to meet instead.",
+          "sourceRefId": "r14-s01",
+          "baseRefId": "r14-s01",
+          "answerRefId": "r14-s08",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 만날까요 and change the question word to a place."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "어디에서…"
+            }
+          ],
+          "explanation": "몇 시에 becomes 어디에서. This asks for the remaining location detail."
+        },
+        {
+          "id": "life-15-change-2",
+          "kind": "change",
+          "title": "Ask what is available",
+          "prompt": "Instead of asking the kitchen to make a dish not spicy, ask whether a non-spicy option is available.",
+          "sourceRefId": "r12-s04",
+          "baseRefId": "r12-s04",
+          "answerRefId": "s07",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Describe a non-spicy thing, then use 있어요?"
+            },
+            {
+              "label": "Start with this piece",
+              "text": "안 매운 거…"
+            }
+          ],
+          "explanation": "안 맵게 해 주세요 requests a change to a dish. 안 매운 거 있어요? asks what is available."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-16",
+      "exercises": [
+        {
+          "id": "life-16-reply-1",
+          "kind": "reply",
+          "title": "Where is the family?",
+          "prompt": "You ask whether someone’s family is in Korea too. What do they tell you?",
+          "sourceRefId": "s07",
+          "answerRefId": "s07",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "My family is in Korea.",
+              "correct": false,
+              "feedback": "Compare the meaning: The subject is the family, 가족. They are in India; the sentence does not state the speaker’s origin."
+            },
+            {
+              "id": "option-2",
+              "text": "I am from India.",
+              "correct": false,
+              "feedback": "Compare the meaning: The subject is the family, 가족. They are in India; the sentence does not state the speaker’s origin."
+            },
+            {
+              "id": "option-3",
+              "text": "My family is in India.",
+              "correct": true,
+              "feedback": "Yes. The subject is the family, 가족. They are in India; the sentence does not state the speaker’s origin."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for who is being discussed and the country after that."
+            },
+            {
+              "label": "A useful piece",
+              "text": "가족은 인도에…"
+            }
+          ],
+          "explanation": "The subject is the family, 가족. They are in India; the sentence does not state the speaker’s origin."
+        },
+        {
+          "id": "life-16-reply-2",
+          "kind": "reply",
+          "title": "Living arrangements",
+          "prompt": "You ask about someone’s home life. What does the answer mean?",
+          "sourceRefId": "s09",
+          "answerRefId": "s09",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I work for a company.",
+              "correct": false,
+              "feedback": "Compare the meaning: 혼자 means alone. 살아요 is about living, not working."
+            },
+            {
+              "id": "option-2",
+              "text": "I live alone.",
+              "correct": true,
+              "feedback": "Yes. 혼자 means alone. 살아요 is about living, not working."
+            },
+            {
+              "id": "option-3",
+              "text": "I live with a friend.",
+              "correct": false,
+              "feedback": "Compare the meaning: 혼자 means alone. 살아요 is about living, not working."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the word describing who they live with."
+            },
+            {
+              "label": "A useful piece",
+              "text": "혼자…"
+            }
+          ],
+          "explanation": "혼자 means alone. 살아요 is about living, not working."
+        },
+        {
+          "id": "life-16-change-1",
+          "kind": "change",
+          "title": "Change who you live with",
+          "prompt": "Using fictional details, change living with a friend to living alone.",
+          "sourceRefId": "s08",
+          "baseRefId": "s08",
+          "answerRefId": "s09",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Replace 친구하고 같이 with a single word meaning alone."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "혼자…"
+            }
+          ],
+          "explanation": "혼자 replaces 친구하고 같이. 살아요 stays."
+        },
+        {
+          "id": "life-16-change-2",
+          "kind": "change",
+          "title": "Home or workplace?",
+          "prompt": "Keep Seoul, but change living there to working there.",
+          "sourceRefId": "r02-seoul",
+          "baseRefId": "r02-seoul",
+          "answerRefId": "s05",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Work takes place 서울에서. Use 일해요 for working."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "서울에서…"
+            }
+          ],
+          "explanation": "서울에 살아요 describes residence; 서울에서 일해요 describes where the activity happens."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-17",
+      "exercises": [
+        {
+          "id": "life-17-reply-1",
+          "kind": "reply",
+          "title": "Which drink do they prefer?",
+          "prompt": "You ask a friend about coffee. Listen to their preference.",
+          "sourceRefId": "s05",
+          "answerRefId": "s05",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I would like to drink coffee now.",
+              "correct": false,
+              "feedback": "Compare the meaning: 차 is tea. 더 좋아요 expresses a preference here."
+            },
+            {
+              "id": "option-2",
+              "text": "I prefer tea.",
+              "correct": true,
+              "feedback": "Yes. 차 is tea. 더 좋아요 expresses a preference here."
+            },
+            {
+              "id": "option-3",
+              "text": "I prefer coffee.",
+              "correct": false,
+              "feedback": "Compare the meaning: 차 is tea. 더 좋아요 expresses a preference here."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the drink before 더 좋아요."
+            },
+            {
+              "label": "A useful piece",
+              "text": "차가 더…"
+            }
+          ],
+          "explanation": "차 is tea. 더 좋아요 expresses a preference here."
+        },
+        {
+          "id": "life-17-reply-2",
+          "kind": "reply",
+          "title": "Can they come today?",
+          "prompt": "You invite a friend to go out. What does their reply tell you?",
+          "sourceRefId": "s11",
+          "answerRefId": "s11",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I’m a little busy today.",
+              "correct": true,
+              "feedback": "Yes. 오늘 is today; 좀 바빠요 says they are a little busy now."
+            },
+            {
+              "id": "option-2",
+              "text": "Sounds good. Let’s go together.",
+              "correct": false,
+              "feedback": "Compare the meaning: 오늘 is today; 좀 바빠요 says they are a little busy now."
+            },
+            {
+              "id": "option-3",
+              "text": "I was busy yesterday.",
+              "correct": false,
+              "feedback": "Compare the meaning: 오늘 is today; 좀 바빠요 says they are a little busy now."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen to the time word and the description after it."
+            },
+            {
+              "label": "A useful piece",
+              "text": "오늘은 좀…"
+            }
+          ],
+          "explanation": "오늘 is today; 좀 바빠요 says they are a little busy now."
+        },
+        {
+          "id": "life-17-change-1",
+          "kind": "change",
+          "title": "Change the hobby",
+          "prompt": "Keep saying what you enjoy, but change going for walks to watching movies.",
+          "sourceRefId": "s02",
+          "baseRefId": "s02",
+          "answerRefId": "s03",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "The ending 거 좋아해요 stays. Use 영화 보는 for the activity."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "영화 보는…"
+            }
+          ],
+          "explanation": "산책하는 changes to 영화 보는. Both activity chunks lead into 거 좋아해요."
+        },
+        {
+          "id": "life-17-change-2",
+          "kind": "change",
+          "title": "Change what you want to do",
+          "prompt": "Change wanting to have coffee to wanting to go to the park.",
+          "sourceRefId": "s06",
+          "baseRefId": "s06",
+          "answerRefId": "s07",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 고 싶어요. Use 공원에 가 for going to the park."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "공원에 가…"
+            }
+          ],
+          "explanation": "The activity changes while the desire pattern 고 싶어요 remains."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-18",
+      "exercises": [
+        {
+          "id": "life-18-reply-1",
+          "kind": "reply",
+          "title": "Listen to the weather",
+          "prompt": "You ask a neighbour about the weather outside. What do they say?",
+          "sourceRefId": "s04",
+          "answerRefId": "s04",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "It’s raining.",
+              "correct": true,
+              "feedback": "Yes. 비 is rain. 눈 would be snow; 바람 would be wind."
+            },
+            {
+              "id": "option-2",
+              "text": "It is snowing.",
+              "correct": false,
+              "feedback": "Compare the meaning: 비 is rain. 눈 would be snow; 바람 would be wind."
+            },
+            {
+              "id": "option-3",
+              "text": "It is very windy.",
+              "correct": false,
+              "feedback": "Compare the meaning: 비 is rain. 눈 would be snow; 바람 would be wind."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen to what is coming before 와요."
+            },
+            {
+              "label": "A useful piece",
+              "text": "비가…"
+            }
+          ],
+          "explanation": "비 is rain. 눈 would be snow; 바람 would be wind."
+        },
+        {
+          "id": "life-18-reply-2",
+          "kind": "reply",
+          "title": "The resulting plan",
+          "prompt": "The weather is bad. Listen to your friend’s plan for today.",
+          "sourceRefId": "s09",
+          "answerRefId": "s09",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "So I stayed home yesterday.",
+              "correct": false,
+              "feedback": "Compare the meaning: 집에 있을 거예요 means planning to stay home. 그래서 connects that plan to the earlier reason."
+            },
+            {
+              "id": "option-2",
+              "text": "So I am going to the park today.",
+              "correct": false,
+              "feedback": "Compare the meaning: 집에 있을 거예요 means planning to stay home. 그래서 connects that plan to the earlier reason."
+            },
+            {
+              "id": "option-3",
+              "text": "So I’m going to stay home today.",
+              "correct": true,
+              "feedback": "Yes. 집에 있을 거예요 means planning to stay home. 그래서 connects that plan to the earlier reason."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the place and the future ending."
+            },
+            {
+              "label": "A useful piece",
+              "text": "오늘은 집에…"
+            }
+          ],
+          "explanation": "집에 있을 거예요 means planning to stay home. 그래서 connects that plan to the earlier reason."
+        },
+        {
+          "id": "life-18-change-1",
+          "kind": "change",
+          "title": "Change the weather",
+          "prompt": "Keep the weather pattern, but change rain to snow.",
+          "sourceRefId": "s04",
+          "baseRefId": "s04",
+          "answerRefId": "s05",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Replace 비 with 눈; keep 이/가 and 와요 appropriate to the noun."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "눈이…"
+            }
+          ],
+          "explanation": "비가 becomes 눈이 because 눈 ends in a consonant. 와요 stays."
+        },
+        {
+          "id": "life-18-change-2",
+          "kind": "change",
+          "title": "A different day",
+          "prompt": "Change your description of a slightly cold day to a really hot day.",
+          "sourceRefId": "s02",
+          "baseRefId": "s02",
+          "answerRefId": "s03",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 오늘은. Use 정말 for really and 더워요 for hot."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "오늘은 정말…"
+            }
+          ],
+          "explanation": "좀 추워요 becomes 정말 더워요. The new situation is explicitly really hot."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-19",
+      "exercises": [
+        {
+          "id": "life-19-reply-1",
+          "kind": "reply",
+          "title": "The morning routine",
+          "prompt": "You ask when someone usually gets up. Which reply do you hear?",
+          "sourceRefId": "s02",
+          "answerRefId": "s02",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I start work at nine.",
+              "correct": false,
+              "feedback": "Compare the meaning: 일곱 시 is seven o’clock. 일어나요 is getting up, not starting work."
+            },
+            {
+              "id": "option-2",
+              "text": "I usually get up at six.",
+              "correct": false,
+              "feedback": "Compare the meaning: 일곱 시 is seven o’clock. 일어나요 is getting up, not starting work."
+            },
+            {
+              "id": "option-3",
+              "text": "I usually get up at seven.",
+              "correct": true,
+              "feedback": "Yes. 일곱 시 is seven o’clock. 일어나요 is getting up, not starting work."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen to the hour before 에 일어나요."
+            },
+            {
+              "label": "A useful piece",
+              "text": "보통 일곱 시에…"
+            }
+          ],
+          "explanation": "일곱 시 is seven o’clock. 일어나요 is getting up, not starting work."
+        },
+        {
+          "id": "life-19-reply-2",
+          "kind": "reply",
+          "title": "How often at home?",
+          "prompt": "You ask about someone’s working routine. What does their reply mean?",
+          "sourceRefId": "s12",
+          "answerRefId": "s12",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I sometimes eat breakfast at home.",
+              "correct": false,
+              "feedback": "Compare the meaning: 가끔 means sometimes. 일해요 means work, so this is occasional work from home."
+            },
+            {
+              "id": "option-2",
+              "text": "I sometimes work from home.",
+              "correct": true,
+              "feedback": "Yes. 가끔 means sometimes. 일해요 means work, so this is occasional work from home."
+            },
+            {
+              "id": "option-3",
+              "text": "I work from home every day.",
+              "correct": false,
+              "feedback": "Compare the meaning: 가끔 means sometimes. 일해요 means work, so this is occasional work from home."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the frequency word and the activity at the end."
+            },
+            {
+              "label": "A useful piece",
+              "text": "가끔 집에서…"
+            }
+          ],
+          "explanation": "가끔 means sometimes. 일해요 means work, so this is occasional work from home."
+        },
+        {
+          "id": "life-19-change-1",
+          "kind": "change",
+          "title": "Change work to home",
+          "prompt": "Keep Seoul, but say you live there instead of working there.",
+          "sourceRefId": "r16-s05",
+          "baseRefId": "r16-s05",
+          "answerRefId": "r02-seoul",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Living uses 에 살아요 after the city."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "서울에…"
+            }
+          ],
+          "explanation": "서울에서 일해요 becomes 서울에 살아요. The activity and its location marker change together."
+        },
+        {
+          "id": "life-19-change-2",
+          "kind": "change",
+          "title": "Ask about getting up",
+          "prompt": "Change the time question from arranging a meeting to asking when someone usually gets up.",
+          "sourceRefId": "r14-s01",
+          "baseRefId": "r14-s01",
+          "answerRefId": "s01",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Use 보통 for usually and 일어나요 for getting up."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "보통 몇 시에…"
+            }
+          ],
+          "explanation": "The familiar 몇 시에 question now asks about the activity 일어나요; 보통 makes it a routine."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-20",
+      "exercises": [
+        {
+          "id": "life-20-reply-1",
+          "kind": "reply",
+          "title": "What happened?",
+          "prompt": "You ask about the weekend. What did your friend do?",
+          "sourceRefId": "s03",
+          "answerRefId": "s03",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I went to the park.",
+              "correct": false,
+              "feedback": "Compare the meaning: 쉬었어요 is rested in the past. 쉴 거예요 would describe a future plan."
+            },
+            {
+              "id": "option-2",
+              "text": "I rested at home.",
+              "correct": true,
+              "feedback": "Yes. 쉬었어요 is rested in the past. 쉴 거예요 would describe a future plan."
+            },
+            {
+              "id": "option-3",
+              "text": "I am going to rest at home.",
+              "correct": false,
+              "feedback": "Compare the meaning: 쉬었어요 is rested in the past. 쉴 거예요 would describe a future plan."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the place and the past ending."
+            },
+            {
+              "label": "A useful piece",
+              "text": "집에서…"
+            }
+          ],
+          "explanation": "쉬었어요 is rested in the past. 쉴 거예요 would describe a future plan."
+        },
+        {
+          "id": "life-20-reply-2",
+          "kind": "reply",
+          "title": "What is planned?",
+          "prompt": "You ask about tomorrow. What is the plan?",
+          "sourceRefId": "s09",
+          "answerRefId": "s09",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I’m going to meet a friend.",
+              "correct": true,
+              "feedback": "Yes. 만날 거예요 means going to meet. 만났어요 would mean already met."
+            },
+            {
+              "id": "option-2",
+              "text": "I met a friend.",
+              "correct": false,
+              "feedback": "Compare the meaning: 만날 거예요 means going to meet. 만났어요 would mean already met."
+            },
+            {
+              "id": "option-3",
+              "text": "I am going to rest at home.",
+              "correct": false,
+              "feedback": "Compare the meaning: 만날 거예요 means going to meet. 만났어요 would mean already met."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the person and the future ending."
+            },
+            {
+              "label": "A useful piece",
+              "text": "친구를 만날…"
+            }
+          ],
+          "explanation": "만날 거예요 means going to meet. 만났어요 would mean already met."
+        },
+        {
+          "id": "life-20-change-1",
+          "kind": "change",
+          "title": "Move it to the future",
+          "prompt": "Change meeting a friend from something you did to something you are going to do.",
+          "sourceRefId": "s02",
+          "baseRefId": "s02",
+          "answerRefId": "s09",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 친구를. Change the past verb to the future plan."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "친구를 만날…"
+            }
+          ],
+          "explanation": "만났어요 becomes 만날 거예요. The person you meet stays the same."
+        },
+        {
+          "id": "life-20-change-2",
+          "kind": "change",
+          "title": "Tomorrow’s rest",
+          "prompt": "Change resting at home from the past to a future plan.",
+          "sourceRefId": "s03",
+          "baseRefId": "s03",
+          "answerRefId": "s10",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 집에서. Use 쉴 거예요 for the plan."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "집에서 쉴…"
+            }
+          ],
+          "explanation": "쉬었어요 is past. 쉴 거예요 is a future intention."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-21",
+      "exercises": [
+        {
+          "id": "life-21-reply-1",
+          "kind": "reply",
+          "title": "The reservation question",
+          "prompt": "You begin a restaurant booking. What does the person ask you?",
+          "sourceRefId": "s03",
+          "answerRefId": "s03",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "May I have your name?",
+              "correct": true,
+              "feedback": "Yes. 성함 means name in respectful speech. The staff member is asking for the booking name."
+            },
+            {
+              "id": "option-2",
+              "text": "What time would you like?",
+              "correct": false,
+              "feedback": "Compare the meaning: 성함 means name in respectful speech. The staff member is asking for the booking name."
+            },
+            {
+              "id": "option-3",
+              "text": "How many people are coming?",
+              "correct": false,
+              "feedback": "Compare the meaning: 성함 means name in respectful speech. The staff member is asking for the booking name."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the respectful word for someone’s name."
+            },
+            {
+              "label": "A useful piece",
+              "text": "성함이…"
+            }
+          ],
+          "explanation": "성함 means name in respectful speech. The staff member is asking for the booking name."
+        },
+        {
+          "id": "life-21-reply-2",
+          "kind": "reply",
+          "title": "Can they change the time?",
+          "prompt": "You request a new reservation time. What is the response?",
+          "sourceRefId": "s11",
+          "answerRefId": "s11",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "Yes, that time is possible.",
+              "correct": false,
+              "feedback": "Compare the meaning: 그 시간은 안 돼요 says that particular time does not work. It does not cancel every possible time."
+            },
+            {
+              "id": "option-2",
+              "text": "Please wait a moment.",
+              "correct": false,
+              "feedback": "Compare the meaning: 그 시간은 안 돼요 says that particular time does not work. It does not cancel every possible time."
+            },
+            {
+              "id": "option-3",
+              "text": "That time doesn’t work.",
+              "correct": true,
+              "feedback": "Yes. 그 시간은 안 돼요 says that particular time does not work. It does not cancel every possible time."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for 안 before 돼요."
+            },
+            {
+              "label": "A useful piece",
+              "text": "그 시간은…"
+            }
+          ],
+          "explanation": "그 시간은 안 돼요 says that particular time does not work. It does not cancel every possible time."
+        },
+        {
+          "id": "life-21-change-1",
+          "kind": "change",
+          "title": "Change your booking decision",
+          "prompt": "Instead of making a reservation, ask to cancel the reservation.",
+          "sourceRefId": "s01",
+          "baseRefId": "s01",
+          "answerRefId": "s08",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Use 예약을 and the cancellation action 취소해 주세요."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "예약을…"
+            }
+          ],
+          "explanation": "예약하고 싶어요 expresses a wish to book. 예약을 취소해 주세요 requests cancellation."
+        },
+        {
+          "id": "life-21-change-2",
+          "kind": "change",
+          "title": "Reject the time, not the day",
+          "prompt": "Keep saying that an option does not work, but refer to that time instead of Saturday.",
+          "sourceRefId": "r14-s06",
+          "baseRefId": "r14-s06",
+          "answerRefId": "s11",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 안 돼요. Replace the day with 그 시간."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "그 시간은…"
+            }
+          ],
+          "explanation": "토요일은 becomes 그 시간은. The negative response stays the same."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-22",
+      "exercises": [
+        {
+          "id": "life-22-reply-1",
+          "kind": "reply",
+          "title": "Who is at the door?",
+          "prompt": "You answer the door phone. What does the caller announce?",
+          "sourceRefId": "s01",
+          "answerRefId": "s01",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "Are you at home now?",
+              "correct": false,
+              "feedback": "Compare the meaning: 택배 왔어요 announces that a delivery has arrived."
+            },
+            {
+              "id": "option-2",
+              "text": "Please ring the bell.",
+              "correct": false,
+              "feedback": "Compare the meaning: 택배 왔어요 announces that a delivery has arrived."
+            },
+            {
+              "id": "option-3",
+              "text": "Your delivery is here.",
+              "correct": true,
+              "feedback": "Yes. 택배 왔어요 announces that a delivery has arrived."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the delivery word."
+            },
+            {
+              "label": "A useful piece",
+              "text": "택배…"
+            }
+          ],
+          "explanation": "택배 왔어요 announces that a delivery has arrived."
+        },
+        {
+          "id": "life-22-reply-2",
+          "kind": "reply",
+          "title": "Where will they leave it?",
+          "prompt": "You give the courier instructions. Listen to what they agree to do.",
+          "sourceRefId": "s12",
+          "answerRefId": "s12",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I will receive it in person.",
+              "correct": false,
+              "feedback": "Compare the meaning: 문 앞에 is in front of the door. 놓을게요 is the courier’s promise to leave it there."
+            },
+            {
+              "id": "option-2",
+              "text": "Okay, I’ll leave it at the door.",
+              "correct": true,
+              "feedback": "Yes. 문 앞에 is in front of the door. 놓을게요 is the courier’s promise to leave it there."
+            },
+            {
+              "id": "option-3",
+              "text": "I will leave it with the security office.",
+              "correct": false,
+              "feedback": "Compare the meaning: 문 앞에 is in front of the door. 놓을게요 is the courier’s promise to leave it there."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the location before the promise."
+            },
+            {
+              "label": "A useful piece",
+              "text": "문 앞에…"
+            }
+          ],
+          "explanation": "문 앞에 is in front of the door. 놓을게요 is the courier’s promise to leave it there."
+        },
+        {
+          "id": "life-22-change-1",
+          "kind": "change",
+          "title": "Change the drop-off place",
+          "prompt": "Change your delivery instructions from the door to the security office.",
+          "sourceRefId": "s04",
+          "baseRefId": "s04",
+          "answerRefId": "s05",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Use 경비실에. Leaving something with an office uses 맡겨 주세요."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "경비실에…"
+            }
+          ],
+          "explanation": "문 앞에 놓아 주세요 becomes 경비실에 맡겨 주세요. The natural verb changes with this kind of handover."
+        },
+        {
+          "id": "life-22-change-2",
+          "kind": "change",
+          "title": "Answer as the courier",
+          "prompt": "Take the courier’s role. Agree to leave the package at the door.",
+          "sourceRefId": "s04",
+          "baseRefId": "s04",
+          "answerRefId": "s12",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Begin with 네. Change the request into your own promise."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "네, 문 앞에…"
+            }
+          ],
+          "explanation": "놓아 주세요 is a request to another person. 놓을게요 is your promise to do it."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-23",
+      "exercises": [
+        {
+          "id": "life-23-reply-1",
+          "kind": "reply",
+          "title": "When can the repairer come?",
+          "prompt": "You ask when someone can visit to check a problem. What do they offer?",
+          "sourceRefId": "s07",
+          "answerRefId": "s07",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I can come tomorrow afternoon.",
+              "correct": false,
+              "feedback": "Compare the meaning: 내일 is tomorrow and 오전 is morning. The offer is tomorrow morning."
+            },
+            {
+              "id": "option-2",
+              "text": "I can come tomorrow morning.",
+              "correct": true,
+              "feedback": "Yes. 내일 is tomorrow and 오전 is morning. The offer is tomorrow morning."
+            },
+            {
+              "id": "option-3",
+              "text": "I can come this afternoon.",
+              "correct": false,
+              "feedback": "Compare the meaning: 내일 is tomorrow and 오전 is morning. The offer is tomorrow morning."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the day and the part of the day."
+            },
+            {
+              "label": "A useful piece",
+              "text": "내일 오전에…"
+            }
+          ],
+          "explanation": "내일 is tomorrow and 오전 is morning. The offer is tomorrow morning."
+        },
+        {
+          "id": "life-23-reply-2",
+          "kind": "reply",
+          "title": "An approximate arrival",
+          "prompt": "You ask around what time the repairer will arrive. Listen to the answer.",
+          "sourceRefId": "s11",
+          "answerRefId": "s11",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I’ll come around three.",
+              "correct": true,
+              "feedback": "Yes. 세 시 is three. 쯤 makes it around three, rather than a promise of an exact minute."
+            },
+            {
+              "id": "option-2",
+              "text": "I will come at exactly three.",
+              "correct": false,
+              "feedback": "Compare the meaning: 세 시 is three. 쯤 makes it around three, rather than a promise of an exact minute."
+            },
+            {
+              "id": "option-3",
+              "text": "I will come around six.",
+              "correct": false,
+              "feedback": "Compare the meaning: 세 시 is three. 쯤 makes it around three, rather than a promise of an exact minute."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen to the hour and the word that makes it approximate."
+            },
+            {
+              "label": "A useful piece",
+              "text": "세 시쯤…"
+            }
+          ],
+          "explanation": "세 시 is three. 쯤 makes it around three, rather than a promise of an exact minute."
+        },
+        {
+          "id": "life-23-change-1",
+          "kind": "change",
+          "title": "Make the problem specific",
+          "prompt": "The cold water works. Change the report to say there is no hot water.",
+          "sourceRefId": "s01",
+          "baseRefId": "s01",
+          "answerRefId": "s02",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 물이 안 나와요 and put hot before water."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "뜨거운 물이…"
+            }
+          ],
+          "explanation": "뜨거운 narrows the problem to hot water. The model no longer says all running water is unavailable."
+        },
+        {
+          "id": "life-23-change-2",
+          "kind": "change",
+          "title": "Change when you are away",
+          "prompt": "Instead of saying you are not home now, say you are not home in the morning.",
+          "sourceRefId": "r22-s03",
+          "baseRefId": "r22-s03",
+          "answerRefId": "s08",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 집에 없어요. Change the time phrase."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "오전에는…"
+            }
+          ],
+          "explanation": "지금 becomes 오전에는. The rest still says you are not at home."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-24",
+      "exercises": [
+        {
+          "id": "life-24-reply-1",
+          "kind": "reply",
+          "title": "When did it begin?",
+          "prompt": "You describe pain at an appointment. What does the clinician ask next?",
+          "sourceRefId": "s07",
+          "answerRefId": "s07",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "When did it start hurting?",
+              "correct": true,
+              "feedback": "Yes. 언제부터 asks since when. The question is about the beginning of the pain, not its location."
+            },
+            {
+              "id": "option-2",
+              "text": "Where does it hurt?",
+              "correct": false,
+              "feedback": "Compare the meaning: 언제부터 asks since when. The question is about the beginning of the pain, not its location."
+            },
+            {
+              "id": "option-3",
+              "text": "Does it hurt anywhere else too?",
+              "correct": false,
+              "feedback": "Compare the meaning: 언제부터 asks since when. The question is about the beginning of the pain, not its location."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the question about time and its starting point."
+            },
+            {
+              "label": "A useful piece",
+              "text": "언제부터…"
+            }
+          ],
+          "explanation": "언제부터 asks since when. The question is about the beginning of the pain, not its location."
+        },
+        {
+          "id": "life-24-reply-2",
+          "kind": "reply",
+          "title": "A follow-up question",
+          "prompt": "After you describe one symptom, the clinician asks another question. What are they asking?",
+          "sourceRefId": "s13",
+          "answerRefId": "s13",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "When did it start hurting?",
+              "correct": false,
+              "feedback": "Compare the meaning: 다른 데도 means somewhere else too. The clinician asks whether another place hurts."
+            },
+            {
+              "id": "option-2",
+              "text": "Are you allergic to this medicine?",
+              "correct": false,
+              "feedback": "Compare the meaning: 다른 데도 means somewhere else too. The clinician asks whether another place hurts."
+            },
+            {
+              "id": "option-3",
+              "text": "Does it hurt anywhere else too?",
+              "correct": true,
+              "feedback": "Yes. 다른 데도 means somewhere else too. The clinician asks whether another place hurts."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for another place and the meaning of 도."
+            },
+            {
+              "label": "A useful piece",
+              "text": "다른 데도…"
+            }
+          ],
+          "explanation": "다른 데도 means somewhere else too. The clinician asks whether another place hurts."
+        },
+        {
+          "id": "life-24-change-1",
+          "kind": "change",
+          "title": "Change the symptom location",
+          "prompt": "Change throat pain to a headache.",
+          "sourceRefId": "s02",
+          "baseRefId": "s02",
+          "answerRefId": "s03",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 아파요. Use 머리 with the subject marker."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "머리가…"
+            }
+          ],
+          "explanation": "목이 becomes 머리가 because 머리 ends in a vowel."
+        },
+        {
+          "id": "life-24-change-2",
+          "kind": "change",
+          "title": "Make the request more tentative",
+          "prompt": "Ask for the explanation again using the more tentative “Could you…?” form.",
+          "sourceRefId": "r03-s11",
+          "baseRefId": "r03-s11",
+          "answerRefId": "s11",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 다시 설명해. Use 주실 수 있어요 to ask about ability politely."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "다시 설명해…"
+            }
+          ],
+          "explanation": "주세요 becomes 주실 수 있어요? The request is still to explain again."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-25",
+      "exercises": [
+        {
+          "id": "life-25-reply-1",
+          "kind": "reply",
+          "title": "Before the haircut",
+          "prompt": "You ask whether you can get a haircut. What does the receptionist ask?",
+          "sourceRefId": "s02",
+          "answerRefId": "s02",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "How long would you like it?",
+              "correct": false,
+              "feedback": "Compare the meaning: 예약하셨어요? asks whether you made a reservation."
+            },
+            {
+              "id": "option-2",
+              "text": "Would you like to pay by card?",
+              "correct": false,
+              "feedback": "Compare the meaning: 예약하셨어요? asks whether you made a reservation."
+            },
+            {
+              "id": "option-3",
+              "text": "Do you have a reservation?",
+              "correct": true,
+              "feedback": "Yes. 예약하셨어요? asks whether you made a reservation."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the booking word."
+            },
+            {
+              "label": "A useful piece",
+              "text": "예약…"
+            }
+          ],
+          "explanation": "예약하셨어요? asks whether you made a reservation."
+        },
+        {
+          "id": "life-25-reply-2",
+          "kind": "reply",
+          "title": "How long is the wait?",
+          "prompt": "You ask how long you need to wait. What is the answer?",
+          "sourceRefId": "s05",
+          "answerRefId": "s05",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "The haircut costs twenty thousand won.",
+              "correct": false,
+              "feedback": "Compare the meaning: 이십 분 is twenty minutes. 기다리셔야 해요 says you need to wait."
+            },
+            {
+              "id": "option-2",
+              "text": "You’ll need to wait about twenty minutes.",
+              "correct": true,
+              "feedback": "Yes. 이십 분 is twenty minutes. 기다리셔야 해요 says you need to wait."
+            },
+            {
+              "id": "option-3",
+              "text": "You need to wait about ten minutes.",
+              "correct": false,
+              "feedback": "Compare the meaning: 이십 분 is twenty minutes. 기다리셔야 해요 says you need to wait."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the number, the unit, and the waiting verb."
+            },
+            {
+              "label": "A useful piece",
+              "text": "이십 분 정도…"
+            }
+          ],
+          "explanation": "이십 분 is twenty minutes. 기다리셔야 해요 says you need to wait."
+        },
+        {
+          "id": "life-25-change-1",
+          "kind": "change",
+          "title": "Change your booking status",
+          "prompt": "Using a practice situation, change “I have a reservation” to “No, I haven’t booked”.",
+          "sourceRefId": "r21-s05",
+          "baseRefId": "r21-s05",
+          "answerRefId": "s03",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Use 아니요, then put 안 before 했어요."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "아니요, 예약…"
+            }
+          ],
+          "explanation": "예약했어요 becomes 예약 안 했어요. 아니요 makes the reply to the receptionist explicit."
+        },
+        {
+          "id": "life-25-change-2",
+          "kind": "change",
+          "title": "Show the length you want",
+          "prompt": "Instead of asking for just a little to be cut, point to your desired length and ask for that length.",
+          "sourceRefId": "s06",
+          "baseRefId": "s06",
+          "answerRefId": "s07",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 잘라 주세요. Replace 조금만 with 이 정도로."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "이 정도로…"
+            }
+          ],
+          "explanation": "이 정도로 refers to the length you indicate. It is a different instruction from simply cutting a little."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-26",
+      "exercises": [
+        {
+          "id": "life-26-reply-1",
+          "kind": "reply",
+          "title": "Hear the reason",
+          "prompt": "You ask why someone prefers an item. Which reason do you hear?",
+          "sourceRefId": "s02",
+          "answerRefId": "s02",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I like it because it is close to home.",
+              "correct": false,
+              "feedback": "Compare the meaning: 편해서 gives comfort as the reason. 더 makes it more comfortable."
+            },
+            {
+              "id": "option-2",
+              "text": "I like it because it’s more comfortable.",
+              "correct": true,
+              "feedback": "Yes. 편해서 gives comfort as the reason. 더 makes it more comfortable."
+            },
+            {
+              "id": "option-3",
+              "text": "I like it because it is cheaper.",
+              "correct": false,
+              "feedback": "Compare the meaning: 편해서 gives comfort as the reason. 더 makes it more comfortable."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the description connected to 서."
+            },
+            {
+              "label": "A useful piece",
+              "text": "더 편해서…"
+            }
+          ],
+          "explanation": "편해서 gives comfort as the reason. 더 makes it more comfortable."
+        },
+        {
+          "id": "life-26-reply-2",
+          "kind": "reply",
+          "title": "Will they buy it?",
+          "prompt": "You ask whether your friend will buy an item. Listen to the decision and reason.",
+          "sourceRefId": "s03",
+          "answerRefId": "s03",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "It’s too expensive, so I’m not going to buy it.",
+              "correct": true,
+              "feedback": "Yes. 비싸서 gives the price reason. 안 살 거예요 says they are not going to buy it."
+            },
+            {
+              "id": "option-2",
+              "text": "It is cheap, so I am going to buy it.",
+              "correct": false,
+              "feedback": "Compare the meaning: 비싸서 gives the price reason. 안 살 거예요 says they are not going to buy it."
+            },
+            {
+              "id": "option-3",
+              "text": "It is too expensive, but I already bought it.",
+              "correct": false,
+              "feedback": "Compare the meaning: 비싸서 gives the price reason. 안 살 거예요 says they are not going to buy it."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the price description and the negative future decision."
+            },
+            {
+              "label": "A useful piece",
+              "text": "너무 비싸서…"
+            }
+          ],
+          "explanation": "비싸서 gives the price reason. 안 살 거예요 says they are not going to buy it."
+        },
+        {
+          "id": "life-26-change-1",
+          "kind": "change",
+          "title": "Change the reason",
+          "prompt": "Keep saying why you like it, but make the reason being close to home instead of comfort.",
+          "sourceRefId": "s02",
+          "baseRefId": "s02",
+          "answerRefId": "s05",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "End with 좋아요. Use 집에서 가까워서 for the new reason."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "집에서 가까워서…"
+            }
+          ],
+          "explanation": "더 편해서 changes to 집에서 가까워서. Both clauses explain the preference."
+        },
+        {
+          "id": "life-26-change-2",
+          "kind": "change",
+          "title": "Add what happened because of it",
+          "prompt": "Use the rain as a reason and add that you stayed home.",
+          "sourceRefId": "r18-s04",
+          "baseRefId": "r18-s04",
+          "answerRefId": "s07",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Connect 비가 와 with 서, then add the past action at home."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "비가 와서…"
+            }
+          ],
+          "explanation": "The weather statement becomes a reason: 비가 와서. 집에 있었어요 tells what happened because of it."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-27",
+      "exercises": [
+        {
+          "id": "life-27-reply-1",
+          "kind": "reply",
+          "title": "Have they seen it?",
+          "prompt": "You ask whether someone has seen your wallet. What is their answer?",
+          "sourceRefId": "s08",
+          "answerRefId": "s08",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "No, I haven’t seen it.",
+              "correct": true,
+              "feedback": "Yes. 못 봤어요 means they have not seen it. It is different from saying they do not know where you lost it."
+            },
+            {
+              "id": "option-2",
+              "text": "Yes, I found it.",
+              "correct": false,
+              "feedback": "Compare the meaning: 못 봤어요 means they have not seen it. It is different from saying they do not know where you lost it."
+            },
+            {
+              "id": "option-3",
+              "text": "I do not know where I lost it.",
+              "correct": false,
+              "feedback": "Compare the meaning: 못 봤어요 means they have not seen it. It is different from saying they do not know where you lost it."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the negative response and the verb about seeing."
+            },
+            {
+              "label": "A useful piece",
+              "text": "아니요, 못…"
+            }
+          ],
+          "explanation": "못 봤어요 means they have not seen it. It is different from saying they do not know where you lost it."
+        },
+        {
+          "id": "life-27-reply-2",
+          "kind": "reply",
+          "title": "A conditional promise",
+          "prompt": "You leave your number with the staff. What do they promise?",
+          "sourceRefId": "s14",
+          "answerRefId": "s14",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I have found it and will call now.",
+              "correct": false,
+              "feedback": "Compare the meaning: 찾으면 means if they find it. 연락할게요 is a promise to contact you then, not confirmation that it is found."
+            },
+            {
+              "id": "option-2",
+              "text": "Please contact me when you arrive.",
+              "correct": false,
+              "feedback": "Compare the meaning: 찾으면 means if they find it. 연락할게요 is a promise to contact you then, not confirmation that it is found."
+            },
+            {
+              "id": "option-3",
+              "text": "I’ll contact you if I find it.",
+              "correct": true,
+              "feedback": "Yes. 찾으면 means if they find it. 연락할게요 is a promise to contact you then, not confirmation that it is found."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the condition before the promise."
+            },
+            {
+              "label": "A useful piece",
+              "text": "찾으면…"
+            }
+          ],
+          "explanation": "찾으면 means if they find it. 연락할게요 is a promise to contact you then, not confirmation that it is found."
+        },
+        {
+          "id": "life-27-change-1",
+          "kind": "change",
+          "title": "Answer as the helper",
+          "prompt": "Take the helper’s role. Promise to contact the owner if you find it.",
+          "sourceRefId": "s10",
+          "baseRefId": "s10",
+          "answerRefId": "s14",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 찾으면. Change the request 연락해 주세요 into your own promise."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "찾으면 연락…"
+            }
+          ],
+          "explanation": "연락해 주세요 asks the other person to contact you. 연락할게요 promises that you will contact them."
+        },
+        {
+          "id": "life-27-change-2",
+          "kind": "change",
+          "title": "The situation is resolved",
+          "prompt": "You have now found the wallet. Replace the report of losing it with a relieved reply and thanks.",
+          "sourceRefId": "s01",
+          "baseRefId": "s01",
+          "answerRefId": "s12",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Use 찾았어요 for finding it, followed by thanks."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "아, 찾았어요…"
+            }
+          ],
+          "explanation": "잃어버렸어요 reports losing something. 찾았어요 reports that you found it; 감사합니다 thanks the helper."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-28",
+      "exercises": [
+        {
+          "id": "life-28-reply-1",
+          "kind": "reply",
+          "title": "Will they fix the order?",
+          "prompt": "You explain that the drink is not what you ordered. What does the server say?",
+          "sourceRefId": "s04",
+          "answerRefId": "s04",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "No, I cannot change it.",
+              "correct": false,
+              "feedback": "Compare the meaning: 바꿔 드릴게요 is the server’s promise to change it for you. It is not another request from the customer."
+            },
+            {
+              "id": "option-2",
+              "text": "Please change it to a hot one.",
+              "correct": false,
+              "feedback": "Compare the meaning: 바꿔 드릴게요 is the server’s promise to change it for you. It is not another request from the customer."
+            },
+            {
+              "id": "option-3",
+              "text": "Yes, I’ll change it for you.",
+              "correct": true,
+              "feedback": "Yes. 바꿔 드릴게요 is the server’s promise to change it for you. It is not another request from the customer."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the affirmative and who is promising the change."
+            },
+            {
+              "label": "A useful piece",
+              "text": "네, 바꿔…"
+            }
+          ],
+          "explanation": "바꿔 드릴게요 is the server’s promise to change it for you. It is not another request from the customer."
+        },
+        {
+          "id": "life-28-reply-2",
+          "kind": "reply",
+          "title": "Your friend’s response",
+          "prompt": "You say you will be late. Listen to your friend’s reply.",
+          "sourceRefId": "s09",
+          "answerRefId": "s09",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "Please come as quickly as possible.",
+              "correct": false,
+              "feedback": "Compare the meaning: 괜찮아요 reassures you. 천천히 오세요 tells you to take your time coming."
+            },
+            {
+              "id": "option-2",
+              "text": "That’s okay. Take your time getting here.",
+              "correct": true,
+              "feedback": "Yes. 괜찮아요 reassures you. 천천히 오세요 tells you to take your time coming."
+            },
+            {
+              "id": "option-3",
+              "text": "I think I will be ten minutes late.",
+              "correct": false,
+              "feedback": "Compare the meaning: 괜찮아요 reassures you. 천천히 오세요 tells you to take your time coming."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for reassurance and the pace they ask for."
+            },
+            {
+              "label": "A useful piece",
+              "text": "괜찮아요. 천천히…"
+            }
+          ],
+          "explanation": "괜찮아요 reassures you. 천천히 오세요 tells you to take your time coming."
+        },
+        {
+          "id": "life-28-change-1",
+          "kind": "change",
+          "title": "Give a useful estimate",
+          "prompt": "Keep saying you think you will be late, but replace “a little” with “about ten minutes”.",
+          "sourceRefId": "s07",
+          "baseRefId": "s07",
+          "answerRefId": "s08",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 늦을 것 같아요. Start with 십 분쯤."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "십 분쯤…"
+            }
+          ],
+          "explanation": "조금 is replaced by 십 분쯤. The uncertainty 늦을 것 같아요 remains."
+        },
+        {
+          "id": "life-28-change-2",
+          "kind": "change",
+          "title": "Correct the drink",
+          "prompt": "You already received the wrong drink. Change a hot-drink request into a request to change it to a hot one.",
+          "sourceRefId": "r04-s04",
+          "baseRefId": "r04-s04",
+          "answerRefId": "s03",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 따뜻한 걸로. Insert the change action before 주세요."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "따뜻한 걸로 바꿔…"
+            }
+          ],
+          "explanation": "주세요 becomes 바꿔 주세요. This makes clear that an existing item needs changing."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-29",
+      "exercises": [
+        {
+          "id": "life-29-reply-1",
+          "kind": "reply",
+          "title": "How is life going?",
+          "prompt": "You ask about life in Korea. Which answer do you hear?",
+          "sourceRefId": "s04",
+          "answerRefId": "s04",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "It used to be interesting, but now it is difficult.",
+              "correct": false,
+              "feedback": "Compare the meaning: 하지만 introduces a contrast. 가끔 means sometimes, so the difficulty is not described as constant."
+            },
+            {
+              "id": "option-2",
+              "text": "It’s interesting, but sometimes difficult.",
+              "correct": true,
+              "feedback": "Yes. 하지만 introduces a contrast. 가끔 means sometimes, so the difficulty is not described as constant."
+            },
+            {
+              "id": "option-3",
+              "text": "It is always easy and interesting.",
+              "correct": false,
+              "feedback": "Compare the meaning: 하지만 introduces a contrast. 가끔 means sometimes, so the difficulty is not described as constant."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the contrast and the frequency of the difficulty."
+            },
+            {
+              "label": "A useful piece",
+              "text": "하지만 가끔…"
+            }
+          ],
+          "explanation": "하지만 introduces a contrast. 가끔 means sometimes, so the difficulty is not described as constant."
+        },
+        {
+          "id": "life-29-reply-2",
+          "kind": "reply",
+          "title": "Their favourite part",
+          "prompt": "You ask what your friend likes most. What do they choose?",
+          "sourceRefId": "s06",
+          "answerRefId": "s06",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "I like the food most.",
+              "correct": true,
+              "feedback": "Yes. 음식 is food. 제일 좋아요 means liking it most."
+            },
+            {
+              "id": "option-2",
+              "text": "I like the weather most.",
+              "correct": false,
+              "feedback": "Compare the meaning: 음식 is food. 제일 좋아요 means liking it most."
+            },
+            {
+              "id": "option-3",
+              "text": "I like the food a little.",
+              "correct": false,
+              "feedback": "Compare the meaning: 음식 is food. 제일 좋아요 means liking it most."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the thing before 제일 좋아요."
+            },
+            {
+              "label": "A useful piece",
+              "text": "음식이…"
+            }
+          ],
+          "explanation": "음식 is food. 제일 좋아요 means liking it most."
+        },
+        {
+          "id": "life-29-change-1",
+          "kind": "change",
+          "title": "Ask about a particular weekend",
+          "prompt": "Change the question about usual weekends to a question about what they did at the weekend.",
+          "sourceRefId": "s11",
+          "baseRefId": "s11",
+          "answerRefId": "r20-s01",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Drop 보통 and use the past activity question 뭐 했어요."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "주말에…"
+            }
+          ],
+          "explanation": "보통 뭐 해요? asks about a routine. 뭐 했어요? asks about a completed occasion."
+        },
+        {
+          "id": "life-29-change-2",
+          "kind": "change",
+          "title": "Change the daily habit",
+          "prompt": "Keep talking about a daily habit, but say you listen a little every day instead of exercising.",
+          "sourceRefId": "r19-s11",
+          "baseRefId": "r19-s11",
+          "answerRefId": "s08",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Keep 매일. Use 조금씩 들어요 for listening a little at a time."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "매일 조금씩…"
+            }
+          ],
+          "explanation": "The habit changes from 운동해요 to 조금씩 들어요. 매일 keeps the daily frequency."
+        }
+      ]
+    },
+    {
+      "lessonId": "life-30",
+      "exercises": [
+        {
+          "id": "life-30-reply-1",
+          "kind": "reply",
+          "title": "Where will your friend wait?",
+          "prompt": "It is raining while you are on your way to meet. Listen to your friend’s new plan.",
+          "sourceRefId": "s02",
+          "answerRefId": "s02",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "It’s raining, so I’ll wait inside.",
+              "correct": true,
+              "feedback": "Yes. 비가 와서 gives rain as the reason. 안에서 기다릴게요 is a promise to wait inside."
+            },
+            {
+              "id": "option-2",
+              "text": "It is raining, so I will wait outside.",
+              "correct": false,
+              "feedback": "Compare the meaning: 비가 와서 gives rain as the reason. 안에서 기다릴게요 is a promise to wait inside."
+            },
+            {
+              "id": "option-3",
+              "text": "It rained, so I waited at home.",
+              "correct": false,
+              "feedback": "Compare the meaning: 비가 와서 gives rain as the reason. 안에서 기다릴게요 is a promise to wait inside."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen for the reason and the location before the promise."
+            },
+            {
+              "label": "A useful piece",
+              "text": "비가 와서 안에서…"
+            }
+          ],
+          "explanation": "비가 와서 gives rain as the reason. 안에서 기다릴게요 is a promise to wait inside."
+        },
+        {
+          "id": "life-30-reply-2",
+          "kind": "reply",
+          "title": "Keeping in touch",
+          "prompt": "You suggest meeting again next weekend. What does your friend say?",
+          "sourceRefId": "s14",
+          "answerRefId": "s14",
+          "choices": [
+            {
+              "id": "option-1",
+              "text": "Sounds good. I will call when I arrive.",
+              "correct": false,
+              "feedback": "Compare the meaning: 시간 되면 means when you have time. The friend agrees and asks you to get in touch then."
+            },
+            {
+              "id": "option-2",
+              "text": "Please call me only if you find the wallet.",
+              "correct": false,
+              "feedback": "Compare the meaning: 시간 되면 means when you have time. The friend agrees and asks you to get in touch then."
+            },
+            {
+              "id": "option-3",
+              "text": "Sounds good. Contact me when you have time.",
+              "correct": true,
+              "feedback": "Yes. 시간 되면 means when you have time. The friend agrees and asks you to get in touch then."
+            }
+          ],
+          "hints": [
+            {
+              "label": "Listening cue",
+              "text": "Listen to the condition for contacting them."
+            },
+            {
+              "label": "A useful piece",
+              "text": "시간 되면…"
+            }
+          ],
+          "explanation": "시간 되면 means when you have time. The friend agrees and asks you to get in touch then."
+        },
+        {
+          "id": "life-30-change-1",
+          "kind": "change",
+          "title": "Use the polite request at a meal",
+          "prompt": "Keep the polite “Could you…?” pattern, but ask to leave out the meat instead of checking something.",
+          "sourceRefId": "r23-s05",
+          "baseRefId": "r23-s05",
+          "answerRefId": "s08",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Use 고기는 and 빼. Keep 주실 수 있어요."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "고기는 빼…"
+            }
+          ],
+          "explanation": "확인해 changes to 고기는 빼. The same polite request pattern works in the restaurant."
+        },
+        {
+          "id": "life-30-change-2",
+          "kind": "change",
+          "title": "Change the reason to get in touch",
+          "prompt": "Agree to the plan, then ask the person to contact you when they have time instead of if they find something.",
+          "sourceRefId": "r27-s10",
+          "baseRefId": "r27-s10",
+          "answerRefId": "s14",
+          "hints": [
+            {
+              "label": "Think about the change",
+              "text": "Start with 좋아요. Change 찾으면 to 시간 되면."
+            },
+            {
+              "label": "Start with this piece",
+              "text": "좋아요. 시간 되면…"
+            }
+          ],
+          "explanation": "찾으면 depends on finding something; 시간 되면 depends on having time. 연락해 주세요 remains the request."
+        }
+      ]
+    }
+  ]
+}

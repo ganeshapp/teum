@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../core/audio.dart';
 import '../core/life_course.dart';
+import '../core/life_modes.dart';
 import '../core/pack_manifest.dart';
 import '../ui/design.dart';
+import 'life_practice.dart';
+import 'visual_scenes.dart';
 
 String lifeTime(int ms) =>
     '${ms ~/ 60000}:${((ms ~/ 1000) % 60).toString().padLeft(2, '0')}';
@@ -122,6 +125,42 @@ class _LifeCourseScreenState extends State<LifeCourseScreen> {
                             : 'Open lesson ${next.number}',
                       ),
                     ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
+            Surface(
+              color: mint,
+              onTap:
+                  () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => VisualScenesScreen(audio: widget.audio),
+                    ),
+                  ),
+              child: const Row(
+                children: [
+                  Icon(Icons.touch_app_outlined, color: green),
+                  SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Visual lessons',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        SizedBox(height: 5),
+                        Text(
+                          'Everyday Korean through pictures, conversations, and recall.',
+                          style: TextStyle(color: muted, height: 1.5),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right_rounded, color: green),
                 ],
               ),
             ),
@@ -278,6 +317,9 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
       library.lessons.where((l) => l.id == widget.lesson.id).firstOrNull ??
       widget.lesson;
   int tab = 0;
+  LifeLessonMode mode = LifeLessonMode.guided;
+  LifePlaybackPlan? get plan =>
+      lesson.timeline.isEmpty ? null : LifePlaybackPlan.forLesson(lesson, mode);
   final _scroll = ScrollController();
   String query = '', previewId = '', actionError = '';
   bool acting = false;
@@ -286,6 +328,7 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    if (audio.courseId == widget.lesson.id) mode = audio.courseMode;
     library.initialize();
     _timer = Timer.periodic(
       const Duration(seconds: 3),
@@ -334,8 +377,66 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
       final success = await library.packs.download(pack);
       if (!success || !mounted) return;
     }
-    await audio.startCourse(lesson, fromMs: fromMs);
+    await audio.startCourse(lesson, mode: mode, fromMs: fromMs);
   });
+  Future<void> selectMode(LifeLessonMode next) => run(() async {
+    if (mode == next) return;
+    if (audio.courseId == lesson.id && audio.playing) {
+      await audio.command('pause');
+    }
+    await library.refreshProgress();
+    if (mounted) setState(() => mode = next);
+  });
+
+  void selectTab(int next) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() {
+      tab = next;
+      query = '';
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _scroll.hasClients) _scroll.jumpTo(0);
+    });
+  }
+
+  Widget practiceCard(
+    String title,
+    String description,
+    IconData icon,
+    VoidCallback open,
+  ) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Surface(
+      onTap: open,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: green),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  description,
+                  style: const TextStyle(color: muted, height: 1.5),
+                ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right_rounded, color: green),
+        ],
+      ),
+    ),
+  );
   Future<void> preview(Map<String, dynamic> ref) async {
     final path = library.file(lesson.id, ref['audio'] as String? ?? '');
     if (path == null) {
@@ -439,19 +540,14 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                             'Sentences',
                             'Words',
                             'Patterns',
+                            'Practise',
                           ].indexed)
                         Padding(
                           padding: const EdgeInsets.only(right: 8),
                           child: ChoiceChip(
                             label: Text(label),
                             selected: tab == i,
-                            onSelected: (_) {
-                              setState(() {
-                                tab = i;
-                                query = '';
-                              });
-                              if (_scroll.hasClients) _scroll.jumpTo(0);
-                            },
+                            onSelected: (_) => selectTab(i),
                           ),
                         ),
                     ],
@@ -472,7 +568,7 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                     await library.refreshProgress();
                   }
                   if (choice == 'restart') {
-                    await audio.startCourse(lesson, fromMs: 0);
+                    await audio.startCourse(lesson, mode: mode, fromMs: 0);
                   }
                 }),
             itemBuilder:
@@ -493,8 +589,11 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
       listenable: Listenable.merge([library, audio]),
       builder: (context, _) {
         final current =
-            audio.courseId == lesson.id && (audio.active || audio.completed);
-        final state = library.state(lesson.id);
+            audio.courseId == lesson.id &&
+            audio.courseMode == mode &&
+            (audio.active || audio.completed);
+        final state = library.state(lesson.id, mode: mode);
+        final duration = plan?.durationMs ?? lesson.durationMs;
         final position = current ? audio.positionMs : state.positionMs;
         final pack = library.packFor(lesson.id);
         final installed = library.packs.installed.containsKey(lesson.id);
@@ -520,6 +619,7 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                 )
                 .toList();
         return ListView(
+          key: ValueKey('life-lesson-tab-$tab'),
           controller: _scroll,
           padding: const EdgeInsets.fromLTRB(24, 10, 24, 32),
           children: [
@@ -537,9 +637,31 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
               style: const TextStyle(color: muted, height: 1.5),
             ),
             const SizedBox(height: 20),
+            if (pack != null && tab == 0) ...[
+              const Eyebrow('CHOOSE YOUR SESSION'),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final option in LifePlaybackPlan.availableModes(lesson))
+                    ChoiceChip(
+                      label: Text(option.label),
+                      selected: mode == option,
+                      onSelected: acting ? null : (_) => selectMode(option),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(
+                mode.description,
+                style: const TextStyle(color: muted, height: 1.5),
+              ),
+              const SizedBox(height: 16),
+            ],
             if (pack != null && tab > 0)
               TextButton.icon(
-                onPressed: () => setState(() => tab = 0),
+                onPressed: () => selectTab(0),
                 icon: const Icon(Icons.headphones_outlined),
                 label: Text(
                   installed
@@ -566,7 +688,7 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                           ),
                         ),
                         Text(
-                          lifeTime(lesson.durationMs),
+                          lifeTime(duration),
                           style: const TextStyle(color: muted),
                         ),
                       ],
@@ -587,7 +709,7 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                     ClipRRect(
                       borderRadius: BorderRadius.circular(8),
                       child: LinearProgressIndicator(
-                        value: (position / lesson.durationMs).clamp(0, 1),
+                        value: (position / duration).clamp(0, 1),
                         backgroundColor: Colors.white,
                         color: green,
                         minHeight: 6,
@@ -595,7 +717,7 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      '${lifeTime(position)} / ${lifeTime(lesson.durationMs)}',
+                      '${lifeTime(position)} / ${lifeTime(duration)}',
                       style: const TextStyle(color: muted, fontSize: 12),
                     ),
                     const SizedBox(height: 14),
@@ -658,14 +780,18 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                             installed
                                 ? (state.positionMs > 0 && !state.completed
                                     ? 'Resume at ${lifeTime(state.positionMs)}'
-                                    : 'Play lesson')
+                                    : 'Play ${mode == LifeLessonMode.guided
+                                        ? 'lesson'
+                                        : mode == LifeLessonMode.rehearsal
+                                        ? 'rehearsal'
+                                        : 'review'}')
                                 : 'Download & listen · ${storageSize(pack.downloadBytes)}',
                           ),
                         ),
                       ),
                     const SizedBox(height: 10),
                     const Text(
-                      'Your place is saved. References below won’t move your lesson bookmark.',
+                      'Each session keeps its own place. Hearing a word or phrase won’t move your lesson bookmark.',
                       style: TextStyle(color: muted, fontSize: 12, height: 1.5),
                     ),
                   ],
@@ -700,7 +826,7 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
               ),
             const SizedBox(height: 20),
             if (pack != null) ...[
-              if (tab > 0) ...[
+              if (tab > 0 && tab < 4) ...[
                 TextField(
                   key: ValueKey(tab),
                   onChanged: (s) => setState(() => query = s),
@@ -720,6 +846,12 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                   ),
               ],
               if (tab == 0) ...[
+                practiceCard(
+                  'Put it into practice',
+                  'Understand a reply, change one thing, and try with fewer hints.',
+                  Icons.forum_outlined,
+                  () => selectTab(4),
+                ),
                 if (current && audio.currentKorean.isNotEmpty && !audio.recall)
                   Surface(
                     child: Column(
@@ -749,7 +881,7 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                   ),
                 ),
                 const SizedBox(height: 8),
-                for (final chapter in lesson.chapters)
+                for (final chapter in plan?.chapters ?? lesson.chapters)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text(chapter['title']),
@@ -767,6 +899,57 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                                     )
                                     : play(fromMs: chapter['startMs']),
                   ),
+              ],
+              if (tab == 4) ...[
+                const Text(
+                  'Try it before you uncover it. Ask for a small hint, then a sentence pattern when you need more help.',
+                  style: TextStyle(color: muted, height: 1.6),
+                ),
+                const SizedBox(height: 20),
+                practiceCard(
+                  'Understand the reply',
+                  'Hear what the other person says. Decide what it means before seeing the Korean.',
+                  Icons.hearing_outlined,
+                  () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder:
+                          (_) => LifePracticeScreen(
+                            audio: audio,
+                            lesson: lesson,
+                            kind: 'reply',
+                          ),
+                    ),
+                  ),
+                ),
+                practiceCard(
+                  'Change one thing',
+                  'Use a familiar sentence for a different need. Say your version, then compare it.',
+                  Icons.swap_horiz_rounded,
+                  () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder:
+                          (_) => LifePracticeScreen(
+                            audio: audio,
+                            lesson: lesson,
+                            kind: 'change',
+                          ),
+                    ),
+                  ),
+                ),
+                practiceCard(
+                  'Visual lessons',
+                  'Explore themed lessons. Name what you see, build a sentence, and take part in a conversation.',
+                  Icons.touch_app_outlined,
+                  () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder:
+                          (_) => VisualScenesScreen(
+                            audio: audio,
+                            lessonId: lesson.id,
+                          ),
+                    ),
+                  ),
+                ),
               ],
               if (tab == 1 || tab == 2) ...refs.map(referenceCard),
               if (tab == 3)

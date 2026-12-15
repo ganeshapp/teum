@@ -106,7 +106,7 @@ class HomeScreen extends StatelessWidget {
         const SizedBox(height: 25),
         ActionRow(
           title: 'Life in Korea',
-          subtitle: 'Everyday conversations · listen & look things up',
+          subtitle: 'Listen, rehearse & explore everyday Korean',
           icon: Icons.explore_outlined,
           color: peach,
           onTap: () => openLifeCourse(context, audio),
