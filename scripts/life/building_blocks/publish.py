@@ -10,8 +10,8 @@ import hashlib
 import json
 import subprocess
 import tempfile
-import urllib.request
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from audit import audit_plan
 from catalogue import ROOT, WORK, OUT, compose, digest, validate_legacy
@@ -21,6 +21,7 @@ REPO = 'ganeshapp/teum-assets'
 CHECKOUT = ROOT / 'artifacts/teum-assets'
 TAG = 'life-building-blocks-v1'
 GH = '/opt/homebrew/bin/gh'
+CURL = '/usr/bin/curl'
 
 
 def run(args, cwd=ROOT):
@@ -58,6 +59,35 @@ def write_publication_files(outputs):
             temporary = Path(folder) / name
             temporary.write_bytes(content)
             temporary.replace(CHECKOUT / name)
+
+
+def verify_anonymous_download(pack):
+    """Use macOS TLS trust and hash the complete public response without auth."""
+    url = urlsplit(pack['url'])
+    assert url.scheme == 'https' and url.hostname and url.username is None and url.password is None, 'Expected a credential-free HTTPS download URL.'
+    # --disable must be first: a personal curlrc must not add credentials,
+    # insecure TLS flags, alternate output paths, or unexpected request options.
+    args = [CURL, '--disable', '--fail', '--silent', '--show-error', '--location',
+            '--proto', '=https', '--proto-redir', '=https', '--max-redirs', '5',
+            '--connect-timeout', '20', '--max-time', '180',
+            '--user-agent', 'Teum-pack-verification', '--url', pack['url']]
+    digest = hashlib.sha256()
+    size = 0
+    # stderr goes to a file so an error cannot fill a second pipe while stdout
+    # is streamed. curl bounds the entire transfer, including redirects.
+    with tempfile.TemporaryFile() as errors:
+        with subprocess.Popen(args, stdout=subprocess.PIPE, stderr=errors) as process:
+            while chunk := process.stdout.read(1024 * 1024):
+                digest.update(chunk)
+                size += len(chunk)
+            code = process.wait()
+        if code:
+            errors.seek(0)
+            message = errors.read(4096).decode('utf-8', errors='replace').strip()
+            raise RuntimeError(f'Anonymous download failed (curl exit {code}): {message}')
+    assert size == pack['downloadBytes'], f'Anonymous download size mismatch: {pack["id"]}'
+    assert digest.hexdigest() == pack['sha256'], f'Anonymous download checksum mismatch: {pack["id"]}'
+    return dict(sha256=digest.hexdigest(), downloadBytes=size)
 
 
 def publish():
@@ -109,12 +139,7 @@ Download these packs through Teum 1.6 or later. The original Life in Korea recor
         print(f'{pack["id"]}: published and checksum verified', flush=True)
     # A credential-free GET proves a normal app can fetch complete sample packs.
     for pack in [packs[0], packs[14], packs[-1]]:
-        request = urllib.request.Request(pack['url'], headers={'User-Agent': 'Teum-pack-verification'})
-        h = hashlib.sha256(); size = 0
-        with urllib.request.urlopen(request, timeout=60) as response:
-            while chunk := response.read(1024 * 1024):
-                h.update(chunk); size += len(chunk)
-        assert h.hexdigest() == pack['sha256'] and size == pack['downloadBytes']
+        verify_anonymous_download(pack)
     validate_publication_checkout(outputs)
     write_publication_files(outputs)
     assert json.loads((CHECKOUT / 'life-course.json').read_text()) == old

@@ -1,10 +1,11 @@
 """Release checks use exact declared assets and recover only their own writes."""
 import io
+import hashlib
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import publish
 from check_apk import check_runtime_assets, declared_runtime_assets
@@ -125,6 +126,59 @@ class PublicationResumeTest(unittest.TestCase):
         for name, content in self.outputs.items():
             self.assertEqual((self.checkout / name).read_bytes(), content)
         self.assertEqual((self.checkout / 'life-course.json').read_bytes(), b'original catalogue')
+
+
+class AnonymousDownloadTest(unittest.TestCase):
+    def setUp(self):
+        self.body = b'complete public archive' * 100000
+        self.pack = {'id': 'bb-01', 'url': 'https://github.com/example/assets/releases/download/v1/bb-01-r1.zip',
+                     'sha256': hashlib.sha256(self.body).hexdigest(), 'downloadBytes': len(self.body)}
+
+    def download(self, body=None, code=0, pack=None):
+        process = MagicMock()
+        process.__enter__.return_value = process
+        process.stdout = io.BytesIO(self.body if body is None else body)
+        process.wait.return_value = code
+        factory = patch.object(publish.subprocess, 'Popen', return_value=process)
+        return factory, process, self.pack if pack is None else pack
+
+    def test_https_only_bounded_anonymous_command_uses_system_trust(self):
+        factory, process, pack = self.download()
+        with factory as popen:
+            result = publish.verify_anonymous_download(pack)
+        args = popen.call_args.args[0]
+        self.assertEqual(args[:2], ['/usr/bin/curl', '--disable'])
+        for flag, value in [('--proto', '=https'), ('--proto-redir', '=https'),
+                            ('--connect-timeout', '20'), ('--max-time', '180'),
+                            ('--max-redirs', '5'), ('--url', pack['url'])]:
+            self.assertEqual(args[args.index(flag) + 1], value)
+        self.assertIn('--fail', args)
+        self.assertIn('--location', args)
+        for forbidden in ['-k', '--insecure', '--proxy-insecure', '-H', '--header',
+                          '-u', '--user', '--netrc', '--netrc-optional', '--cacert']:
+            self.assertNotIn(forbidden, args)
+        self.assertNotIn('shell', popen.call_args.kwargs)
+        self.assertEqual(result, {'sha256': pack['sha256'], 'downloadBytes': len(self.body)})
+        process.wait.assert_called_once()
+
+    def test_nonzero_curl_exit_rejects_even_a_complete_matching_body(self):
+        factory, _, pack = self.download(code=60)
+        with factory, self.assertRaisesRegex(RuntimeError, 'curl exit 60'):
+            publish.verify_anonymous_download(pack)
+
+    def test_size_and_checksum_mismatches_are_rejected(self):
+        for body, message in [(self.body[:-1], 'size mismatch'),
+                              (b'x' + self.body[1:], 'checksum mismatch')]:
+            factory, _, pack = self.download(body=body)
+            with factory, self.assertRaisesRegex(AssertionError, message):
+                publish.verify_anonymous_download(pack)
+
+    def test_http_and_url_credentials_are_rejected_before_spawning(self):
+        for url in ['http://github.com/archive.zip', 'https://user:secret@github.com/archive.zip']:
+            with patch.object(publish.subprocess, 'Popen') as popen:
+                with self.assertRaisesRegex(AssertionError, 'credential-free HTTPS'):
+                    publish.verify_anonymous_download({**self.pack, 'url': url})
+                popen.assert_not_called()
 
 
 if __name__ == '__main__':

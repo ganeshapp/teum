@@ -2,7 +2,7 @@
 
 ## Course and application checks
 
-- All **97 Flutter tests** and **30 Python pipeline tests** pass. `flutter analyze --no-pub` reports no issues, and `git diff --check` is clean.
+- All **97 Flutter tests** and **34 Python pipeline tests** pass. `flutter analyze --no-pub` reports no issues, and `git diff --check` is clean.
 - The complete catalogue contains 30 new Main lessons and the 30 original Bonus lessons. Original catalogue entries, source assets, pack identities, revisions, URLs, and checksums remain unchanged.
 - Learning checks cover 60 withheld verb-pattern combinations, 270 reasoning questions, 240 listening/reply turns, 120 new app exercises, and prerequisites drawn only from earlier lessons. The final source and practice files reproduce deterministically.
 - All **1,677 AAC files** fully decode: 30 continuous lessons and 1,647 individual references. Each full lesson is exactly 79,380,000 PCM frames at 44.1 kHz, or 30 minutes. No event is omitted and speech is not accelerated to fit.
@@ -26,6 +26,10 @@ The exact ARM64 production APK then installed in place on the disposable emulato
 | `artifacts/teum-1.6.0-arm32.apk` | 115,726,203 | 1007 |
 
 Exact hashes are in `artifacts/SHA256SUMS-1.6.0.txt`; packaging reports are `artifacts/building-blocks/apk-arm64.json` and `apk-arm32.json`.
+
+## Published course
+
+All 30 immutable archives are published in the assets repository's `life-building-blocks-v1` release. GitHub's recorded size and SHA-256 match every local pack. Complete credential-free downloads of lessons 1, 15, and 30 also match, using normal macOS HTTPS certificate validation. The public `life-course-v2.json` is byte-identical to the bundled catalogue; the original public `life-course.json` remains unchanged. Publication receipts and the catalogue commit are recorded in `artifacts/building-blocks/publication.json`.
 
 ---
 
