@@ -4,7 +4,10 @@ import 'life_course.dart';
 /// chapters, including spoken instructions, response gaps, and model answers.
 enum LifeLessonMode {
   guided('Guided learning', 'Learn the conversation with explanations.'),
-  rehearsal('Conversation rehearsal', 'Hear a reply and take both parts.'),
+  rehearsal(
+    'Conversation rehearsal',
+    'Practise replies in short conversations.',
+  ),
   review('Short review', 'Recall useful language without the full lesson.');
 
   const LifeLessonMode(this.label, this.description);

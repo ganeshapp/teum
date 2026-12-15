@@ -1,11 +1,12 @@
 // Android regression harness for real recorded lesson modes.
 // Build: flutter build apk --debug --target scripts/life/check_modes_device.dart
 // Install the APK on a disposable emulator, then launch app.teum.teum/.MainActivity.
-// Supply the verified life-01-r1 release archive as app files/pilot.zip within
+// Supply the selected verified archive as app files/pilot.zip within
 // 120 seconds. Inspect app files/life-mode-device-result.json (via adb run-as).
 // On stage await-restart, force-stop and relaunch the same harness. Stage passed
 // confirms both runs. To repeat from scratch, clear app data first. This harness
 // uses only the supplied archive and bundled scene clips; no network is used.
+// Select a main-course recording with --dart-define=TEUM_TEST_LESSON=bb-01.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -16,6 +17,10 @@ import 'package:teum/core/audio.dart';
 import 'package:teum/core/life_modes.dart';
 
 const channel = MethodChannel('app.teum/device');
+const testLessonId = String.fromEnvironment(
+  'TEUM_TEST_LESSON',
+  defaultValue: 'life-01',
+);
 void require(bool value, String label) {
   if (!value) throw StateError(label);
 }
@@ -58,12 +63,15 @@ Future<void> main() async {
     for (var i = 0; i < 120 && !await archive.exists(); i++) {
       await Future<void>.delayed(const Duration(seconds: 1));
     }
-    require(await archive.exists(), 'Supply life-01 pilot.zip in app files');
+    require(
+      await archive.exists(),
+      'Supply $testLessonId pilot.zip in app files',
+    );
     await audio.initialize();
     await audio.life.initialize();
     final library = audio.life;
-    final pack = library.packFor('life-01')!;
-    final lesson = library.lessons.firstWhere((l) => l.id == 'life-01');
+    final pack = library.packFor(testLessonId)!;
+    final lesson = library.lessons.firstWhere((l) => l.id == testLessonId);
     Future<void> install() async {
       final destination = Directory('${library.packs.root}/${pack.folder}');
       await destination.create(recursive: true);

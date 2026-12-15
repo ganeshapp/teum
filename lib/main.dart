@@ -228,7 +228,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                               child: InkWell(
                                 onTap: () {
                                   if (widget.audio.courseId.isNotEmpty) {
-                                    openLifeCourse(context, widget.audio);
+                                    openActiveLifeCourse(context, widget.audio);
                                   } else {
                                     setState(() => selected = 2);
                                   }

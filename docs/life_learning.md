@@ -1,5 +1,7 @@
 # Everyday learning in Teum 1.5
 
+In Teum 1.6, the original audio lessons and their practice are available under **Bonus material**. The visual companion remains available alongside the new [building-block main course](building_blocks_course.md).
+
 This delivery combines shorter listening sessions, deliberate practice and a complete visual companion course for everyday Korean. It preserves the published lesson archives and keeps practice results separate from the workplace FSRS schedule.
 
 ## Session design

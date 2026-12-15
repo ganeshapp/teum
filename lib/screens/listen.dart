@@ -46,7 +46,8 @@ class ListenScreen extends StatelessWidget {
             ),
             ActionRow(
               title: 'Life in Korea',
-              subtitle: 'Guided lessons, short rehearsals & visual practice',
+              subtitle:
+                  'Build conversations · original lessons in Bonus material',
               icon: Icons.explore_outlined,
               color: peach,
               onTap: () => openLifeCourse(context, audio),

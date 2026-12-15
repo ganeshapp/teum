@@ -1,5 +1,7 @@
 # Life in Korea practice content
 
+In Teum 1.6, the original audio lessons and their practice are available under **Bonus material**. The visual companion remains available alongside the new [building-block main course](building_blocks_course.md).
+
 The first practice extension contains **120 authored exercises across all 30 Life in Korea lessons**: two reply-comprehension tasks and two sentence-change tasks per lesson. It is generic course content and contains no workplace imports.
 
 The generated file is `assets/data/life_practice.json`. Edit the authored source in `scripts/life/build_practice.py`, then run:

@@ -24,6 +24,7 @@ String _text(Map json, String key) {
 
 class LifeExercise {
   final String id, kind, title, prompt, sourceRefId, baseRefId, answerRefId;
+  final String verbRefId;
   final String explanation;
   final List<PracticeHint> hints;
   final List<PracticeChoice> choices;
@@ -35,6 +36,7 @@ class LifeExercise {
     required this.sourceRefId,
     required this.baseRefId,
     required this.answerRefId,
+    this.verbRefId = '',
     required this.explanation,
     required this.hints,
     required this.choices,
@@ -69,6 +71,8 @@ class LifeExercise {
     final sourceRefId = _text(json, 'sourceRefId');
     final answerRefId = _text(json, 'answerRefId');
     final baseRefId = kind == 'change' ? _text(json, 'baseRefId') : '';
+    final verbRefId =
+        json.containsKey('verbRefId') ? _text(json, 'verbRefId') : '';
     if (hints.length != 2 ||
         kind == 'reply' &&
             (choices.length != 3 ||
@@ -90,6 +94,7 @@ class LifeExercise {
       sourceRefId: sourceRefId,
       baseRefId: baseRefId,
       answerRefId: answerRefId,
+      verbRefId: verbRefId,
       explanation: _text(json, 'explanation'),
       hints: List.unmodifiable(hints),
       choices: List.unmodifiable(choices),
@@ -137,11 +142,22 @@ class PracticeRecord {
 class LifePracticeLibrary extends ChangeNotifier {
   final LocalStore store;
   final Future<String> Function() source;
-  LifePracticeLibrary({LocalStore? store, Future<String> Function()? source})
-    : store = store ?? LocalStore(),
-      source =
-          source ??
-          (() => rootBundle.loadString('assets/data/life_practice.json'));
+  final Future<String> Function()? additionalSource;
+  LifePracticeLibrary({
+    LocalStore? store,
+    Future<String> Function()? source,
+    Future<String> Function()? additionalSource,
+  }) : store = store ?? LocalStore(),
+       source =
+           source ??
+           (() => rootBundle.loadString('assets/data/life_practice.json')),
+       additionalSource =
+           additionalSource ??
+           (source == null
+               ? (() => rootBundle.loadString(
+                 'assets/data/life_building_blocks_practice.json',
+               ))
+               : null);
   static final shared = LifePracticeLibrary();
   Map<String, List<LifeExercise>> lessons = {};
   Map<String, PracticeRecord> records = {};
@@ -163,33 +179,39 @@ class LifePracticeLibrary extends ChangeNotifier {
       });
 
   Future<void> _load() async {
-    final json = jsonDecode(await source());
-    if (json is! Map || json['schema'] != 1 || json['lessons'] is! List) {
-      throw const FormatException('Unknown practice version.');
-    }
+    final sources = await Future.wait([
+      source(),
+      if (additionalSource != null) additionalSource!(),
+    ]);
     final parsed = <String, List<LifeExercise>>{};
     final ids = <String>{};
-    for (final dynamic l in json['lessons'] as List) {
-      if (l is! Map || l['exercises'] is! List) {
-        throw const FormatException('Invalid practice lesson.');
+    for (final text in sources) {
+      final json = jsonDecode(text);
+      if (json is! Map || json['schema'] != 1 || json['lessons'] is! List) {
+        throw const FormatException('Unknown practice version.');
       }
-      final lessonId = _text(l, 'lessonId');
-      if (parsed.containsKey(lessonId)) {
-        throw const FormatException('Duplicate lesson.');
-      }
-      final exercises =
-          (l['exercises'] as List).map((dynamic e) {
-            if (e is! Map) throw const FormatException('Invalid exercise.');
-            return LifeExercise.fromJson(Map<String, dynamic>.from(e));
-          }).toList();
-      for (final e in exercises) {
-        if (!e.id.startsWith('$lessonId-${e.kind}-') || !ids.add(e.id)) {
-          throw const FormatException(
-            'Invalid or duplicate exercise identity.',
-          );
+      for (final dynamic l in json['lessons'] as List) {
+        if (l is! Map || l['exercises'] is! List) {
+          throw const FormatException('Invalid practice lesson.');
         }
+        final lessonId = _text(l, 'lessonId');
+        if (parsed.containsKey(lessonId)) {
+          throw const FormatException('Duplicate lesson.');
+        }
+        final exercises =
+            (l['exercises'] as List).map((dynamic e) {
+              if (e is! Map) throw const FormatException('Invalid exercise.');
+              return LifeExercise.fromJson(Map<String, dynamic>.from(e));
+            }).toList();
+        for (final e in exercises) {
+          if (!e.id.startsWith('$lessonId-${e.kind}-') || !ids.add(e.id)) {
+            throw const FormatException(
+              'Invalid or duplicate exercise identity.',
+            );
+          }
+        }
+        parsed[lessonId] = List.unmodifiable(exercises);
       }
-      parsed[lessonId] = List.unmodifiable(exercises);
     }
     final history = <String, PracticeRecord>{};
     final saved = await store.read('life-practice-progress-v1');

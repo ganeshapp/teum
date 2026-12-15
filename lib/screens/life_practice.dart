@@ -100,7 +100,7 @@ class _LifePracticeScreenState extends State<LifePracticeScreen> {
       if (mounted && exercises[index].id == exerciseId) {
         setState(() {
           audioError =
-              'Couldn’t play the example. You can use the Korean text below.';
+              'Couldn’t play the example. You can use the Korean text instead.';
           if (isSource) replyAudioFailed = true;
         });
       }
@@ -217,9 +217,11 @@ class _LifePracticeScreenState extends State<LifePracticeScreen> {
     appBar: AppBar(
       title: Text(
         widget.kind == 'reply'
-            ? 'Understand replies'
+            ? (lesson.isMainCourse
+                ? lesson.replyPracticeTitle
+                : 'Understand replies')
             : widget.kind == 'change'
-            ? 'Change one thing'
+            ? lesson.changePracticeTitle
             : 'Practise the conversation',
       ),
     ),
@@ -313,8 +315,10 @@ class _LifePracticeScreenState extends State<LifePracticeScreen> {
         final source = ref(exercise.sourceRefId);
         final answer = ref(exercise.answerRefId);
         final base = ref(exercise.baseRefId);
+        final newVerb = ref(exercise.verbRefId);
         if (source == null ||
             answer == null ||
+            exercise.verbRefId.isNotEmpty && newVerb == null ||
             exercise.kind == 'change' && base == null) {
           return const Center(
             child: Padding(
@@ -425,6 +429,17 @@ class _LifePracticeScreenState extends State<LifePracticeScreen> {
                   ),
                 ),
             ] else if (base != null) ...[
+              if (newVerb != null && audioPath(exercise.verbRefId) != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: TextButton.icon(
+                    // The supplied dictionary form is part of the task, not
+                    // an answer hint or a pronunciation assessment.
+                    onPressed: playing ? null : () => hear(exercise.verbRefId),
+                    icon: const Icon(Icons.volume_up_outlined),
+                    label: const Text('Hear the new verb'),
+                  ),
+                ),
               if (audioPath(exercise.baseRefId) == null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 16),

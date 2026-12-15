@@ -1,3 +1,12 @@
+# 1.6.0 — Building conversations · 2026-12-15
+
+- Replace the main Life in Korea sequence with 30 new half-hour lessons that explain reusable stems, joining forms, and endings before asking the learner to construct new sentences.
+- Use everyday polite Korean for conversations with friends and colleagues: interests, routines, experiences, preferences, reasons, plans, reactions, and follow-up questions.
+- Include two withheld new verb-pattern combinations in every lesson, with a first attempt before the model; mix earlier patterns back into later lessons.
+- Preserve the original 30 recordings as **Bonus material**, including downloaded files, reference audio, all three listening bookmarks, completion history, and 120 practice exercises.
+- Add 120 main-course practice activities with optional hints and recorded models. Keep guided learning, conversation rehearsal, and short review independently resumable.
+- Keep the visual companion course, workplace content, and existing learning history. Prepared audio needs no microphone, runtime synthesis, or optional voice model.
+
 # 1.5.0 — Everyday practice · 2026-12-15
 
 - Give all 30 Life in Korea lessons three sessions: guided learning, conversation rehearsal, and short review. Each keeps its own bookmark and completion history.

@@ -122,6 +122,42 @@ Finder choiceButton(LifeExercise exercise, PracticeChoice choice) =>
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  testWidgets(
+    'a supplied verb can be heard without revealing or grading the new sentence',
+    (tester) async {
+      final audio = PracticeAudio();
+      final lesson = audio.life.lessons.first;
+      final word = lesson.references.firstWhere((r) => r['kind'] == 'word');
+      final data = jsonDecode(practiceSource) as Map<String, dynamic>;
+      final task = (data['lessons'][0]['exercises'] as List).firstWhere(
+        (e) => e['kind'] == 'change',
+      );
+      task['verbRefId'] = word['id'];
+      final model = LifePracticeLibrary(
+        store: PracticeMemoryStore(),
+        source: () async => jsonEncode(data),
+      );
+      await model.initialize();
+      addTearDown(model.dispose);
+      addTearDown(audio.dispose);
+      final exercise = model.forLesson(lesson.id, kind: 'change').first;
+      await showPractice(tester, model, audio, kind: 'change', scale: 2);
+      await tapVisible(tester, find.text('Hear the new verb'));
+      expect(audio.played, hasLength(1));
+      expect(audio.played.single, endsWith(word['audio'] as String));
+      expect(
+        find.text(reference(lesson, exercise.answerRefId)['ko']),
+        findsNothing,
+      );
+      expect(model.records, isEmpty);
+      await tapVisible(tester, find.text('Reveal the model'));
+      await tapVisible(tester, find.text('Said it myself'));
+      expect(model.records[exercise.id]?.result, 'independent');
+      expect(model.records[exercise.id]?.hintsUsed, 0);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   test(
     'all 30 lessons have four valid exercises using their own recorded sentences',
     () async {

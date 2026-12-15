@@ -1,0 +1,190 @@
+{
+  "files": {
+    "assets/data/life_course.json": "8479a750e062238a3a2d8054e69786eab83eaf7dc3a380da7589e7ade48a8e7c",
+    "assets/data/life_course_plan.json": "38b3faffae75102b257102058b90d6a042ec583eb31fa6bdb1b129c0a1aad7b8",
+    "assets/data/life_practice.json": "f036a8d441dff382d031f85daf2ff317b18ca1dcdb97cc4f0331e8b516d2ca6f",
+    "assets/data/visual_scenes.json": "46f124501b213f73158e75f6dbeebf137b5c519ca914c1f4717e79910e35e7f3"
+  },
+  "bonusPacks": [
+    {
+      "id": "life-01",
+      "revision": 1,
+      "sha256": "f8eed1b034c372f95f533d45f8cbfa026afce85b17649169b024f5f36f933581",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-01-v1.zip"
+    },
+    {
+      "id": "life-02",
+      "revision": 1,
+      "sha256": "a7117c60befe8859e00b29f37f6b8a2f725703a20500d04526a416736d80abd4",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-02-v1.zip"
+    },
+    {
+      "id": "life-03",
+      "revision": 1,
+      "sha256": "cb9c83239b751eb9686da448ba0e73e65d2af46512f3e85db17e091b0fa6cee8",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-03-v1.zip"
+    },
+    {
+      "id": "life-04",
+      "revision": 1,
+      "sha256": "53538d68c7bea3dcfeb1324cba9e02a944e5711093ac4bea850f1b6c88c91249",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-04-v1.zip"
+    },
+    {
+      "id": "life-05",
+      "revision": 1,
+      "sha256": "8ff8552861033f1d414df2c1762e2f95f1686cae120ef625e6f50c8086cde696",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-05-v1.zip"
+    },
+    {
+      "id": "life-06",
+      "revision": 1,
+      "sha256": "2db5955970b92f2b03bd43e91db3affbfb37953fa8f7e663dc2a8168c22cbf32",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-06-v1.zip"
+    },
+    {
+      "id": "life-07",
+      "revision": 1,
+      "sha256": "b7094abe619bba92b8c7d3b110a730ab3449008f51162337a7adf0b8c2d09db3",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-07-v1.zip"
+    },
+    {
+      "id": "life-08",
+      "revision": 1,
+      "sha256": "7e3c68e19e43d0b462f00c5338a23c64bf182a8490e59d83ffacf6974cce36f7",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-08-v1.zip"
+    },
+    {
+      "id": "life-09",
+      "revision": 1,
+      "sha256": "4cb2d7627674c27ba21704bba578ee294c34bd2944deca5af9ac26931a837e31",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-09-v1.zip"
+    },
+    {
+      "id": "life-10",
+      "revision": 1,
+      "sha256": "d3f6a90ffd83b4f2b31166e129a91fac0d04963dd0d201c05c81ac5bc0a55cc9",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-10-v1.zip"
+    },
+    {
+      "id": "life-11",
+      "revision": 1,
+      "sha256": "ac9c17d856f09e1d12adc6546fa481d9a7125354146e9c06a32cbfcb465e74c6",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-11-v1.zip"
+    },
+    {
+      "id": "life-12",
+      "revision": 1,
+      "sha256": "bb17fee19b8cdefc907c4336a8dd8d020374b7d8367727f1e641a82987001824",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-12-v1.zip"
+    },
+    {
+      "id": "life-13",
+      "revision": 1,
+      "sha256": "13fb391a3b851a1b5b72b53f5f0ae441b65b060a3d3d58fa8041041627386aed",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-13-v1.zip"
+    },
+    {
+      "id": "life-14",
+      "revision": 1,
+      "sha256": "b10a85967e490caa891600022ff8963a180f5564999ffd58a709e25748fb8150",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-14-v1.zip"
+    },
+    {
+      "id": "life-15",
+      "revision": 1,
+      "sha256": "8394b0d8dcbefd762b9830eba110c27fcffdaa23ec383701c84ad788b2127cb9",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-15-v1.zip"
+    },
+    {
+      "id": "life-16",
+      "revision": 1,
+      "sha256": "859c9e3a6bcdafd7fd7373e9eb298257c19ea3d7bfdc0bbfc834d443d84787a1",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-16-v1.zip"
+    },
+    {
+      "id": "life-17",
+      "revision": 1,
+      "sha256": "b756522dd7f0bfa6c83afa12a9434d43e22b95b0caff52aaac1bde754c427d15",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-17-v1.zip"
+    },
+    {
+      "id": "life-18",
+      "revision": 1,
+      "sha256": "6dedf8e815f8575845149b315afb1424985af35ca159933d896d95d6f49300fd",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-18-v1.zip"
+    },
+    {
+      "id": "life-19",
+      "revision": 1,
+      "sha256": "bee4a6398513a8b8070c180b340f179cae66ab93f1fe642db474a6075ef19602",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-19-v1.zip"
+    },
+    {
+      "id": "life-20",
+      "revision": 1,
+      "sha256": "27310e75973371834fe5b5fe646e0936a77730d7be6ecc60fbe2861f564c4acd",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-20-v1.zip"
+    },
+    {
+      "id": "life-21",
+      "revision": 1,
+      "sha256": "33b82ae5b4e951cf5271485f71c54c06d7c6bf92ad9a0d1971f240198ab4bb86",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-21-v1.zip"
+    },
+    {
+      "id": "life-22",
+      "revision": 1,
+      "sha256": "a52213460e92fd13fc736f48dc5e18f73501a0441e99224a65e998315bf26e1f",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-22-v1.zip"
+    },
+    {
+      "id": "life-23",
+      "revision": 1,
+      "sha256": "a207ae9063706eab080d4b8bf434758add10552efe5e29507197f6126e42f59e",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-23-v1.zip"
+    },
+    {
+      "id": "life-24",
+      "revision": 1,
+      "sha256": "cb6596932cb99b4ed36bf225e7be85b2f65a80d4682dea559322858d057b4de0",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-24-v1.zip"
+    },
+    {
+      "id": "life-25",
+      "revision": 1,
+      "sha256": "40db4ebb4416ed84d195cb83b4543891cbe3e6df4927ab6d75f957124d405387",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-25-v1.zip"
+    },
+    {
+      "id": "life-26",
+      "revision": 1,
+      "sha256": "1ad1ae713490b2189169acf0c101926665ffbc96d174cd82d8464a3e8887ae29",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-26-v1.zip"
+    },
+    {
+      "id": "life-27",
+      "revision": 1,
+      "sha256": "abc13dcacc31748c5ed8ce3c6547861899a3188fa4a5749e4db1ba1ccc177e55",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-27-v1.zip"
+    },
+    {
+      "id": "life-28",
+      "revision": 1,
+      "sha256": "eda021f8ab3a62819183579f419ec9549bed1c3f932de767048c21748faaf1ed",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-28-v1.zip"
+    },
+    {
+      "id": "life-29",
+      "revision": 1,
+      "sha256": "e27e8ec92f859286be6b253ab805dee000fb19749e48936a0e184fb0fe22b5ba",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-29-v1.zip"
+    },
+    {
+      "id": "life-30",
+      "revision": 1,
+      "sha256": "980b2c901e728b8c01e0aad2a18d1119fbd885faebac7351af88820bd6cf9b39",
+      "url": "https://github.com/ganeshapp/teum-assets/releases/download/life-in-korea-v1/life-30-v1.zip"
+    }
+  ]
+}

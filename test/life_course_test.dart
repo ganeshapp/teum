@@ -268,7 +268,8 @@ void main() {
         durationMs: 1800000,
         lastPlayed: 123,
       );
-      expect(library.nextLesson!.id, 'life-01');
+      expect(library.nextLessonFor(LifeTrack.bonus)!.id, 'life-01');
+      expect(library.nextLesson, isNull);
       expect(library.lessons.first.matches('천천히'), true);
       expect(library.lessons.first.matches('polite request'), true);
       await shelf.remove('life-01');

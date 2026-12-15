@@ -11,13 +11,44 @@ import 'visual_scenes.dart';
 
 String lifeTime(int ms) =>
     '${ms ~/ 60000}:${((ms ~/ 1000) % 60).toString().padLeft(2, '0')}';
-void openLifeCourse(BuildContext context, OfflineAudio audio) => Navigator.of(
-  context,
-).push(MaterialPageRoute(builder: (_) => LifeCourseScreen(audio: audio)));
+void openLifeCourse(
+  BuildContext context,
+  OfflineAudio audio, {
+  LifeTrack track = LifeTrack.buildingBlocks,
+}) => Navigator.of(context).push(
+  MaterialPageRoute(
+    builder: (_) => LifeCourseScreen(audio: audio, initialTrack: track),
+  ),
+);
+
+void openActiveLifeCourse(BuildContext context, OfflineAudio audio) {
+  final lesson =
+      audio.life.lessons
+          .where((lesson) => lesson.id == audio.courseId)
+          .firstOrNull;
+  if (lesson == null) {
+    openLifeCourse(
+      context,
+      audio,
+      track: LifeTrack.forLessonId(audio.courseId),
+    );
+  } else {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => LifeLessonScreen(audio: audio, lesson: lesson),
+      ),
+    );
+  }
+}
 
 class LifeCourseScreen extends StatefulWidget {
   final OfflineAudio audio;
-  const LifeCourseScreen({super.key, required this.audio});
+  final LifeTrack initialTrack;
+  const LifeCourseScreen({
+    super.key,
+    required this.audio,
+    this.initialTrack = LifeTrack.buildingBlocks,
+  });
   @override
   State<LifeCourseScreen> createState() => _LifeCourseScreenState();
 }
@@ -25,6 +56,31 @@ class LifeCourseScreen extends StatefulWidget {
 class _LifeCourseScreenState extends State<LifeCourseScreen> {
   String query = '';
   bool onPhone = false;
+  late LifeTrack track = widget.initialTrack;
+  final search = TextEditingController();
+  final scroll = ScrollController();
+
+  @override
+  void dispose() {
+    search.dispose();
+    scroll.dispose();
+    super.dispose();
+  }
+
+  void chooseTrack(LifeTrack value) {
+    if (track == value) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    search.clear();
+    setState(() {
+      track = value;
+      query = '';
+      onPhone = false;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && scroll.hasClients) scroll.jumpTo(0);
+    });
+  }
+
   LifeLibrary get library => widget.audio.life;
   @override
   void initState() {
@@ -68,9 +124,10 @@ class _LifeCourseScreenState extends State<LifeCourseScreen> {
                     ),
           );
         }
-        final next = library.nextLesson;
+        final collection = library.lessonsFor(track);
+        final next = library.nextLessonFor(track);
         final filtered =
-            library.lessons
+            collection
                 .where(
                   (l) =>
                       l.matches(query) &&
@@ -78,15 +135,32 @@ class _LifeCourseScreenState extends State<LifeCourseScreen> {
                 )
                 .toList();
         return ListView(
+          key: ValueKey('life-collection-${track.id}'),
+          controller: scroll,
           padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),
           children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final value in LifeTrack.values)
+                  ChoiceChip(
+                    label: Text(value.label),
+                    selected: track == value,
+                    onSelected: (_) => chooseTrack(value),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 16),
             Surface(
               color: navy,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'MAKE YOURSELF AT HOME',
+                  Text(
+                    track == LifeTrack.buildingBlocks
+                        ? 'CONVERSATION BUILDING BLOCKS'
+                        : 'YOUR ORIGINAL LESSONS',
                     style: TextStyle(
                       color: mint,
                       fontSize: 11,
@@ -95,8 +169,10 @@ class _LifeCourseScreenState extends State<LifeCourseScreen> {
                     ),
                   ),
                   const SizedBox(height: 14),
-                  const Text(
-                    'A little more\nat home.',
+                  Text(
+                    track == LifeTrack.buildingBlocks
+                        ? 'Build a conversation.'
+                        : 'A little more practice.',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 32,
@@ -105,8 +181,10 @@ class _LifeCourseScreenState extends State<LifeCourseScreen> {
                     ),
                   ),
                   const SizedBox(height: 14),
-                  const Text(
-                    'Everyday conversations. Room to answer. Familiar patterns, one lesson at a time.',
+                  Text(
+                    track == LifeTrack.buildingBlocks
+                        ? 'Build sentences you can adapt in conversations with friends and colleagues. Learn a useful pattern, then make it your own.'
+                        : 'The original 30 everyday lessons and their practice. Your downloads and saved places are still here.',
                     style: TextStyle(color: Color(0xFFCEDADC), height: 1.6),
                   ),
                   const SizedBox(height: 18),
@@ -121,8 +199,8 @@ class _LifeCourseScreenState extends State<LifeCourseScreen> {
                       label: Text(
                         library.state(next.id).positionMs > 0 &&
                                 !library.state(next.id).completed
-                            ? 'Continue lesson ${next.number}'
-                            : 'Open lesson ${next.number}',
+                            ? 'Continue ${track == LifeTrack.bonus ? 'bonus ' : ''}lesson ${next.number}'
+                            : 'Open ${track == LifeTrack.bonus ? 'bonus ' : ''}lesson ${next.number}',
                       ),
                     ),
                 ],
@@ -166,16 +244,17 @@ class _LifeCourseScreenState extends State<LifeCourseScreen> {
             ),
             const SizedBox(height: 20),
             Text(
-              '${library.lessons.where((l) => library.state(l.id).completed).length} completed · ${library.lessons.length} lessons planned',
+              '${library.completedFor(track)} completed · ${collection.length} lessons',
               style: const TextStyle(color: muted),
             ),
             const SizedBox(height: 6),
             Text(
-              '${storageSize(library.packs.installedBytes)} on this phone · Reference notes stay when audio goes.',
+              '${storageSize(library.installedBytesFor(track))} in this collection on your phone · Reference notes stay when audio goes.',
               style: const TextStyle(fontSize: 12, color: muted),
             ),
             const SizedBox(height: 18),
             TextField(
+              controller: search,
               onChanged: (s) => setState(() => query = s),
               decoration: const InputDecoration(
                 prefixIcon: Icon(Icons.search_rounded),
@@ -502,6 +581,18 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
             ref['en'] as String,
             style: const TextStyle(fontSize: 15, height: 1.5),
           ),
+          if ((ref['stem'] as String? ?? '').isNotEmpty) ...[
+            const SizedBox(height: 8),
+            SelectableText(
+              'Stem · ${ref['stem']}',
+              style: const TextStyle(
+                fontFamily: 'NotoSansKR',
+                color: green,
+                fontSize: 15,
+                height: 1.5,
+              ),
+            ),
+          ],
           if ((ref['note'] as String? ?? '').isNotEmpty) ...[
             const SizedBox(height: 10),
             Text(
@@ -523,7 +614,9 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: Text('Lesson ${lesson.number}'),
+      title: Text(
+        '${lesson.isMainCourse ? 'Lesson' : 'Bonus lesson'} ${lesson.number}',
+      ),
       bottom:
           lesson.references.isEmpty
               ? null
@@ -809,7 +902,7 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                     ),
                     const SizedBox(height: 8),
                     const Text(
-                      'The first two lessons are ready to try. This lesson is part of the course plan.',
+                      'This lesson’s audio is being prepared. Its place in the course is saved here.',
                     ),
                     const SizedBox(height: 12),
                     Text(lesson.patterns, style: const TextStyle(height: 1.6)),
@@ -907,8 +1000,10 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                 ),
                 const SizedBox(height: 20),
                 practiceCard(
-                  'Understand the reply',
-                  'Hear what the other person says. Decide what it means before seeing the Korean.',
+                  lesson.replyPracticeTitle,
+                  lesson.isMainCourse
+                      ? 'Follow what a friend or colleague says. Notice how the pattern carries the meaning.'
+                      : 'Hear what the other person says. Decide what it means before seeing the Korean.',
                   Icons.hearing_outlined,
                   () => Navigator.of(context).push(
                     MaterialPageRoute(
@@ -922,8 +1017,10 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                   ),
                 ),
                 practiceCard(
-                  'Change one thing',
-                  'Use a familiar sentence for a different need. Say your version, then compare it.',
+                  lesson.changePracticeTitle,
+                  lesson.isMainCourse
+                      ? 'Use the pattern with a different verb or situation. Say your version, then compare it.'
+                      : 'Use a familiar sentence for a different need. Say your version, then compare it.',
                   Icons.swap_horiz_rounded,
                   () => Navigator.of(context).push(
                     MaterialPageRoute(

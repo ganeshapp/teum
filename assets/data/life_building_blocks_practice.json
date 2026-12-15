@@ -1,0 +1,3756 @@
+{
+  "schema": 1,
+  "title": "Life in Korea: building-block practice",
+  "lessons": [
+    {
+      "lessonId": "bb-01",
+      "exercises": [
+        {
+          "id": "bb-01-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-today-question",
+          "answerRefId": "r-today-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 하다: do. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "Do you want to drink coffee?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What do you want to do today?"
+            },
+            {
+              "id": "other-2",
+              "text": "Do you want to go now?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What do you want to do today?"
+            },
+            {
+              "id": "meaning",
+              "text": "What do you want to do today?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "오늘 뭐 하고 싶어요? means “What do you want to do today?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-01-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-what-want",
+          "answerRefId": "r-what-want",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 하다: do. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "Do you want to drink coffee?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What do you want to do?"
+            },
+            {
+              "id": "meaning",
+              "text": "What do you want to do?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "What do you want to do today?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What do you want to do?"
+            }
+          ],
+          "explanation": "뭐 하고 싶어요? means “What do you want to do?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-01-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Your friend offers another activity, but you want a break. Build: I want to rest.\n\nNew action: 쉬다 — rest. Stem: 쉬.",
+          "sourceRefId": "r-go-want",
+          "baseRefId": "r-go-want",
+          "answerRefId": "r-rest-want",
+          "verbRefId": "v-rest",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Here is a new action. You have not heard its wanting form. Remove the dictionary ending and reuse the same wanting pattern. The stem ends in a vowel sound; today that does not change the ending."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 가고 싶어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "쉬고 싶어요.\nI want to rest.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-01-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "You have picked up an interesting book. Build: I want to read.\n\nNew action: 읽다 — read. Stem: 읽.",
+          "sourceRefId": "r-go-want",
+          "baseRefId": "r-go-want",
+          "answerRefId": "r-read-want",
+          "verbRefId": "v-read",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Here is another new action. Keep its stem, even though you hear a final consonant. This pattern still begins with the same syllable. Try the full sentence before the model."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 가고 싶어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "읽고 싶어요.\nI want to read.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-02",
+      "exercises": [
+        {
+          "id": "bb-02-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-these-days-question",
+          "answerRefId": "r-these-days-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 하다: do. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "What do you do in the evening?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What are you doing these days?"
+            },
+            {
+              "id": "meaning",
+              "text": "What are you doing these days?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "What do you eat in the morning?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What are you doing these days?"
+            }
+          ],
+          "explanation": "요즘 뭐 해요? means “What are you doing these days?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-02-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-daily-question",
+          "answerRefId": "r-daily-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 하다: do. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "Do you study every day?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "What are you doing these days?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Do you study every day?"
+            },
+            {
+              "id": "other-2",
+              "text": "What do you eat in the morning?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Do you study every day?"
+            }
+          ],
+          "explanation": "매일 공부해요? means “Do you study every day?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-02-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Your friend asks what you are doing. Build the simple action: I am looking for it.\n\nNew action: 찾다 — look for / find. Stem: 찾.",
+          "sourceRefId": "r-go",
+          "baseRefId": "r-go",
+          "answerRefId": "r-find",
+          "verbRefId": "v-find",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This new stem ends in a consonant and its last vowel is the ah sound. Use the joining version that matches that vowel."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 가요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "찾아요.\nI am looking for it.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-02-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "You are describing what you wear. Build: I wear it.\n\nNew action: 입다 — put on / wear clothing. Stem: 입.",
+          "sourceRefId": "r-go",
+          "baseRefId": "r-go",
+          "answerRefId": "r-wear",
+          "verbRefId": "v-wear",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This new stem ends in a consonant and its last vowel is the ee sound, not ah or oh. Choose the other joining version."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 가요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "입어요.\nI wear it.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-03",
+      "exercises": [
+        {
+          "id": "bb-03-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-coffee-question",
+          "answerRefId": "r-coffee-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 마시다: drink. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "Do you drink coffee?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "What do you drink instead?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Do you drink coffee?"
+            },
+            {
+              "id": "other-2",
+              "text": "Do you eat meat?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Do you drink coffee?"
+            }
+          ],
+          "explanation": "커피 마셔요? means “Do you drink coffee?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-03-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-weekend-question",
+          "answerRefId": "r-weekend-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 하다: do. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "Do you drink coffee?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Do you study at the weekend?"
+            },
+            {
+              "id": "other-2",
+              "text": "What do you drink instead?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Do you study at the weekend?"
+            },
+            {
+              "id": "meaning",
+              "text": "Do you study at the weekend?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "주말에 공부해요? means “Do you study at the weekend?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-03-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "A friend assumes you are waiting for someone. Build: I am not waiting.\n\nNew action: 기다리다 — wait. Stem: 기다리.\nThe ordinary action form is 기다려요. Use that as the base for today’s new meaning.",
+          "sourceRefId": "r-not-eat",
+          "baseRefId": "r-not-eat",
+          "answerRefId": "r-not-wait",
+          "verbRefId": "v-wait",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "You have heard the new verb’s ordinary action form. Keep that form intact and add the negative in the same place as with eating or drinking."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 안 먹어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "안 기다려요.\nI am not waiting.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-03-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Your friend asks about sending something. Build: I am not sending it.\n\nNew action: 보내다 — send. Stem: 보내.\nThe ordinary action form is 보내요. Use that as the base for today’s new meaning.",
+          "sourceRefId": "r-not-eat",
+          "baseRefId": "r-not-eat",
+          "answerRefId": "r-not-send",
+          "verbRefId": "v-send",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "You have heard the ordinary action form of this new verb. The negative does not change the verb’s joining form."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 안 먹어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "안 보내요.\nI am not sending it.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-04",
+      "exercises": [
+        {
+          "id": "bb-04-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-name-question",
+          "answerRefId": "r-name-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "Listen for what the speaker wants you to identify."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "Are you a student?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What is your name?"
+            },
+            {
+              "id": "other-2",
+              "text": "Who is that?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What is your name?"
+            },
+            {
+              "id": "meaning",
+              "text": "What is your name?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "이름이 뭐예요? means “What is your name?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-04-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-worker-question",
+          "answerRefId": "r-worker-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "Compare the action, time, and question or statement in the choices. Choose the whole message, not just a familiar word."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "Are you a student?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Are you an office worker?"
+            },
+            {
+              "id": "meaning",
+              "text": "Are you an office worker?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "What is your name?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Are you an office worker?"
+            }
+          ],
+          "explanation": "회사원이에요? means “Are you an office worker?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-04-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "You are getting acquainted with someone. Build: I want to learn.\n\nNew action: 배우다 — learn. Stem: 배우.",
+          "sourceRefId": "r-known-want",
+          "baseRefId": "r-known-want",
+          "answerRefId": "r-learn-want",
+          "verbRefId": "v-learn",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Today’s main lesson identifies people with nouns. For this new action, bring back the wanting pattern from lesson one. Keep the new verb stem and attach that earlier ending."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 가고 싶어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "배우고 싶어요.\nI want to learn.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-04-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Your new acquaintance mentions someone interesting. Build: I want to meet them.\n\nNew action: 만나다 — meet. Stem: 만나.",
+          "sourceRefId": "r-known-want",
+          "baseRefId": "r-known-want",
+          "answerRefId": "r-meet-want",
+          "verbRefId": "v-meet",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "You have used this verb for an ordinary action. This time make a wanting sentence. Start again from the stem, rather than attaching wanting to the already finished polite form."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 가고 싶어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "만나고 싶어요.\nI want to meet them.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-05",
+      "exercises": [
+        {
+          "id": "bb-05-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-where-go",
+          "answerRefId": "r-where-go",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 가다: go. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "Where do you work?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Where are you going?"
+            },
+            {
+              "id": "meaning",
+              "text": "Where are you going?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Where do you study?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Where are you going?"
+            }
+          ],
+          "explanation": "어디에 가요? means “Where are you going?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-05-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-where-coffee",
+          "answerRefId": "r-where-coffee",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 마시다: drink. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "Where do you drink coffee?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Where are you going?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Where do you drink coffee?"
+            },
+            {
+              "id": "other-2",
+              "text": "Where do you study?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Where do you drink coffee?"
+            }
+          ],
+          "explanation": "어디에서 커피 마셔요? means “Where do you drink coffee?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-05-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Build the ordinary action: I chat.\n\nNew action: 이야기하다 — talk / chat. Stem: 이야기하.",
+          "sourceRefId": "r-home-go",
+          "baseRefId": "r-home-go",
+          "answerRefId": "r-chat",
+          "verbRefId": "v-chat",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Bring back the ordinary action change for the doing verb. This longer dictionary verb ends with the same doing stem, so use the familiar short polite action form."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 집에 가요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "이야기해요.\nI talk / chat.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-05-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Build: I practise.\n\nNew action: 연습하다 — practise. Stem: 연습하.",
+          "sourceRefId": "r-home-go",
+          "baseRefId": "r-home-go",
+          "answerRefId": "r-practise",
+          "verbRefId": "v-practise",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This is another activity using the doing verb. Keep the activity part and make the ordinary polite action in the way you already know."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 집에 가요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "연습해요.\nI practise.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-06",
+      "exercises": [
+        {
+          "id": "bb-06-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-read-question",
+          "answerRefId": "r-read-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 읽다: read. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "Do you like reading books?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "What kind of books do you read?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Do you like reading books?"
+            },
+            {
+              "id": "other-2",
+              "text": "Do you like listening to music?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Do you like reading books?"
+            }
+          ],
+          "explanation": "책 읽는 걸 좋아해요? means “Do you like reading books?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-06-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-exercise-question",
+          "answerRefId": "r-exercise-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 운동하다: exercise. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "Do you like reading books?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Do you like exercising?"
+            },
+            {
+              "id": "other-2",
+              "text": "What kind of books do you read?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Do you like exercising?"
+            },
+            {
+              "id": "meaning",
+              "text": "Do you like exercising?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "운동하는 걸 좋아해요? means “Do you like exercising?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-06-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Build: I like cooking.\n\nNew action: 요리하다 — cook. Stem: 요리하.",
+          "sourceRefId": "r-read-like",
+          "baseRefId": "r-read-like",
+          "answerRefId": "r-cook-like",
+          "verbRefId": "v-cook",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Here is a new activity. Keep its stem, attach the activity piece, and make that activity the thing you like. The stem ends with the familiar doing verb."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 읽는 걸 좋아해요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "요리하는 걸 좋아해요.\nI like cooking.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-06-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Build: I like drawing.\n\nNew action: 그리다 — draw. Stem: 그리.",
+          "sourceRefId": "r-read-like",
+          "baseRefId": "r-read-like",
+          "answerRefId": "r-draw-like",
+          "verbRefId": "v-draw",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Keep the new stem and attach the same activity piece directly. This pattern does not ask for the ordinary polite action form first."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 읽는 걸 좋아해요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "그리는 걸 좋아해요.\nI like drawing.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-07",
+      "exercises": [
+        {
+          "id": "bb-07-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-meet-today",
+          "answerRefId": "r-meet-today",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is giving a reply or observation. Listen for what they are telling you."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "Compare the action, time, and question or statement in the choices. Choose the whole message, not just a familiar word."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "Slowly?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: I am meeting a friend today."
+            },
+            {
+              "id": "other-2",
+              "text": "A friend?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: I am meeting a friend today."
+            },
+            {
+              "id": "meaning",
+              "text": "I am meeting a friend today.",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "오늘 친구 만나요. means “I am meeting a friend today.” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-07-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-what-practise",
+          "answerRefId": "r-what-practise",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "Listen for what the speaker wants you to identify."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "Slowly?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What are you practising?"
+            },
+            {
+              "id": "meaning",
+              "text": "What are you practising?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "I am meeting a friend today.",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What are you practising?"
+            }
+          ],
+          "explanation": "뭐 연습해요? means “What are you practising?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-07-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "A friend can help verify something. Build: Please check.\n\nNew action: 확인하다 — check. Stem: 확인하.",
+          "sourceRefId": "r-speak",
+          "baseRefId": "r-speak",
+          "answerRefId": "r-check",
+          "verbRefId": "v-check",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This new action uses the doing verb. Make its familiar joining form, then add the request piece. Do not keep the dictionary ending."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 말해 주세요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "확인해 주세요.\nPlease check.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-07-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "You need the word in writing. Build: Please write it.\n\nNew action: 쓰다 — write. Stem: 쓰.\nBefore the vowel-joining pattern in this lesson, this verb changes its joining form to 써. Keep that supplied joining form for the new request.",
+          "sourceRefId": "r-speak",
+          "baseRefId": "r-speak",
+          "answerRefId": "r-write",
+          "verbRefId": "v-write",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "You were given this verb’s special joining form. Keep that form and add the same request piece. The special joining change does not create a new request meaning."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 말해 주세요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "써 주세요.\nPlease write it.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-08",
+      "exercises": [
+        {
+          "id": "bb-08-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-what-do",
+          "answerRefId": "r-what-do",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 하다: do. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "What time shall we meet?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What shall we do?"
+            },
+            {
+              "id": "meaning",
+              "text": "What shall we do?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "When shall we meet?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What shall we do?"
+            }
+          ],
+          "explanation": "뭐 할까요? means “What shall we do?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-08-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-where-meet",
+          "answerRefId": "r-where-meet",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 만나다: meet. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "Where shall we meet?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "What shall we do?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Where shall we meet?"
+            },
+            {
+              "id": "other-2",
+              "text": "When shall we meet?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Where shall we meet?"
+            }
+          ],
+          "explanation": "어디에서 만날까요? means “Where shall we meet?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-08-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "You and a friend are choosing whether to sit. Build: Shall we sit?\n\nNew action: 앉다 — sit. Stem: 앉.",
+          "sourceRefId": "r-go",
+          "baseRefId": "r-go",
+          "answerRefId": "r-sit",
+          "verbRefId": "v-sit",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This new stem ends in a consonant. Choose the suggestion version used after an ordinary consonant-ending stem."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 갈까요? Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "앉을까요?\nShall we sit?\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-08-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Your friend is ready for an activity. Build: Shall we start?\n\nNew action: 시작하다 — start. Stem: 시작하.",
+          "sourceRefId": "r-go",
+          "baseRefId": "r-go",
+          "answerRefId": "r-start",
+          "verbRefId": "v-start",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This new action ends with the familiar doing stem. Give that stem the same suggestion form you used for doing an activity."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 갈까요? Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "시작할까요?\nShall we start?\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-09",
+      "exercises": [
+        {
+          "id": "bb-09-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-what-now",
+          "answerRefId": "r-what-now",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "Listen for what the speaker wants you to identify."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "What are you doing now?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "What are you reading?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What are you doing now?"
+            },
+            {
+              "id": "other-2",
+              "text": "Who are you waiting for?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What are you doing now?"
+            }
+          ],
+          "explanation": "지금 뭐 하고 있어요? means “What are you doing now?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-09-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-still-question",
+          "answerRefId": "r-still-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 공부하다: study. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "What are you doing now?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Are you still studying?"
+            },
+            {
+              "id": "other-2",
+              "text": "What are you reading?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Are you still studying?"
+            },
+            {
+              "id": "meaning",
+              "text": "Are you still studying?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "아직 공부하고 있어요? means “Are you still studying?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-09-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "A friend asks what is happening. Build: I am preparing.\n\nNew action: 준비하다 — prepare. Stem: 준비하.",
+          "sourceRefId": "r-read",
+          "baseRefId": "r-read",
+          "answerRefId": "r-prepare",
+          "verbRefId": "v-prepare",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Keep this new doing-verb stem and attach the ongoing pattern directly. Do not first turn it into the ordinary polite action form."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 읽고 있어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "준비하고 있어요.\nI am preparing.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-09-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Something is taking shape in front of you. Build: I am making it.\n\nNew action: 만들다 — make. Stem: 만들.",
+          "sourceRefId": "r-read",
+          "baseRefId": "r-read",
+          "answerRefId": "r-make",
+          "verbRefId": "v-make",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This new stem ends in an l sound. Before the pattern beginning with 고, keep that stem intact; there is no special change to make here."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 읽고 있어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "만들고 있어요.\nI am making it.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-10",
+      "exercises": [
+        {
+          "id": "bb-10-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-what-yesterday",
+          "answerRefId": "r-what-yesterday",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 하다: do. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "Where did you go?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What did you do yesterday?"
+            },
+            {
+              "id": "other-2",
+              "text": "Who did you meet?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What did you do yesterday?"
+            },
+            {
+              "id": "meaning",
+              "text": "What did you do yesterday?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "어제 뭐 했어요? means “What did you do yesterday?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-10-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-lunch-question",
+          "answerRefId": "r-lunch-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 먹다: eat. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "Where did you go?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Have you had lunch?"
+            },
+            {
+              "id": "meaning",
+              "text": "Have you had lunch?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "What did you do yesterday?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Have you had lunch?"
+            }
+          ],
+          "explanation": "점심 먹었어요? means “Have you had lunch?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-10-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "A friend asks whether something arrived. Build: I received it.\n\nNew action: 받다 — receive. Stem: 받.",
+          "sourceRefId": "r-eat",
+          "baseRefId": "r-eat",
+          "answerRefId": "r-receive",
+          "verbRefId": "v-receive",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This regular stem ends in a consonant and has the ah vowel. Choose the past joining version that fits that vowel, then finish politely."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 먹었어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "받았어요.\nI received it.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-10-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "You are talking about a purchase already made. Build: I bought it.\n\nNew action: 사다 — buy. Stem: 사.",
+          "sourceRefId": "r-eat",
+          "baseRefId": "r-eat",
+          "answerRefId": "r-buy",
+          "verbRefId": "v-buy",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This new stem ends in the ah vowel, like the going and meeting examples. Join it smoothly with the past pattern."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 먹었어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "샀어요.\nI bought it.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-11",
+      "exercises": [
+        {
+          "id": "bb-11-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-what-tomorrow",
+          "answerRefId": "r-what-tomorrow",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 하다: do. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "Where are you going to go?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What are you going to do tomorrow?"
+            },
+            {
+              "id": "meaning",
+              "text": "What are you going to do tomorrow?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "What are you going to do this weekend?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What are you going to do tomorrow?"
+            }
+          ],
+          "explanation": "내일 뭐 할 거예요? means “What are you going to do tomorrow?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-11-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-who-meet",
+          "answerRefId": "r-who-meet",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 만나다: meet. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "Who are you going to meet?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "What are you going to do tomorrow?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Who are you going to meet?"
+            },
+            {
+              "id": "other-2",
+              "text": "What are you going to do this weekend?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Who are you going to meet?"
+            }
+          ],
+          "explanation": "누구를 만날 거예요? means “Who are you going to meet?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-11-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Build: I am going to rest.\n\nNew action: 쉬다 — rest. Stem: 쉬.",
+          "sourceRefId": "r-go",
+          "baseRefId": "r-go",
+          "answerRefId": "r-rest",
+          "verbRefId": "v-rest",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "The new action has a vowel-ending stem. Use the same future joining version you used with going, followed by the future-plan piece."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 갈 거예요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "쉴 거예요.\nI am going to rest.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-11-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Build: I am going to listen.\n\nNew action: 듣다 — listen. Stem: 듣.\nBefore this vowel-joining family, 듣 changes to 들. You have heard the same lexical change in 들어요; keep the supplied joining stem 들 for the new pattern.",
+          "sourceRefId": "r-go",
+          "baseRefId": "r-go",
+          "answerRefId": "r-listen",
+          "verbRefId": "v-listen",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "The original consonant-ending stem chooses the 을 joining syllable. Before that vowel-starting piece, this verb changes its stem from 듣 to 들. That gives 들을. Attach the future-plan piece to that joined form; this is not the regular stem-final-l shortcut."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 갈 거예요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "들을 거예요.\nI am going to listen.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-12",
+      "exercises": [
+        {
+          "id": "bb-12-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-can-come-question",
+          "answerRefId": "r-can-come-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 오다: come. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "Can you come tomorrow?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "When can you meet?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Can you come tomorrow?"
+            },
+            {
+              "id": "other-2",
+              "text": "Where can you meet?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Can you come tomorrow?"
+            }
+          ],
+          "explanation": "내일 올 수 있어요? means “Can you come tomorrow?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-12-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-can-read-question",
+          "answerRefId": "r-can-read-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 읽다: read. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "Can you come tomorrow?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Can you read Korean?"
+            },
+            {
+              "id": "other-2",
+              "text": "When can you meet?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Can you read Korean?"
+            },
+            {
+              "id": "meaning",
+              "text": "Can you read Korean?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "한국어를 읽을 수 있어요? means “Can you read Korean?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-12-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Your friend needs help. Build: I can help.\n\nNew action: 돕다 — help. Stem: 돕.\nFor this joining family, this verb changes to the joining stem 도우. Use the vowel-ending version after that supplied stem.",
+          "sourceRefId": "r-go",
+          "baseRefId": "r-go",
+          "answerRefId": "r-help",
+          "verbRefId": "v-help",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Use the changing joining stem supplied for this verb. It now ends in a vowel, so give it the vowel-stem joining version before the possibility pattern."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 갈 수 있어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "도울 수 있어요.\nI can help.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-12-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "A sentence needs correction. Build: I can correct it.\n\nNew action: 고치다 — correct / fix. Stem: 고치.",
+          "sourceRefId": "r-go",
+          "baseRefId": "r-go",
+          "answerRefId": "r-correct",
+          "verbRefId": "v-correct",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This new action has a vowel-ending stem. Keep it and build the familiar joining shape before the possibility pattern."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 갈 수 있어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "고칠 수 있어요.\nI can correct it.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-13",
+      "exercises": [
+        {
+          "id": "bb-13-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-what-morning",
+          "answerRefId": "r-what-morning",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "Listen for what the speaker wants you to identify."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "What do you do in the evening?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What do you do in the morning?"
+            },
+            {
+              "id": "other-2",
+              "text": "What did you do yesterday?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What do you do in the morning?"
+            },
+            {
+              "id": "meaning",
+              "text": "What do you do in the morning?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "아침에 뭐 해요? means “What do you do in the morning?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-13-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-where-coffee",
+          "answerRefId": "r-where-coffee",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 마시다: drink. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "What do you do in the evening?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Where did you have coffee?"
+            },
+            {
+              "id": "meaning",
+              "text": "Where did you have coffee?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "What do you do in the morning?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Where did you have coffee?"
+            }
+          ],
+          "explanation": "어디에서 커피 마셨어요? means “Where did you have coffee?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-13-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Build a connected thought: I wash up and rest.\n\nNew action: 씻다 — wash / wash up. Stem: 씻.",
+          "sourceRefId": "r-study-rest",
+          "baseRefId": "r-study-rest",
+          "answerRefId": "r-wash-rest",
+          "verbRefId": "v-wash",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Keep the new stem unchanged and add the connector. Then use the familiar ordinary action for resting as the final action."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 공부하고 쉬어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "씻고 쉬어요.\nI wash up and rest.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-13-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Build: I tidy up and read a book.\n\nNew action: 정리하다 — tidy / organise. Stem: 정리하.",
+          "sourceRefId": "r-study-rest",
+          "baseRefId": "r-study-rest",
+          "answerRefId": "r-tidy-read",
+          "verbRefId": "v-tidy",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "The new action uses the doing stem. Keep that stem rather than changing it to the finished polite form, and connect it to reading a book."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 공부하고 쉬어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "정리하고 책을 읽어요.\nI tidy up and read a book.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-14",
+      "exercises": [
+        {
+          "id": "bb-14-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-why-tired",
+          "answerRefId": "r-why-tired",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The question asks for a reason."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "Why are you resting?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Why are you tired?"
+            },
+            {
+              "id": "meaning",
+              "text": "Why are you tired?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Why do you go to the café?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Why are you tired?"
+            }
+          ],
+          "explanation": "왜 피곤해요? means “Why are you tired?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-14-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-why-no",
+          "answerRefId": "r-why-no",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The question asks for a reason."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "Why can you not go?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Why are you tired?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Why can you not go?"
+            },
+            {
+              "id": "other-2",
+              "text": "Why do you go to the café?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Why can you not go?"
+            }
+          ],
+          "explanation": "왜 못 가요? means “Why can you not go?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-14-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Build: I was late because I waited for a friend.\n\nNew action: 기다리다 — wait. Stem: 기다리.\nUse the joining form 기다려, which you know from 기다려요 and 기다려 주세요.",
+          "sourceRefId": "r-work-tired",
+          "baseRefId": "r-work-tired",
+          "answerRefId": "r-wait-late",
+          "verbRefId": "v-wait",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "You know this action’s joining form from ordinary speech and requests. Keep that joining form, add the reason connector, then state that you were late."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 일해서 피곤해요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "친구를 기다려서 늦었어요.\nI was late because I waited for a friend.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-14-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Build: I could not go because I forgot the arrangement.\n\nNew action: 잊다 — forget. Stem: 잊.",
+          "sourceRefId": "r-work-tired",
+          "baseRefId": "r-work-tired",
+          "answerRefId": "r-forget-no",
+          "verbRefId": "v-forget",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This regular consonant-ending stem does not have the ah or oh vowel. Use the other reason-joining version, then the familiar past inability result."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 일해서 피곤해요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "약속을 잊어서 못 갔어요.\nI could not go because I forgot the arrangement.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-15",
+      "exercises": [
+        {
+          "id": "bb-15-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-which-quiet",
+          "answerRefId": "r-which-quiet",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 조용하다: be quiet. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "Which one is quieter?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Which one do you prefer?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Which one is quieter?"
+            },
+            {
+              "id": "other-2",
+              "text": "Why do you prefer this place?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Which one is quieter?"
+            }
+          ],
+          "explanation": "어느 게 더 조용해요? means “Which one is quieter?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-15-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-which-book",
+          "answerRefId": "r-which-book",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "Compare the action, time, and question or statement in the choices. Choose the whole message, not just a familiar word."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "Which one is quieter?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Which book is more interesting?"
+            },
+            {
+              "id": "other-2",
+              "text": "Which one do you prefer?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Which book is more interesting?"
+            },
+            {
+              "id": "meaning",
+              "text": "Which book is more interesting?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "어느 책이 더 재미있어요? means “Which book is more interesting?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-15-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Build: I compare them.\n\nNew action: 비교하다 — compare. Stem: 비교하.",
+          "sourceRefId": "r-known-do",
+          "baseRefId": "r-known-do",
+          "answerRefId": "r-compare",
+          "verbRefId": "v-compare",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Return to the ordinary polite action pattern. The new verb ends with the familiar doing stem. Keep its activity part and use the doing verb’s ordinary short form."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 해요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "비교해요.\nI compare them.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-15-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Build: I decide.\n\nNew action: 결정하다 — decide. Stem: 결정하.",
+          "sourceRefId": "r-known-do",
+          "baseRefId": "r-known-do",
+          "answerRefId": "r-decide",
+          "verbRefId": "v-decide",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This new verb also uses the doing stem. You have not heard its finished ordinary action form in this lesson. Build it using the same change you already know."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 해요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "결정해요.\nI decide.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-16",
+      "exercises": [
+        {
+          "id": "bb-16-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-meal-suggest",
+          "answerRefId": "r-meal-suggest",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 먹다: eat. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "Can you meet at six?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Shall we eat together today?"
+            },
+            {
+              "id": "other-2",
+              "text": "Then how about seven?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Shall we eat together today?"
+            },
+            {
+              "id": "meaning",
+              "text": "Shall we eat together today?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "오늘 같이 밥을 먹을까요? means “Shall we eat together today?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-16-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-why-early",
+          "answerRefId": "r-why-early",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 가다: go. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "Can you meet at six?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Why do we need to go early?"
+            },
+            {
+              "id": "meaning",
+              "text": "Why do we need to go early?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Shall we eat together today?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Why do we need to go early?"
+            }
+          ],
+          "explanation": "왜 일찍 가야 해요? means “Why do we need to go early?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-16-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Before arranging the meeting, say you need to confirm the time.\n\nNew action: 확인하다 — check or confirm. Stem: 확인하.",
+          "sourceRefId": "r-prepare-need",
+          "baseRefId": "r-prepare-need",
+          "answerRefId": "r-check-time",
+          "verbRefId": "v-check",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This is a do verb. Use its familiar do joining shape, then the necessity expression. Put the time as the thing being checked."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 내일 준비해야 해요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "시간을 확인해야 해요.\nI need to check the time.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-16-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "You are preparing to go out. Say you need to charge your phone.\n\nNew action: 충전하다 — charge a battery. Stem: 충전하.",
+          "sourceRefId": "r-prepare-need",
+          "baseRefId": "r-prepare-need",
+          "answerRefId": "r-charge-phone",
+          "verbRefId": "v-charge",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This is another do verb. Keep the same necessity construction and change the action. Put your phone before the verb."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 내일 준비해야 해요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "휴대전화를 충전해야 해요.\nI need to charge my phone.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-17",
+      "exercises": [
+        {
+          "id": "bb-17-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-eat-tried-question",
+          "answerRefId": "r-eat-tried-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 먹다: eat. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "Do you like spicy food?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Have you tried eating this?"
+            },
+            {
+              "id": "meaning",
+              "text": "Have you tried eating this?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Give it a try.",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Have you tried eating this?"
+            }
+          ],
+          "explanation": "이거 먹어 봤어요? means “Have you tried eating this?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-17-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-how",
+          "answerRefId": "r-how",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "Compare the action, time, and question or statement in the choices. Choose the whole message, not just a familiar word."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "How was it?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Have you tried eating this?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: How was it?"
+            },
+            {
+              "id": "other-2",
+              "text": "Give it a try.",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: How was it?"
+            }
+          ],
+          "explanation": "어땠어요? means “How was it?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-17-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Suggest giving a bicycle ride a try.\n\nNew action: 타다 — ride. Stem: 타.",
+          "sourceRefId": "r-go-try",
+          "baseRefId": "r-go-try",
+          "answerRefId": "r-ride-try",
+          "verbRefId": "v-ride",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "The action has the same joining vowel as go. Keep that joining form and add the try expression. Put bicycle before the action."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 한번 가 봐요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "자전거를 타 봐요.\nTry riding a bicycle.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-17-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Suggest that your friend try using this app.\n\nNew action: 사용하다 — use. Stem: 사용하.",
+          "sourceRefId": "r-cook-try",
+          "baseRefId": "r-cook-try",
+          "answerRefId": "r-use-try",
+          "verbRefId": "v-use",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This is a do verb. Reuse the joining shape you practiced for cooking, followed by the try expression. Name this app first."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 김치찌개를 요리해 봐요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "이 앱을 사용해 봐요.\nTry using this app.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-18",
+      "exercises": [
+        {
+          "id": "bb-18-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-after-work-question",
+          "answerRefId": "r-after-work-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 끝내다: finish something. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "What will you do after finishing work today?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Are you going to eat before meeting?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What will you do after finishing work today?"
+            },
+            {
+              "id": "other-2",
+              "text": "Where are you going to meet?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What will you do after finishing work today?"
+            }
+          ],
+          "explanation": "오늘 일을 끝낸 후에 뭐 할 거예요? means “What will you do after finishing work today?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-18-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-depart-when",
+          "answerRefId": "r-depart-when",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 출발하다: set off or depart. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "What will you do after finishing work today?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: When shall we set off?"
+            },
+            {
+              "id": "other-2",
+              "text": "Are you going to eat before meeting?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: When shall we set off?"
+            },
+            {
+              "id": "meaning",
+              "text": "When shall we set off?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "언제 출발할까요? means “When shall we set off?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-18-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Say that you call after arriving home.\n\nNew action: 도착하다 — arrive. Stem: 도착하.",
+          "sourceRefId": "r-after-finish-meet",
+          "baseRefId": "r-after-finish-meet",
+          "answerRefId": "r-after-arrive-call",
+          "verbRefId": "v-arrive",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Arrival is a do verb. Use its completed-action description with the after construction, then add the sentence for calling."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 일을 끝낸 후에 친구를 만나요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "집에 도착한 후에 전화해요.\nI call after arriving home.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-18-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Ask your friend to call before setting off.\n\nNew action: 출발하다 — set off or depart. Stem: 출발하.",
+          "sourceRefId": "r-before-home-call",
+          "baseRefId": "r-before-home-call",
+          "answerRefId": "r-before-depart-call",
+          "verbRefId": "v-depart",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Attach the before construction directly to the stem, then request a call. Do not add past tense."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 집에 가기 전에 전화해 주세요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "출발하기 전에 전화해 주세요.\nPlease call before setting off.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-19",
+      "exercises": [
+        {
+          "id": "bb-19-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-park-suggest",
+          "answerRefId": "r-park-suggest",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 가다: go. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "Will it rain tomorrow?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Shall we go to the park together tomorrow?"
+            },
+            {
+              "id": "other-2",
+              "text": "Where shall we meet if it rains?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Shall we go to the park together tomorrow?"
+            },
+            {
+              "id": "meaning",
+              "text": "Shall we go to the park together tomorrow?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "내일 같이 공원에 갈까요? means “Shall we go to the park together tomorrow?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-19-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-end-when",
+          "answerRefId": "r-end-when",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 끝나다: finish or come to an end. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "Will it rain tomorrow?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: When does work finish today?"
+            },
+            {
+              "id": "meaning",
+              "text": "When does work finish today?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Shall we go to the park together tomorrow?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: When does work finish today?"
+            }
+          ],
+          "explanation": "오늘 일이 언제 끝나요? means “When does work finish today?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-19-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Ask your friend to call when work finishes.\n\nNew action: 끝나다 — finish or come to an end. Stem: 끝나.\nThe event or work ends; this differs from someone finishing a task with 끝내다.",
+          "sourceRefId": "r-go-call",
+          "baseRefId": "r-go-call",
+          "answerRefId": "r-end-call",
+          "verbRefId": "v-end",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This verb says that work itself ends. Its stem ends in a vowel, so use the vowel version of the condition ending. Then ask for a call."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 집에 가면 전화해 주세요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "일이 끝나면 전화해 주세요.\nPlease call when work finishes.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-19-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Say that when you arrive at the café, you can have coffee together.\n\nNew action: 도착하다 — arrive. Stem: 도착하.",
+          "sourceRefId": "r-rain-cafe",
+          "baseRefId": "r-rain-cafe",
+          "answerRefId": "r-arrive-coffee",
+          "verbRefId": "v-arrive",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This is a do verb with a vowel-ending stem. Attach the condition ending directly to that stem, then suggest having coffee."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 비가 오면 카페에서 만나요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "카페에 도착하면 커피를 마셔요.\nWhen we arrive at the café, let's have coffee.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-20",
+      "exercises": [
+        {
+          "id": "bb-20-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-coffee-who",
+          "answerRefId": "r-coffee-who",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 마시다: drink. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "What do you usually do there?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Who do you have coffee with?"
+            },
+            {
+              "id": "meaning",
+              "text": "Who do you have coffee with?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Is there a café that friend often goes to?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Who do you have coffee with?"
+            }
+          ],
+          "explanation": "누구랑 커피를 마셔요? means “Who do you have coffee with?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-20-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-book-now-question",
+          "answerRefId": "r-book-now-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 읽다: read. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "What is the book you are reading now?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Who do you have coffee with?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What is the book you are reading now?"
+            },
+            {
+              "id": "other-2",
+              "text": "Is there a café that friend often goes to?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What is the book you are reading now?"
+            }
+          ],
+          "explanation": "지금 읽는 책이 뭐예요? means “What is the book you are reading now?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-20-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Identify someone as a friend who is learning Korean.\n\nNew action: 배우다 — learn. Stem: 배우.",
+          "sourceRefId": "r-work-friend",
+          "baseRefId": "r-work-friend",
+          "answerRefId": "r-learn-friend",
+          "verbRefId": "v-learn",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Use the same describing ending as working. Add friend, then finish with the identity ending."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 같이 일하는 친구예요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "한국어를 배우는 친구예요.\nThis is a friend who is learning Korean.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-20-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Point out the person you mean: the person waiting over there.\n\nNew action: 기다리다 — wait. Stem: 기다리.",
+          "sourceRefId": "r-work-friend",
+          "baseRefId": "r-work-friend",
+          "answerRefId": "r-wait-person",
+          "verbRefId": "v-wait",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Place over there before the action description. Add person, then finish the identity statement."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 같이 일하는 친구예요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "저기에서 기다리는 사람이에요.\nIt is the person waiting over there.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-21",
+      "exercises": [
+        {
+          "id": "bb-21-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-sit",
+          "answerRefId": "r-sit",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 앉다: sit. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "May I sit here?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "May I open the window a little?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: May I sit here?"
+            },
+            {
+              "id": "other-2",
+              "text": "Is it okay if I call now?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: May I sit here?"
+            }
+          ],
+          "explanation": "여기 앉아도 돼요? means “May I sit here?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-21-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-send-friend",
+          "answerRefId": "r-send-friend",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 보내다: send. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "May I sit here?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: May I send it to a friend?"
+            },
+            {
+              "id": "other-2",
+              "text": "May I open the window a little?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: May I send it to a friend?"
+            },
+            {
+              "id": "meaning",
+              "text": "May I send it to a friend?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "친구한테 보내도 돼요? means “May I send it to a friend?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-21-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "You need your friend’s charger. Build a question asking whether you may borrow the charger.\n\nNew action: 빌리다 — borrow. Stem: 빌리.",
+          "sourceRefId": "r-sit",
+          "baseRefId": "r-sit",
+          "answerRefId": "r-borrow",
+          "verbRefId": "v-borrow",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "The new action is borrowing. This verb joins as 빌려 before the permission ending. Keep that joining change and supply the permission piece yourself."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 여기 앉아도 돼요? Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "충전기를 빌려도 돼요?\nMay I borrow the charger?\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-21-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Your colleague is explaining something useful. Ask whether you may record the explanation.\n\nNew action: 녹음하다 — record audio. Stem: 녹음하.",
+          "sourceRefId": "r-sit",
+          "baseRefId": "r-sit",
+          "answerRefId": "r-record",
+          "verbRefId": "v-record",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "The new action ends with the familiar doing verb. Use its ordinary joining change, then attach the permission piece."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 여기 앉아도 돼요? Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "설명을 녹음해도 돼요?\nMay I record the explanation?\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-22",
+      "exercises": [
+        {
+          "id": "bb-22-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-rain",
+          "answerRefId": "r-rain",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 오다: come / fall, for rain. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "Since we are busy today, shall we meet tomorrow?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Since it is raining, shall we meet inside?"
+            },
+            {
+              "id": "other-2",
+              "text": "Since you are busy now, shall I call later?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Since it is raining, shall we meet inside?"
+            },
+            {
+              "id": "meaning",
+              "text": "Since it is raining, shall we meet inside?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "비가 오니까 안에서 만날까요? means “Since it is raining, shall we meet inside?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-22-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-near-question",
+          "answerRefId": "r-near-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The question asks about a place."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "Since we are busy today, shall we meet tomorrow?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Where shall we eat?"
+            },
+            {
+              "id": "meaning",
+              "text": "Where shall we eat?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Since it is raining, shall we meet inside?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Where shall we eat?"
+            }
+          ],
+          "explanation": "어디에서 먹을까요? means “Where shall we eat?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-22-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "There is time left. Build: Since we have time left, shall we chat a little more?\n\nNew action: 남다 — remain / be left. Stem: 남.",
+          "sourceRefId": "r-rain",
+          "baseRefId": "r-rain",
+          "answerRefId": "r-left",
+          "verbRefId": "v-remain",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "The new verb means that something remains or is left. Its stem ends in a consonant. Use the consonant version of the reason ending, then the familiar suggestion to chat a little more."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 비가 오니까 안에서 만날까요? Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "시간이 남으니까 조금 더 이야기할까요?\nSince we have time left, shall we chat a little more?\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-22-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Traffic is heavy. Build a reason followed by the suggestion to take the subway.\n\nNew action: 막히다 — be blocked / congested. Stem: 막히.",
+          "sourceRefId": "r-rain",
+          "baseRefId": "r-rain",
+          "answerRefId": "r-traffic",
+          "verbRefId": "v-blocked",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "The new verb describes something being blocked. With roads, it describes traffic congestion. Its stem ends in a vowel, so use the vowel version of the reason ending."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 비가 오니까 안에서 만날까요? Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "길이 막히니까 지하철을 탈까요?\nSince the roads are congested, shall we take the subway?\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-23",
+      "exercises": [
+        {
+          "id": "bb-23-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-rain",
+          "answerRefId": "r-rain",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is giving a reply or observation. Listen for what they are telling you."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 오다: come. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "I think Minsu is cooking.",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: I think it is raining."
+            },
+            {
+              "id": "meaning",
+              "text": "I think it is raining.",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Why do you think so?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: I think it is raining."
+            }
+          ],
+          "explanation": "비가 오는 것 같아요. means “I think it is raining.” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-23-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-check",
+          "answerRefId": "r-check",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "Compare the action, time, and question or statement in the choices. Choose the whole message, not just a familiar word."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "Shall we check together?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "I think it is raining.",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Shall we check together?"
+            },
+            {
+              "id": "other-2",
+              "text": "Why do you think so?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Shall we check together?"
+            }
+          ],
+          "explanation": "같이 확인할까요? means “Shall we check together?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-23-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "People are setting out chairs and drinks. Say you think they are preparing a get-together.\n\nNew action: 준비하다 — prepare. Stem: 준비하.",
+          "sourceRefId": "r-rain",
+          "baseRefId": "r-rain",
+          "answerRefId": "r-prepare",
+          "verbRefId": "v-prepare",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This is another action built with the doing verb. Keep the stem and attach the describing ending before the impression piece."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 비가 오는 것 같아요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "모임을 준비하는 것 같아요.\nI think they are preparing a get-together.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-23-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Your friend is searching around the room. Say you think they are looking for a bag.\n\nNew action: 찾다 — look for / find. Stem: 찾.",
+          "sourceRefId": "r-rain",
+          "baseRefId": "r-rain",
+          "answerRefId": "r-find",
+          "verbRefId": "v-find",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This regular action stem ends with a consonant. The describing ending in today’s pattern still begins with the same consonant; no extra joining vowel is needed."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 비가 오는 것 같아요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "가방을 찾는 것 같아요.\nI think they are looking for a bag.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-24",
+      "exercises": [
+        {
+          "id": "bb-24-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-tasty-question",
+          "answerRefId": "r-tasty-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 맛있다: be tasty. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "Is it tasty?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Do you come here often?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Is it tasty?"
+            },
+            {
+              "id": "other-2",
+              "text": "Are there a lot of people at weekends too?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Is it tasty?"
+            }
+          ],
+          "explanation": "맛있어요? means “Is it tasty?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-24-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-smile",
+          "answerRefId": "r-smile",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is giving a reply or observation. Listen for what they are telling you."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 웃다: smile / laugh. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "Is it tasty?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Oh, you are smiling in the photo."
+            },
+            {
+              "id": "other-2",
+              "text": "Do you come here often?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Oh, you are smiling in the photo."
+            },
+            {
+              "id": "meaning",
+              "text": "Oh, you are smiling in the photo.",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "사진에서 웃네요. means “Oh, you are smiling in the photo.” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-24-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "You see your friend smiling in a photograph. React: you are smiling in the photo.\n\nNew action: 웃다 — smile / laugh. Stem: 웃.",
+          "sourceRefId": "r-tasty",
+          "baseRefId": "r-tasty",
+          "answerRefId": "r-smile",
+          "verbRefId": "v-smile",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Keep this regular stem as it is before today’s noticing ending. The photo provides the setting; the new action tells us what you notice."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 맛있네요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "사진에서 웃네요.\nOh, you are smiling in the photo.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-24-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "You look out of the window and see snow falling. React to the discovery.\n\nNew action: 내리다 — fall, as rain or snow. Stem: 내리.",
+          "sourceRefId": "r-tasty",
+          "baseRefId": "r-tasty",
+          "answerRefId": "r-snow",
+          "verbRefId": "v-fall",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This regular action stem ends in a vowel. Attach the same noticing ending without adding a joining vowel."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 맛있네요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "눈이 내리네요.\nOh, it is snowing.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-25",
+      "exercises": [
+        {
+          "id": "bb-25-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-sit-negative",
+          "answerRefId": "r-sit-negative",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is giving a reply or observation. Listen for what they are telling you."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 앉다: sit. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "The chair is wet.",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Please do not sit here."
+            },
+            {
+              "id": "other-2",
+              "text": "Do not worry.",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Please do not sit here."
+            },
+            {
+              "id": "meaning",
+              "text": "Please do not sit here.",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "여기 앉지 마세요. means “Please do not sit here.” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-25-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-together",
+          "answerRefId": "r-together",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "Compare the action, time, and question or statement in the choices. Choose the whole message, not just a familiar word."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "The chair is wet.",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Shall we try it together?"
+            },
+            {
+              "id": "meaning",
+              "text": "Shall we try it together?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Please do not sit here.",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Shall we try it together?"
+            }
+          ],
+          "explanation": "같이 해 볼까요? means “Shall we try it together?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-25-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Your friend is rushing even though there is time. Ask them not to hurry.\n\nNew action: 서두르다 — hurry. Stem: 서두르.",
+          "sourceRefId": "r-worry",
+          "baseRefId": "r-worry",
+          "answerRefId": "r-hurry",
+          "verbRefId": "v-hurry",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Keep the supplied stem. This ending begins with a consonant, so you do not need the vowel-joining change used by some other forms of this verb."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 걱정하지 마세요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "서두르지 마세요.\nDo not hurry.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-25-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Your friend wants encouragement with a difficult task. Say: do not give up.\n\nNew action: 포기하다 — give up. Stem: 포기하.",
+          "sourceRefId": "r-worry",
+          "baseRefId": "r-worry",
+          "answerRefId": "r-give-up",
+          "verbRefId": "v-give-up",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This action ends in the familiar doing verb. Keep the stem before the negative-request ending."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 걱정하지 마세요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "포기하지 마세요.\nDo not give up.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-26",
+      "exercises": [
+        {
+          "id": "bb-26-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-address-request",
+          "answerRefId": "r-address-request",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is giving a reply or observation. Listen for what they are telling you."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 보내다: send. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "Is it okay if I eat first?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Please send me the address."
+            },
+            {
+              "id": "meaning",
+              "text": "Please send me the address.",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "I'm running a little late.",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Please send me the address."
+            }
+          ],
+          "explanation": "주소 좀 보내 주세요. means “Please send me the address.” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-26-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-what-bring",
+          "answerRefId": "r-what-bring",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "Listen for what the speaker wants you to identify."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "What do we need tomorrow?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Please send me the address.",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What do we need tomorrow?"
+            },
+            {
+              "id": "other-2",
+              "text": "I'm running a little late.",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What do we need tomorrow?"
+            }
+          ],
+          "explanation": "내일 뭐가 필요해요? means “What do we need tomorrow?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-26-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Your friend is making sandwiches. Offer to make sure you bring the water.\n\nNew action: 챙기다 — pack or make sure to bring. Stem: 챙기.",
+          "sourceRefId": "r-send-now",
+          "baseRefId": "r-send-now",
+          "answerRefId": "r-pack-water",
+          "verbRefId": "v-pack",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "The stem ends in a vowel. Use the same promise construction as send. Put I and the water before the action."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 네, 지금 보낼게요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "제가 물을 챙길게요.\nI'll make sure to bring the water.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-26-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Your friend has done the cooking. Offer to tidy the table.\n\nNew action: 정리하다 — tidy up or put in order. Stem: 정리하.",
+          "sourceRefId": "r-make-food",
+          "baseRefId": "r-make-food",
+          "answerRefId": "r-tidy-table",
+          "verbRefId": "v-tidy",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This action is a do verb. Build its promise in the same way as the familiar do stem. Say who will act and what you will tidy."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 제가 샌드위치를 만들게요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "제가 테이블을 정리할게요.\nI'll tidy the table.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-27",
+      "exercises": [
+        {
+          "id": "bb-27-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-cook-question",
+          "answerRefId": "r-cook-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 요리하다: cook. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "Have you ever cooked Korean food?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "When did you cook it?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Have you ever cooked Korean food?"
+            },
+            {
+              "id": "other-2",
+              "text": "Who did you cook with?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Have you ever cooked Korean food?"
+            }
+          ],
+          "explanation": "한국 음식을 요리한 적 있어요? means “Have you ever cooked Korean food?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-27-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-eat-question",
+          "answerRefId": "r-eat-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 먹다: eat. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "Have you ever cooked Korean food?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Have you ever eaten octopus?"
+            },
+            {
+              "id": "other-2",
+              "text": "When did you cook it?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Have you ever eaten octopus?"
+            },
+            {
+              "id": "meaning",
+              "text": "Have you ever eaten octopus?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "낙지를 먹은 적 있어요? means “Have you ever eaten octopus?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-27-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Tell a friend that you have done volunteer work in Korea.\n\nNew action: 봉사하다 — do volunteer work. Stem: 봉사하.",
+          "sourceRefId": "r-cook-yes",
+          "baseRefId": "r-cook-yes",
+          "answerRefId": "r-volunteer-yes",
+          "verbRefId": "v-volunteer",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This is a do verb. Use the completed-action shape you used for cooking, then the expression for an experience that exists. Put in Korea first."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 네, 김치찌개를 요리한 적 있어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "한국에서 봉사한 적 있어요.\nI have done volunteer work in Korea.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-27-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Say that you have taken part in a festival before.\n\nNew action: 참가하다 — take part. Stem: 참가하.",
+          "sourceRefId": "r-cook-yes",
+          "baseRefId": "r-cook-yes",
+          "answerRefId": "r-participate-yes",
+          "verbRefId": "v-participate",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Again the stem ends in the do syllable. Build its completed-action shape and add the experience expression. Use the festival with the destination particle."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 네, 김치찌개를 요리한 적 있어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "축제에 참가한 적 있어요.\nI have taken part in a festival.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-28",
+      "exercises": [
+        {
+          "id": "bb-28-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-rest-question",
+          "answerRefId": "r-rest-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 쉬다: rest or take time off. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "What kind of books do you read?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What do you do when you have time off?"
+            },
+            {
+              "id": "other-2",
+              "text": "Do you listen to music when you read?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What do you do when you have time off?"
+            },
+            {
+              "id": "meaning",
+              "text": "What do you do when you have time off?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "쉴 때 뭐 해요? means “What do you do when you have time off?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-28-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-meet-where-question",
+          "answerRefId": "r-meet-where-question",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 만나다: meet. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "What kind of books do you read?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Where do you usually go when you meet friends?"
+            },
+            {
+              "id": "meaning",
+              "text": "Where do you usually go when you meet friends?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "What do you do when you have time off?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Where do you usually go when you meet friends?"
+            }
+          ],
+          "explanation": "친구를 만날 때 보통 어디에 가요? means “Where do you usually go when you meet friends?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-28-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Say that you listen to music when you exercise.\n\nNew action: 운동하다 — exercise. Stem: 운동하.",
+          "sourceRefId": "r-rest-read",
+          "baseRefId": "r-rest-read",
+          "answerRefId": "r-exercise-music",
+          "verbRefId": "v-exercise",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This is a do verb. Build its time frame, then use the familiar main sentence for listening to music."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 쉴 때 책을 읽어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "운동할 때 음악을 들어요.\nI listen to music when I exercise.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-28-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Say what you do while waiting: you read messages.\n\nNew action: 기다리다 — wait. Stem: 기다리.",
+          "sourceRefId": "r-rest-read",
+          "baseRefId": "r-rest-read",
+          "answerRefId": "r-wait-read",
+          "verbRefId": "v-wait",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "The stem ends in a vowel. Give it the same time-frame ending as rest. Then say that you read messages."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 쉴 때 책을 읽어요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "기다릴 때 메시지를 읽어요.\nI read messages while waiting.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-29",
+      "exercises": [
+        {
+          "id": "bb-29-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-can-call",
+          "answerRefId": "r-can-call",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "Compare the action, time, and question or statement in the choices. Choose the whole message, not just a familiar word."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-2",
+              "text": "Then shall we have a meal together later?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Can you talk on the phone now?"
+            },
+            {
+              "id": "meaning",
+              "text": "Can you talk on the phone now?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Yes. What time can you call?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: Can you talk on the phone now?"
+            }
+          ],
+          "explanation": "지금 통화할 수 있어요? means “Can you talk on the phone now?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-29-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-work-tomorrow",
+          "answerRefId": "r-work-tomorrow",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is giving a reply or observation. Listen for what they are telling you."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "The action or describing word comes from 일하다: work. The ending tells you how the speaker is using it."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "I'm working tomorrow, but I can meet in the evening.",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Can you talk on the phone now?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: I'm working tomorrow, but I can meet in the evening."
+            },
+            {
+              "id": "other-2",
+              "text": "Yes. What time can you call?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: I'm working tomorrow, but I can meet in the evening."
+            }
+          ],
+          "explanation": "내일 일하는데 저녁에는 만날 수 있어요. means “I'm working tomorrow, but I can meet in the evening.” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-29-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "You are looking for a café. Give that background and suggest looking together.\n\nNew action: 찾다 — look for or find. Stem: 찾.",
+          "sourceRefId": "r-eat-question",
+          "baseRefId": "r-eat-question",
+          "answerRefId": "r-look-cafe",
+          "verbRefId": "v-look",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "The stem ends in a consonant, but a regular action verb still takes the same background ending. Then suggest looking together using the familiar try and suggestion combination."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 저는 여기에서 먹는데 어디에서 먹어요? Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "카페를 찾는데 같이 찾아볼까요?\nI'm looking for a café; shall we look together?\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-29-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "You are preparing a picnic. Give that setting and ask what you need.\n\nNew action: 준비하다 — prepare. Stem: 준비하.",
+          "sourceRefId": "r-work-call",
+          "baseRefId": "r-work-call",
+          "answerRefId": "r-prepare-question",
+          "verbRefId": "v-prepare",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This is a do verb. Attach the action background ending to its stem, then ask what is needed. Put the picnic before the action."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 지금 일하는데 나중에 전화해도 돼요? Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "소풍을 준비하는데 뭐가 필요해요?\nI'm preparing a picnic; what do we need?\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    },
+    {
+      "lessonId": "bb-30",
+      "exercises": [
+        {
+          "id": "bb-30-reply-1",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-weekend-want",
+          "answerRefId": "r-weekend-want",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "Listen for what the speaker wants you to identify."
+            }
+          ],
+          "choices": [
+            {
+              "id": "meaning",
+              "text": "What would you like to do this weekend?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            },
+            {
+              "id": "other-1",
+              "text": "Have you ever been to the Han River?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What would you like to do this weekend?"
+            },
+            {
+              "id": "other-2",
+              "text": "Since the weather is good, shall we go on Saturday?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What would you like to do this weekend?"
+            }
+          ],
+          "explanation": "이번 주말에 뭐 하고 싶어요? means “What would you like to do this weekend?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-30-reply-2",
+          "kind": "reply",
+          "title": "Follow the conversation",
+          "prompt": "Listen to the other person. Which meaning fits what they say?",
+          "sourceRefId": "r-now-doing",
+          "answerRefId": "r-now-doing",
+          "hints": [
+            {
+              "label": "Notice the intention",
+              "text": "The speaker is asking a question. Listen for what information they want."
+            },
+            {
+              "label": "Find a useful clue",
+              "text": "Listen for what the speaker wants you to identify."
+            }
+          ],
+          "choices": [
+            {
+              "id": "other-1",
+              "text": "What would you like to do this weekend?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What are you doing now?"
+            },
+            {
+              "id": "other-2",
+              "text": "Have you ever been to the Han River?",
+              "correct": false,
+              "feedback": "That is a different message. Here the speaker means: What are you doing now?"
+            },
+            {
+              "id": "meaning",
+              "text": "What are you doing now?",
+              "correct": true,
+              "feedback": "Yes. That is the meaning of the line you heard."
+            }
+          ],
+          "explanation": "지금 뭐 하고 있어요? means “What are you doing now?” Listen again, then say a short reply that fits."
+        },
+        {
+          "id": "bb-30-change-1",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Minsu can join. Say yes and promise an introduction.\n\nNew action: 소개하다 — introduce someone. Stem: 소개하.",
+          "sourceRefId": "r-water-promise",
+          "baseRefId": "r-water-promise",
+          "answerRefId": "r-introduce-promise",
+          "verbRefId": "v-introduce",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "Use this do verb with the promise pattern. Mark Minsu as the object and yourself as responsible."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 제가 물을 챙길게요. Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "네, 제가 민수 씨를 소개할게요.\nYes, I'll introduce Minsu.\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        },
+        {
+          "id": "bb-30-change-2",
+          "kind": "change",
+          "title": "Make it your own",
+          "prompt": "Ask permission to share the photos with a friend.\n\nNew action: 공유하다 — share something with others. Stem: 공유하.",
+          "sourceRefId": "r-eat-permission",
+          "baseRefId": "r-eat-permission",
+          "answerRefId": "r-share-permission",
+          "verbRefId": "v-share",
+          "hints": [
+            {
+              "label": "Build from the stem",
+              "text": "This do verb joins with 해. Use the permission pattern, with your friend as recipient and photos as object."
+            },
+            {
+              "label": "Keep the pattern",
+              "text": "The model uses 먼저 먹어도 돼요? Change the action and any details needed for your situation; keep the same construction."
+            }
+          ],
+          "explanation": "친구에게 사진을 공유해도 돼요?\nIs it okay if I share the photos with a friend?\nCompare the ending with the earlier model. The new action changes; the pattern keeps its job. Other natural answers can also fit the situation."
+        }
+      ]
+    }
+  ]
+}

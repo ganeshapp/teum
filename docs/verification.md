@@ -1,3 +1,34 @@
+# Verification — Teum 1.6.0 · checked 2026-12-15
+
+## Course and application checks
+
+- All **97 Flutter tests** and **30 Python pipeline tests** pass. `flutter analyze --no-pub` reports no issues, and `git diff --check` is clean.
+- The complete catalogue contains 30 new Main lessons and the 30 original Bonus lessons. Original catalogue entries, source assets, pack identities, revisions, URLs, and checksums remain unchanged.
+- Learning checks cover 60 withheld verb-pattern combinations, 270 reasoning questions, 240 listening/reply turns, 120 new app exercises, and prerequisites drawn only from earlier lessons. The final source and practice files reproduce deterministically.
+- All **1,677 AAC files** fully decode: 30 continuous lessons and 1,647 individual references. Each full lesson is exactly 79,380,000 PCM frames at 44.1 kHz, or 30 minutes. No event is omitted and speech is not accelerated to fit.
+- The complete recordings contain 10,332 events and 2,280 practice turns. Measured response pauses are at least 4.519 seconds; new-verb transfer gaps are at least 7.5 seconds. Rehearsal sections run 5:06.552–5:55.870 and short reviews run 1:48.306–2:14.432.
+- The final aggregate rechecks the current compiled lesson, complete pack metadata, archive checksum, and file size against each full-decode report. Thirty downloads total 289,631,711 bytes; installed files total 304,424,036 bytes.
+- Fourteen actual Flutter previews were captured at phone width and visually inspected. Both collections show 30 lessons. Words and stems, readable pattern explanations, new-verb audio, optional hints, covered answers, and 200% text controls remain usable.
+
+Evidence: `artifacts/building-blocks/course-summary-1-30.json`, `flutter-tests-final.txt`, `python-tests.txt`, `flutter-analysis-final.txt`, per-lesson `verification-*.json`, and `ui/manifest.json`.
+
+## Android and release artifacts
+
+The first new recording passed the nine native lifecycle checks on the isolated ARM64 emulator: exact archive installation, rehearsal/review windows, queued and five-second seeks, repeat and chapter navigation, separate completion, offline reference playback, periodic checkpoints, process-death recovery, and deletion/reinstallation preserving bookmarks. Evidence is under `artifacts/building-blocks/native/`.
+
+Both production APKs use `lib/main.dart`, have no debuggable flag, and verify with the same signing certificate as 1.5.0. Every one of the 896 files declared in pubspec is present and byte-identical to its source, including all 19 scene images and 842 visual-course audio files. Neither APK bundles an ONNX model, WAV cache, or native test harness. The complete 60-lesson catalogue and 120 new practice activities are included.
+
+The exact ARM64 production APK then installed in place on the disposable emulator. Its normal `MainActivity` cold-launched in 2.739 seconds; the same process survived navigation with no application crash or unhandled errors in the inspected startup logs. Main and Bonus each visibly showed 30 lessons, and an existing lesson's 1:00 resume position remained visible. The emulator was stopped afterward. Evidence: `artifacts/building-blocks/native/release-smoke-result.json` and the accompanying logs, XML, and screenshots. Physical phone/headphone acoustics, Bluetooth interruptions, and vendor battery behavior remain checks on the intended device.
+
+| Artifact | Bytes | Version code |
+| --- | ---: | ---: |
+| `artifacts/teum-1.6.0.apk` (ARM64) | 126,537,831 | 2007 |
+| `artifacts/teum-1.6.0-arm32.apk` | 115,726,203 | 1007 |
+
+Exact hashes are in `artifacts/SHA256SUMS-1.6.0.txt`; packaging reports are `artifacts/building-blocks/apk-arm64.json` and `apk-arm32.json`.
+
+---
+
 # Verification — Teum 1.5.0 · checked 2026-12-14
 
 ## Automated and content checks

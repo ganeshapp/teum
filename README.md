@@ -6,7 +6,7 @@ A personal, offline Flutter app for learning workplace Korean in small moments a
 
 ## Install on Android
 
-On your phone, sign in to GitHub and open the [latest release](https://github.com/ganeshapp/teum/releases/latest). Download **teum-1.5.0.apk** for a modern ARM64 phone (Android 8+). A separate **teum-1.5.0-arm32.apk** is included for older 32-bit ARM phones. Local copies are in `artifacts/`.
+On your phone, sign in to GitHub and open the [latest release](https://github.com/ganeshapp/teum/releases/latest). Download **teum-1.6.0.apk** for a modern ARM64 phone (Android 8+). A separate **teum-1.6.0-arm32.apk** is included for older 32-bit ARM phones. Local copies are in `artifacts/`.
 
 1. Copy the APK to your phone and open it. Allow installation from that file source if Android asks.
 2. Open **틈 · Teum**. Reading, quizzes, your workplace dataset, and one guided audio lesson are already bundled.
@@ -23,46 +23,48 @@ The optional **Speak any Korean** pack is a 124 MB download (145 MB installed). 
 For USB installation later:
 
 ```sh
-adb install -r artifacts/teum-1.5.0.apk
+adb install -r artifacts/teum-1.6.0.apk
 ```
 
 Install updates over the existing app to preserve progress. Uninstalling removes local data. This personal APK uses this computer’s Android development signing key; future updates must use the same key. There is no cloud restore.
 
 ## Life in Korea
 
-### New in 1.5
+### Building conversations in 1.6
 
-[Version 1.5.0](https://github.com/ganeshapp/teum/releases/tag/v1.5.0) includes `teum-1.5.0.apk` for ARM64 (125.3 MB), `teum-1.5.0-arm32.apk` for ARM32 (114.5 MB), and SHA-256 checksums. Install over the existing app to retain progress. The visual course's illustrations and recordings are included in these APKs.
+The **Main course** contains 30 new half-hour lessons built around reusable Korean patterns. Everyday polite Korean is the default. English guidance explains the pieces, Korean models demonstrate them, and response pauses let you construct an answer before hearing it. Every lesson includes two new verb-pattern combinations to attempt before their first model, plus reasoning questions, mixed practice, and listening to the other person.
 
-Every lesson now offers **Guided learning** (30 minutes), **Conversation rehearsal** (about 3–5 minutes), and **Short review** (about 2–5 minutes). The shorter sessions play complete conversation/recall chapters from the same downloaded lesson. Each session keeps its own position and completion; finishing a review does not mark the guided lesson complete.
+The progression serves conversations with friends and colleagues: interests and routines, preferences, your day and weekend, reasons, plans, experiences, reactions, and follow-up questions. Later lessons combine those pieces into connected exchanges. See the [course design and progression](docs/building_blocks_course.md).
 
-Open a lesson’s **Practise** tab for **Understand the reply** and **Change one thing**. All 30 lessons have two of each exercise. Try without support, request a small hint, reveal the sentence pattern, then compare with the model. Spoken answers use your own assessment; there is no microphone or speech scoring. If lesson audio is unavailable, the reply exercise explicitly offers text practice and records it as supported recall.
+Select **Bonus material** for the original 30 lessons. Their recordings, downloads, reference notes, practice, and bookmarks remain intact. Main-course progress is separate; moving the old lessons does not require downloading them again.
+
+Each lesson offers **Guided learning** (30 minutes), **Conversation rehearsal**, and **Short review**. The shorter sessions play complete conversation and recall chapters from the same downloaded recording. Each mode keeps its own bookmark and completion history.
+
+Open **Practise** for **Follow the conversation** and **Make it your own**: two listening checks and two new-verb construction tasks per main lesson. Try first, reveal optional hints, then compare with the recorded model. Your spoken answer uses self-assessment; there is no microphone or speech scoring. Without a downloaded recording, the listening task explicitly becomes supported reading practice. The original 120 Bonus exercises remain available too.
 
 Open **Life in Korea → Visual lessons** for a 30-unit companion course with 256 vocabulary items and 842 bundled Korean clips. Six groups cover first connections, food and shopping, finding your way, home, free time, and everyday services. Each unit combines a warm-up, visual vocabulary with useful phrases, a short conversation and recall prompts. Maps, clocks, quantities and family diagrams support concepts that benefit from a different visual format.
 
 Choose **Explore**, **Cover Korean**, **Cover English**, or **Picture only** for vocabulary. Reveal one item at a time, listen to its word or useful sentence, then practise what to say in a conversation. All illustrations, diagrams, vocabulary and recordings ship with the app. Recall notes stay separate for each direction and activity; **Revisit** brings back items you wanted to practise again. The Spanish app remains separate and parked. See [implementation and extension notes](docs/life_learning.md).
 
-### The downloadable course
+### Downloading and using the course
 
-Open **Today → Life in Korea** or **Listen → Life in Korea**, then tap **refresh**. All **30 lessons are available: 15 hours of guided everyday Korean**. Teum 1.4 already supports the complete course; there is no APK update for this content expansion.
+Open **Today → Life in Korea** or **Listen → Life in Korea**. Choose **Main course** or **Bonus material**, then download any lesson you want to keep offline. The main course provides 15 hours of new guided audio; Bonus material preserves another 15 hours of everyday situations from the earlier course.
 
-The course begins with greetings, language level, and introductions. It develops through cafés, shops, directions, public transport, food, making plans, hobbies, weather, and routines, then moves into reservations, deliveries, household problems, appointments, lost belongings, and connected conversations. Later lessons recall earlier language and combine familiar patterns in new situations. See the [full course plan](https://github.com/ganeshapp/teum-assets/blob/main/life-course-plan.json).
-
-Download each lesson independently (about 5–8 MB) from the public assets repository. Voice A leads the lesson, with a second Korean voice in the opening and closing conversations. Each continuous 30-minute recording includes pronunciation practice, brief pattern explanations, recall, situations, both sides of a conversation, and room to answer. Response/repetition pauses last at least 4.5 seconds. A chapter offers a natural stopping point for a shorter sitting. Pause whenever you want more time.
+Each lesson downloads independently from the public assets repository. No account, optional voice model, or on-device generation is needed for these recordings. English guidance and two Korean dialogue voices are already recorded. Response pauses are at least 4.5 seconds, with longer gaps for new constructions. Use a chapter or a short mode for a smaller session, and pause whenever you need more time.
 
 **Sentences**, **Words**, and **Patterns** remain immediately accessible above the player. Search Korean or English, select text to copy it, and play an individual sentence or word without scrubbing the lesson. Each pattern includes a short explanation and playable examples. Reference playback pauses the lesson and preserves its bookmark. Text references remain available offline even after deleting the audio. Refresh also saves the full course references locally, so you can look things up without downloading every recording.
 
 Android saves listening position every five seconds in the native playback service, including when the screen is off, and on pause/stop. **Continue** resumes with two seconds of context, including after the app process exits or the phone restarts. Completed recordings are tracked separately from word mastery. The lesson menu can restart playback or delete audio while keeping progress. Downloading the same revision again restores access to the bookmark. A different audio revision starts safely from the beginning rather than applying an old timestamp to changed content.
 
-The app makes no network requests merely to read the course. Refresh checks the [course catalogue](https://raw.githubusercontent.com/ganeshapp/teum-assets/main/life-course.json) for additional lessons. Course audio plays directly as compressed AAC, so a half-hour lesson does not create a large decoded WAV on the phone.
+The app makes no network requests merely to read the course. Refresh checks the [course catalogue](https://raw.githubusercontent.com/ganeshapp/teum-assets/main/life-course-v2.json) for additional lessons. Course audio plays directly as compressed AAC, so a half-hour lesson does not create a large decoded WAV on the phone.
 
 ### Producing course audio
 
-`scripts/life/course_content.py` preserves the original pilots; `scripts/life/units.py` authors lessons 3–30. `python3 scripts/life/expand.py` compiles the complete source plan into `assets/data/life_course_plan.json`. Korean examples within English explanations are rendered in their own language. The existing pilot recordings and metadata are unchanged.
+The new course's original scripts are in `scripts/life/building_blocks/units_*.py`. `build.py` compiles the explicit teaching sequence; `audit.py` checks that new combinations are genuinely withheld before the learner's first attempt, including across earlier lessons. `practice.py` derives app practice from those same recorded references. The [audio pipeline instructions](scripts/life/building_blocks/README.md) describe local synthesis, exact thirty-minute timing, full decoding and catalogue assembly.
 
-For unpublished lessons, restore the optional voice model in `assets/voice/`, run `flutter pub get`, and use `python3 scripts/life/run_batch.py FIRST LAST`. This finite runner synthesizes four resumable shards, assembles continuous AAC and individual reference clips, verifies each GitHub upload, and only then publishes the catalogue. It uses this Mac's Dart, Sherpa, FFmpeg, and authenticated `gh` installation and the checkout at `artifacts/teum-assets`. Run one batch at a time. Its logs and upload receipts are in `artifacts/life-build/`.
+`catalogue.py` accepts only complete, verified packs whose source still matches the authored lesson. It preserves every original catalogue entry unchanged in the new versioned catalogue. The old public `life-course.json` stays unchanged for earlier app versions. Audio and published revisions are immutable; a changed published recording needs a new revision and filename.
 
-`python3 scripts/life/verify.py --media --remote` checks all lesson timelines and references, unchanged pilot metadata, local AAC decoding, remote checksums, and anonymous sample downloads. Omit `--media` after local generation files have been removed. The source, published ZIPs, metadata, and receipts are retained; local speech/model caches can be discarded after verification. Published revisions are immutable. Changed recordings require a new revision and filename; do not rerender or overwrite existing `v1` assets.
+The older `scripts/life/` builders remain as historical source for Bonus material. Do not rerun their auto-publishing batch to generate the new course or overwrite existing recordings.
 
 ## What is included
 
@@ -154,6 +156,6 @@ Model source: [Supertonic 3](https://huggingface.co/Supertone/supertonic-3). Con
 
 The media notification uses Android’s media-session permission exemption, so starting a lesson does not prompt for general notification access. [Android documentation](https://developer.android.com/develop/ui/compose/notifications/notification-permission).
 
-The delivered ARM64 split uses Android version code 2006 (ARM32: 1006). Future releases should keep `--split-per-abi` and increase the base version code in `pubspec.yaml` to preserve the update path.
+The delivered ARM64 split uses Android version code 2007 (ARM32: 1007). Future releases should keep `--split-per-abi` and increase the base version code in `pubspec.yaml` to preserve the update path.
 
 Made by [gapp](https://www.gapp.in).

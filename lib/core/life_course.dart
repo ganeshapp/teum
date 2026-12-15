@@ -5,12 +5,32 @@ import 'packs.dart';
 import 'life_modes.dart';
 
 const lifeCatalogUrl =
-    'https://raw.githubusercontent.com/ganeshapp/teum-assets/main/life-course.json';
+    'https://raw.githubusercontent.com/ganeshapp/teum-assets/main/life-course-v2.json';
+const lifeCatalogAsset = 'assets/data/life_course_v2.json';
+
+enum LifeTrack {
+  buildingBlocks('building-blocks', 'Main course'),
+  bonus('bonus', 'Bonus material');
+
+  const LifeTrack(this.id, this.label);
+  final String id, label;
+
+  static LifeTrack forLessonId(String id) =>
+      id.startsWith('bb-') ? buildingBlocks : bonus;
+}
 
 class LifeLesson {
   final Map<String, dynamic> json;
   LifeLesson(this.json);
   String get id => json['id'] as String;
+  // Existing immutable life-* archives predate collection metadata. Their IDs
+  // remain authoritative, including when an old cached catalogue is restored.
+  LifeTrack get track => LifeTrack.forLessonId(id);
+  bool get isMainCourse => track == LifeTrack.buildingBlocks;
+  String get replyPracticeTitle =>
+      isMainCourse ? 'Follow the conversation' : 'Understand the reply';
+  String get changePracticeTitle =>
+      isMainCourse ? 'Make it your own' : 'Change one thing';
   int get number => json['number'] as int;
   String get title => json['title'] as String;
   String get outcome => json['outcome'] as String;
@@ -70,20 +90,18 @@ class LifeLibrary extends ChangeNotifier {
   final PackStore packs;
   final Future<String> Function() _source;
   LifeLibrary({PackStore? packs, Future<String> Function()? source})
-    : _source =
-          source ??
-          (() => rootBundle.loadString('assets/data/life_course.json')),
+    : _source = source ?? (() => rootBundle.loadString(lifeCatalogAsset)),
       packs =
           packs ??
           PackStore(
             catalogUrl: lifeCatalogUrl,
             directoryName: 'life-packs',
-            catalogProvider:
-                () => rootBundle.loadString('assets/data/life_course.json'),
+            catalogProvider: () => rootBundle.loadString(lifeCatalogAsset),
           ) {
     this.packs.addListener(_changed);
   }
   List<LifeLesson> _outline = [];
+  List<AssetPack> _bundledPacks = [];
   Map<String, LifeProgress> progress = {};
   bool loaded = false, _disposed = false;
   String error = '';
@@ -94,21 +112,48 @@ class LifeLibrary extends ChangeNotifier {
 
   List<LifeLesson> get lessons {
     final all = {for (final l in _outline) l.id: l};
-    for (final pack in packs.catalog.where((p) => p.kind == 'course')) {
+    for (final pack in _coursePacks.values) {
       all[pack.id] = LifeLesson(Map<String, dynamic>.from(pack.json['course']));
     }
-    return all.values.toList()..sort((a, b) => a.number.compareTo(b.number));
+    return all.values.toList()..sort((a, b) {
+      final collection = a.track.index.compareTo(b.track.index);
+      if (collection != 0) return collection;
+      final number = a.number.compareTo(b.number);
+      return number == 0 ? a.id.compareTo(b.id) : number;
+    });
   }
 
-  AssetPack? packFor(String id) {
-    for (final p in packs.catalog) {
-      if (p.id == id) return p;
+  Map<String, AssetPack> get _coursePacks {
+    final all = <String, AssetPack>{};
+    for (final pack in [..._bundledPacks, ...packs.catalog]) {
+      if (pack.kind == 'course' &&
+          (all[pack.id]?.revision ?? 0) <= pack.revision) {
+        all[pack.id] = pack;
+      }
     }
-    return null;
+    return all;
   }
 
-  LifeLesson? get nextLesson {
-    final available = lessons.where((l) => packFor(l.id) != null).toList();
+  AssetPack? packFor(String id) => _coursePacks[id];
+
+  List<LifeLesson> lessonsFor(LifeTrack track) =>
+      lessons.where((lesson) => lesson.track == track).toList();
+
+  int completedFor(LifeTrack track) =>
+      lessonsFor(track).where((lesson) => state(lesson.id).completed).length;
+
+  int installedBytesFor(LifeTrack track) => packs.installed.values
+      .where(
+        (pack) =>
+            pack.kind == 'course' && LifeTrack.forLessonId(pack.id) == track,
+      )
+      .fold(0, (total, pack) => total + pack.installedBytes);
+
+  LifeLesson? get nextLesson => nextLessonFor(LifeTrack.buildingBlocks);
+
+  LifeLesson? nextLessonFor(LifeTrack track) {
+    final available =
+        lessonsFor(track).where((l) => packFor(l.id) != null).toList();
     final started =
         available
             .where((l) => !state(l.id).completed && state(l.id).positionMs > 0)
@@ -134,7 +179,9 @@ class LifeLibrary extends ChangeNotifier {
         _changed();
       });
   Future<void> _load() async {
-    final json = jsonDecode(await _source()) as Map;
+    final source = await _source();
+    final json = jsonDecode(source) as Map;
+    _bundledPacks = parsePackCatalog(source);
     _outline =
         (json['course'] as List)
             .map((v) => LifeLesson(Map<String, dynamic>.from(v)))
