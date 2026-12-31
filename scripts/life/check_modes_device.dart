@@ -198,13 +198,23 @@ Future<void> main() async {
         'Bundled scene recording plays offline and preserves short-mode bookmark',
       );
       await start(LifeLessonMode.rehearsal, at: 65000);
-      await Future<void>.delayed(const Duration(seconds: 7));
-      await library.refreshProgress();
-      require(
-        library.state(lesson.id, mode: LifeLessonMode.rehearsal).positionMs >
-            68000,
-        'Background native periodic checkpoint',
-      );
+      // The service ticks every five seconds from creation, independently of
+      // the seek. A tick just after starting can leave the next one after 7s.
+      final timer = Stopwatch()..start();
+      while (true) {
+        await library.refreshProgress();
+        if (library
+                .state(lesson.id, mode: LifeLessonMode.rehearsal)
+                .positionMs >
+            68000) {
+          break;
+        }
+        require(
+          timer.elapsed < const Duration(seconds: 12),
+          'Background native periodic checkpoint',
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 400));
+      }
       await audio.command('pause');
       await library.refreshProgress();
       await checked('Native periodic checkpoint uses mode-specific key');

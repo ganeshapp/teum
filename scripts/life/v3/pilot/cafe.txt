@@ -1,0 +1,511 @@
+# One word to catch
+host 0.5 It's Saturday morning. Two people have just met at a café.
+soft 1.25 Does he want the same drink as her, or something different?
+m 0.62 지수 씨, 뭐 마시고 싶어요?
+j 0.56 커피요. 민수 씨는요?
+m 1.18 저도요.
+j 0.7 안녕하세요. 커피 두 잔 주세요.
+b 0.65 네. 매장에서 드시나요?
+j 2.4 네, 여기서 마실게요.
+host 0.4 Here's the bit that gives it away.
+m@0.84 1.4 저도요.
+mark 1.3 Me too.
+aside 0.48 He never actually said coffee, did he?
+host 0.8 But she heard that little word, and changed her order.
+soft 0.65 Here's what she would have said on her own.
+J@0.74 1.25 커피, 한 잔 주세요.
+cue 0.6 And with him?
+J@0.74 1.6 커피, 두 잔 주세요.
+ask 1.8 Did you hear the change in the middle?
+J 0.8 한 잔.
+J 1.1 두 잔.
+host 0.9 Before we're done, you'll order for both of them.
+aside 1.65 Even if one of them changes their mind.
+
+# At the counter
+host 0.7 Let's start with just you at the counter.
+soft 0.75 There's a lovely shortcut here. You can actually point.
+j 1.1 이거 주세요.
+host 0.6 This one, please.
+mark 0.85 Listen to the very end.
+slow 1.1 주세요.
+host 0.7 It means, please give me.
+soft 0.65 Listen once more, then say it yourself in the space I leave you.
+J 4.6! 주세요.
+model 1.25 주세요.
+host@0.85 0.5 And the bit for this one?
+J 0.9 이거.
+cue 0.5 Your turn.
+J 4.5! 이거.
+host 0.8 Put those together. This one, please.
+ask@0.85 6.4? How would you say it?
+model@0.69 1.8 이거 주세요.
+aside 0.5 There's your first order.
+host 0.6 Now imagine the menu's too far away to point at.
+ask 3.9? What's the Korean word for coffee?
+j 1.2 커피.
+soft 0.55 Same ending. Just swap the first word.
+ask 6.2? Coffee, please?
+model@0.60 1.45 커피 주세요.
+j@1.01 1.6 커피 주세요.
+host 0.5 Here's tea.
+J 0.95 차.
+cue 5.2? Tea, please.
+model 1.7 차 주세요.
+host 0.52 And here's water.
+J 1.05 물.
+ask 5.3? Water?
+model 1.35 물 주세요.
+aside 0.65 One more. You see a cake. You've no idea what it's called.
+cue 5.7? Point, and ask for it.
+j 1.55 이거 주세요.
+soft 1.7 That little sentence works for the whole menu.
+
+# The word in the middle
+host 0.9 The person behind you orders the same coffee. Listen.
+m 1.3 커피 한 잔 주세요.
+soft 0.65 Something slipped in between coffee and please.
+M 1.3 한 잔.
+mark 0.85 One cup.
+host 0.5 The word for the cup, or the glass, is this.
+J 1.1 잔.
+host 0.56 And one, when you're counting cups, sounds like this.
+J 1.1 한.
+soft 0.5 Listen to them as a pair. Then copy the rhythm.
+slow 4.8! 한 잔.
+man 1.6 한 잔.
+host 0.55 Let's start at the end of the order and work backwards.
+cue 0.6 Please give me.
+J 4.5! 주세요.
+cue 0.55 One cup, please.
+J@0.69 5.2! 한 잔 주세요.
+host 0.7 Now you've only got to add coffee at the front.
+ask 6.8? Can you get there before she does?
+J@0.68 1.5 커피 한 잔 주세요.
+j 1.7 커피 한 잔 주세요.
+aside 0.65 Same order, all in one breath.
+ask@0.85 6.0? What if it's a cup of tea?
+model@0.69 1.7 차 한 잔 주세요.
+host 0.65 A glass of water uses the very same word for the glass.
+cue 6.5? One glass of water, please.
+man 1.7 물 한 잔 주세요.
+host 0.75 This time, just listen. Which drink does he order?
+m 3.9? 차 한 잔 주세요.
+soft 0.55 Tea.
+M 1.15 차.
+host 0.6 The first sound told you what he wanted.
+aside 0.6 Now listen in the middle. How many?
+m 4.1? 커피 한 잔 주세요.
+J 0.9 한 잔.
+cue 1.8 Just one.
+
+# Someone pulls up a chair
+host 0.55 Hold on. There's somebody waving at you from the door.
+aside 0.55 It's the person you came to meet.
+soft 0.65 Let's go back about thirty seconds, to the moment you first say hello.
+m 1.35 안녕하세요. 저는 민수예요.
+host 0.7 Hello. I'm Minsoo.
+M 0.85 민수.
+M 1.25 민수예요.
+soft 0.65 Hear how his name runs straight into the ending?
+host 0.7 For this conversation, you're going to be Jisoo.
+J 1.05 지수.
+ask 0.8 The two names finish with the same sound.
+cue 5.8? He said his name. Can you give yours?
+model 1.45 지수예요.
+host 0.55 To put yourself into the picture, he started with this.
+M 1.0 저는.
+soft 0.9 As for me.
+M 1.35 저는 민수예요.
+ask 6.6? Your version, with Jisoo?
+J@0.69 1.55 저는 지수예요.
+host 0.55 Let's meet him. Say hello, and introduce yourself.
+m 8.0? 안녕하세요. 저는 민수예요.
+j 2.0 안녕하세요. 저는 지수예요.
+aside 0.65 He notices the Korean textbook on your table.
+m 1.3 학생이에요?
+host 0.58 Are you a student?
+J 1.1 학생.
+host 0.65 Student. Listen to where that word ends.
+J 0.68 학생.
+J@0.73 1.2 학생이에요.
+soft 0.7 There's a little extra vowel after that final consonant.
+J 0.9 이에요.
+host 0.5 Compare your name.
+J 0.95 지수예요.
+J@0.73 1.45 학생이에요.
+host 0.7 Your name ends in a vowel. It glides straight into the shorter ending.
+cue 0.55 Try the two, side by side.
+J 4.5! 지수예요.
+J@0.73 4.9! 학생이에요.
+host 0.7 Now for the fun bit. I can turn that second answer into his question.
+model 0.95 학생이에요.
+model 1.6 학생이에요?
+ask 2.5 What did I add?
+aside 0.58 No extra word. Just a lift in the voice.
+cue@0.85 5.5? Ask him if he's a student.
+j 1.4 학생이에요?
+m 1.6 네, 학생이에요.
+
+# A perfectly reasonable mistake
+host 0.7 Now, back to that book on your table. He thinks you're a student.
+soft 0.95 Except you work in an office.
+host 0.55 Here's the word for an office worker.
+J 1.35 회사원.
+slow 4.8! 회사원.
+ask 1.6 Can you hear a consonant at the end?
+J 1.15 회사원.
+host 0.6 That ends in a consonant too. So you can borrow the ending you heard in student.
+J@0.73 1.2 학생이에요.
+ask 7.4? So, how would you say you're an office worker?
+J 1.4 회사원이에요.
+j 1.8 회사원이에요.
+host 0.6 He asks if you're a student. You can simply say no, then give him your actual job.
+cue 0.6 Here's no.
+model 1.0 아니요.
+m 7.3? 학생이에요?
+j 1.85 아니요, 회사원이에요.
+host 0.65 That works beautifully. But what if you want to say the whole thought?
+mark 0.95 I'm not a student.
+J@0.73 1.6 학생이 아니에요.
+host 0.65 There's a trap here. You might remember how to say you don't drink coffee.
+model 1.0 커피 안 마셔요.
+soft 0.72 That little negative goes with an action. Here you're saying what you are.
+host 0.75 Listen to how the negative moves to the end.
+J@0.73 1.0 학생이에요.
+J@0.73 1.45 학생이 아니에요.
+soft 0.6 Start at the end.
+slow 4.8! 아니에요.
+host 0.52 After student, listen for the little linking sound.
+slow 1.0 학생이.
+J@0.73 5.5! 학생이 아니에요.
+model 1.7 학생이 아니에요.
+host 0.72 What if we turn the whole thing round?
+cue 0.6 Office worker again.
+J 1.15 회사원.
+ask 7.8? Say you're not an office worker.
+J@0.69 1.5 회사원이 아니에요.
+soft 0.6 Your own answer now. You're not a student. You work in an office.
+aside 0.6 Give him both pieces. Take your time.
+m 10.0? 학생이에요?
+J@0.73 0.68 학생이 아니에요.
+model 1.7 회사원이에요.
+host 0.58 Once more, the way it might come out over coffee.
+j 2.05 학생이 아니에요. 회사원이에요.
+
+# Hand the question back
+host 0.6 There's a moment in a new conversation when you've answered the question.
+soft 1.5 And then there's that little silence.
+aside 0.55 You'd like to ask him the same thing.
+host 0.72 Here's how she does it.
+J 1.4 민수 씨는요?
+host 0.6 And you, Minsoo?
+soft 0.75 Say his name first.
+J 3.8! 민수.
+host 0.7 He's a new acquaintance about your age. Add this little courtesy after his name.
+J 1.25 민수 씨.
+aside 0.72 Keep it for his name. Leave it off your own.
+host 0.65 Here's the bit that sends the question back.
+J 1.4 는요?
+slow 5.2! 민수 씨는요?
+model 1.75 민수 씨는요?
+host 0.55 Listen for what he does with it.
+j 0.65 저는 회사원이에요. 민수 씨는요?
+m 1.6 저는 학생이에요.
+ask 4.2? Which one works in an office?
+host 0.5 She does.
+j 0.95 저는 회사원이에요.
+host 0.7 And he really is a student.
+m 1.55 저는 학생이에요.
+soft 0.55 Take her part. Give your job, then hand the question back.
+m 9.4? 학생이에요?
+j 0.68 아니요, 회사원이에요. 민수 씨는요?
+m 2.0 저는 학생이에요.
+host 0.65 Switch seats. You're Minsoo now, and the person opposite you is called Jisoo.
+cue 5.9? And you, Jisoo?
+M 1.35 지수 씨는요?
+m 1.7 지수 씨는요?
+aside 0.6 You've just learnt a question you can use again and again.
+host 0.85 Watch what happens when the subject changes.
+
+# One question, two different jobs
+m 1.4 지수 씨, 뭐 마시고 싶어요?
+host 0.6 What would you like to drink?
+soft 0.75 Let's catch the end of that question before we try the whole thing.
+M 1.05 싶어요?
+M 1.2 마시고 싶어요?
+host@0.85 0.6 Do you want to drink?
+M@0.73 1.3 뭐 마시고 싶어요?
+mark 0.75 What would you like to drink?
+host 0.68 Try asking it. Leave the name off for now.
+M@0.73 6.0! 뭐 마시고 싶어요?
+m 1.5 뭐 마시고 싶어요?
+host 0.65 Tell him in a full sentence. You'd like coffee.
+ask 7.0? How does that come out?
+model@0.69 1.4 커피 마시고 싶어요.
+aside 0.5 Now listen to how much of that she actually says.
+m 0.55 뭐 마시고 싶어요?
+j 1.6 커피요.
+host 0.7 Just coffee, with a polite ending. Everything else was already in the question.
+J 4.5! 커피요.
+ask@0.85 5.6? Can you do the same thing with tea?
+model 1.5 차요.
+soft 0.8 Coffee for you. And what would he like?
+cue 0.6 Answer him, then find out.
+m 8.4? 지수 씨, 뭐 마시고 싶어요?
+j 0.66 커피요. 민수 씨는요?
+m 1.65 저도요.
+ask 2.6 What are we talking about now?
+aside 0.65 Coffee. A moment ago, it was his job.
+host 0.9 Exactly the same little question, and it follows the conversation.
+soft 0.75 Now listen to his reply, a little closer.
+M 1.2 저도요.
+host 0.55 The first part means me.
+M 1.0 저.
+host 0.65 Tuck in the sound for too, or also.
+M 1.0 저도.
+M 4.5! 저도요.
+host 0.65 Imagine I've just told you I'd like tea. So would you.
+j 5.2? 차 마시고 싶어요.
+m 1.6 저도요.
+j 0.65 커피 마시고 싶어요.
+m@1.02 1.8 저도요.
+
+# Two coffees, one change
+host 0.75 So you're back at the counter, with two coffee drinkers.
+ask 6.5? First, can you still order just one cup of coffee?
+model 1.5 커피 한 잔 주세요.
+soft 0.65 Keep the drink. Keep the ending.
+mark 1.05 Make it two.
+J 0.9 한 잔.
+J 1.4 두 잔.
+host 0.55 Two, when you're counting cups, is this.
+slow 1.0 두.
+slow 4.5! 두 잔.
+cue 5.5? Two cups, please.
+J@0.69 1.45 두 잔 주세요.
+ask 6.6? Two coffees?
+model 1.6 커피 두 잔 주세요.
+host 0.75 Hear the old and the new, right next to each other.
+J@0.76 1.06 커피 한 잔 주세요.
+J@0.76 1.7 커피 두 잔 주세요.
+aside 0.7 Only the number changed.
+cue 5.7? Two teas.
+man 1.55 차 두 잔 주세요.
+cue 5.4? One tea.
+model@0.69 1.45 차 한 잔 주세요.
+cue 6.0? Two glasses of water.
+model 1.9 물 두 잔 주세요.
+host 0.7 This time the person taking your order thinks you said one.
+b 1.35 한 잔이요?
+soft 0.7 One cup? Hear the little upward turn at the end?
+B 1.3 한 잔이요?
+host 0.7 For a short correction, use the same ending she just used.
+J 1.1 두 잔이요.
+ask 0.65 Can you correct her? No, two cups.
+b 6.7? 한 잔이요?
+j 0.68 아니요, 두 잔이요.
+b 1.5 아, 두 잔이요?
+j 1.55 네.
+aside 0.65 That last word was yes.
+host 0.7 Let's give her another chance. This time you want two teas.
+soft 6.7? Place the order, then answer her.
+b 5.3? 차 두 잔이요?
+j 1.5 네.
+host 1.65 She got it right that time.
+
+# He changes his mind
+soft 0.75 Just as you're about to pay, you feel a tap on your shoulder.
+aside 0.65 It's Minsoo.
+m 2.15 잠깐만요. 저는 차 마시고 싶어요.
+ask 4.3? What's he changed his mind about?
+host 0.6 He'd like tea.
+M 1.12 차 마시고 싶어요.
+host 0.6 And the first part was handy.
+M 1.0 잠깐만요.
+mark 0.7 Just a moment.
+M 4.6! 잠깐만요.
+host 0.6 Say it now, before the barista makes those two coffees.
+b 5.4? 커피 두 잔이요?
+j 1.6 잠깐만요.
+aside 1.5 Right. You've bought yourself a little time.
+host 0.7 One coffee for you. One tea for him.
+ask 0.7 Could you manage that with what you've already got?
+soft 10.2? Two short orders would do it.
+j 0.84 커피 한 잔 주세요.
+j 1.9 차 한 잔 주세요.
+host 0.8 That gets you both drinks. Now let's save you a few words.
+soft 0.75 Keep the last please. In place of the first one, put this.
+slow 1.4 하고.
+mark 1.0 And.
+J@0.73 1.1 커피 한 잔하고.
+host 0.6 One coffee, and...
+J@0.73 5.5! 커피 한 잔하고.
+J@0.73 1.1 커피 한 잔하고.
+cue 6.3? Finish it with one tea, please.
+model@0.69 1.5 차 한 잔 주세요.
+host 0.75 Here are both halves. Leave yourself a breath between them.
+J@0.73 0.42 커피 한 잔하고.
+J@0.69 1.5 차 한 잔 주세요.
+ask 9.9? Can you order both, in one go?
+J@0.69 1.55 커피 한 잔하고 차 한 잔 주세요.
+j 1.9 커피 한 잔하고 차 한 잔 주세요.
+aside 0.7 Here's a small test. Same two people. Same drinks.
+mark 0.85 Tea first.
+ask 9.5? Can you turn it round?
+man 1.75 차 한 잔하고 커피 한 잔 주세요.
+host 0.68 If you found yourself saying please halfway through, you still got the drinks.
+soft 0.72 Try just the join once more.
+cue 5.5? One tea, and...
+J 1.15 차 한 잔하고.
+cue 6.2? Add a glass of water.
+j 2.0 차 한 잔하고 물 한 잔 주세요.
+
+# The question after the order
+host 0.7 You put your card away, ready to sit down. Then you hear this.
+b 1.8 매장에서 드시나요?
+aside 0.65 This is often the moment you wish you'd just made coffee at home.
+soft 0.9 You only need to catch the beginning.
+B 1.2 매장에서.
+host 0.55 Here in the shop.
+B@0.69 1.65 매장에서 드시나요?
+host 0.6 Are you having it here?
+soft 0.95 She's asking about you, so she uses a respectful way of saying have, or drink.
+aside 0.8 You don't need to copy that part.
+host 0.65 You can answer with one word.
+cue 4.5? You're staying. Yes?
+j 1.55 네.
+host 0.75 Let's give her a little more. Here's how to say, I'll drink it here.
+J@0.69 1.45 여기서 마실게요.
+host 0.6 Recognise the beginning of the drinking word?
+J 0.92 마시고 싶어요.
+host@0.85 0.85 I want to drink.
+J@0.69 1.0 마실게요.
+mark 0.9 I'll drink it.
+host 0.6 It's a decision you've just made. Hear the ending change.
+J 1.1 마시고 싶어요.
+slow 5.3! 마실게요.
+host 0.6 And for here, where you're going to do the drinking...
+J 4.5! 여기서.
+ask 6.5? Put here first. I'll drink it here.
+J@0.69 1.45 여기서 마실게요.
+host 0.6 Answer her this time. Yes, you'll have it here.
+b 7.6? 매장에서 드시나요?
+j 1.75 네, 여기서 마실게요.
+aside 0.65 Now you look round. Every seat is taken.
+soft 0.65 That's going to change your answer.
+B 1.25 포장.
+host 0.7 That means packing it up. Here's how to ask for that at the counter.
+J 1.55 포장해 주세요.
+mark 0.85 To go, please.
+host 0.62 There it is again. The ending from your very first order.
+J 0.98 주세요.
+slow 5.4! 포장해 주세요.
+host 0.7 Try the whole reply. No, to go, please.
+b 7.2? 매장에서 드시나요?
+j 1.85 아니요, 포장해 주세요.
+host 0.6 Another person might ask you a shorter question.
+M 1.5 여기서 드세요?
+ask 3.6? Which word did you recognise?
+J 1.0 여기서.
+cue 0.6 Here.
+host 0.7 There's a table by the window now. It's yours.
+m 6.5? 여기서 드세요?
+j 1.75 네, 여기서 마실게요.
+aside 0.65 Next morning. Your bus is pulling up outside.
+b 6.5? 매장에서 드시나요?
+j 1.9 아니요, 포장해 주세요.
+
+# A conversation over coffee
+host 0.8 Back at the table, he points to the book again.
+soft 0.85 You'd like to tell him why you've brought it along.
+mark 0.8 I want to learn Korean.
+host 0.6 Let's see if you can build that before you hear it.
+cue 0.65 You know the ending for wanting to do something.
+J 1.0 마시고 싶어요.
+host 0.55 Take away the drinking part.
+J 1.35 고 싶어요.
+host 0.6 The dictionary gives you this for learn.
+J 1.0 배우다.
+soft 0.7 Lose the last syllable, and you're left with...
+slow 1.25 배우.
+ask 7.6? So how would you say, I want to learn?
+J@0.69 1.45 배우고 싶어요.
+host 0.75 Here's Korean, the language.
+J 1.05 한국어.
+soft 0.7 Where did coffee go when you wanted to drink it?
+aside 0.68 Right at the front.
+ask 7.9? I want to learn Korean.
+model@0.69 1.65 한국어 배우고 싶어요.
+host 0.75 Now for a word you might remember. To meet.
+M 1.25 만나다.
+cue 0.85 Leave off the last syllable again.
+ask@0.85 7.7? Can you say, I want to meet?
+M@0.69 1.65 만나고 싶어요.
+host 0.6 Who do you want to meet? Let's try the word for people.
+J 1.1 사람들.
+cue 1.0 People.
+ask 7.8? I want to meet people.
+man 1.6 사람들 만나고 싶어요.
+soft 0.75 Now you've got two reasons to be here. Tell him both.
+cue 11.2? Learn Korean. Meet people.
+j 0.7 한국어 배우고 싶어요.
+j 0.75 사람들 만나고 싶어요.
+m 1.8 저도요.
+aside 1.2 There's that answer again.
+
+# Your seat at the table
+soft 0.8 Let's start that Saturday morning again.
+host 0.7 You're Jisoo. You work in an office, and you'd like coffee.
+aside 0.65 I'll step out for a minute.
+host 0.95 Answer him in each gap. You'll hear one possible reply, then he'll carry on.
+m 7.7? 안녕하세요. 저는 민수예요.
+j 0.9 안녕하세요. 저는 지수예요.
+m 7.8? 지수 씨, 학생이에요?
+j 0.88 아니요, 회사원이에요. 민수 씨는요?
+m 1.1 저는 학생이에요.
+m 7.9? 뭐 마시고 싶어요?
+j 0.7 커피요. 민수 씨는요?
+m 2.1 저도요.
+soft 0.65 He's found a table. You're doing the ordering.
+cue 7.1? What will you ask for?
+j 1.1 커피 두 잔 주세요.
+b 6.6? 매장에서 드시나요?
+j 1.8 네, 여기서 마실게요.
+host 0.75 Think back to the first time you heard that exchange.
+soft 1.8 You've just held your side of it.
+
+# A different Saturday
+host 0.72 Change seats. This time you're Minsoo.
+cue 0.6 You're a student. You'd like tea.
+soft 0.9 When she tells you what she'd like, see if you even need the word for tea.
+j 6.9? 안녕하세요. 저는 지수예요.
+m 1.0 안녕하세요. 저는 민수예요.
+j 7.7? 저는 회사원이에요. 민수 씨는요?
+m 1.25 저는 학생이에요.
+j 7.2? 저는 차 마시고 싶어요. 민수 씨는요?
+m 1.9 저도요.
+aside 0.8 Two teas, then. And the place is absolutely packed.
+soft 7.6? You're at the counter.
+m 1.05 차 두 잔 주세요.
+b 6.2? 한 잔이요?
+m 0.95 아니요, 두 잔이요.
+b 7.1? 매장에서 드시나요?
+m 1.85 아니요, 포장해 주세요.
+
+# The opening, one last time
+host 0.65 Here's that first conversation again, as you heard it at the start.
+soft 1.1 This time, see if you can hear the order coming before she gives it.
+m 0.62 지수 씨, 뭐 마시고 싶어요?
+j 0.56 커피요. 민수 씨는요?
+m 1.18 저도요.
+j 0.7 안녕하세요. 커피 두 잔 주세요.
+b 0.65 네. 매장에서 드시나요?
+j 2.4 네, 여기서 마실게요.
+host 0.65 One last change. She's already ordered the two coffees.
+soft 0.85 You'd like a glass of water as well.
+ask 7.0? What could you say?
+j 1.9 물 한 잔 주세요.
+host 0.85 Next time you're in a café, pick one thing you actually want.
+soft 0.7 Give yourself a moment. Then try ordering it.
+j@0.91 1.8 감사합니다.

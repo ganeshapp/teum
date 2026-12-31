@@ -1,3 +1,10 @@
+# 1.7.0 — Life in Korea · Everyday
+
+- Open Life in Korea on V3 with 30 half-hour lessons. Follow everyday situations from meeting neighbours to making friends and settling into a new city.
+- Hear new phrases in smaller steps, take a speaking turn, and practise earlier language as the situation changes. Each lesson has a separate rehearsal and short review.
+- Look up sentences, words and patterns, jump to earlier lessons, and try 120 new practice activities. Read the notes even after removing a recording.
+- Switch to V2 · Patterns or V1 · Original at any time. Keep existing downloads, saved positions, completions and practice.
+
 # 1.6.0 — Building conversations · 2026-12-15
 
 - Replace the main Life in Korea sequence with 30 new half-hour lessons that explain reusable stems, joining forms, and endings before asking the learner to construct new sentences.

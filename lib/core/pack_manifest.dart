@@ -87,8 +87,10 @@ class AssetPack {
   bool containsClip(String key) => files.containsKey('audio/$key.m4a');
 }
 
-List<AssetPack> parsePackCatalog(String text) {
-  final json = jsonDecode(text) as Map;
+List<AssetPack> parsePackCatalog(String text) =>
+    parsePackCatalogMap(jsonDecode(text) as Map);
+
+List<AssetPack> parsePackCatalogMap(Map json) {
   if (![1, 2].contains(json['schema']) ||
       json['voiceRevision'] != 'supertonic3-v1') {
     throw const FormatException('Update Teum to use this catalogue.');

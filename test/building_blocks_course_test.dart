@@ -44,7 +44,7 @@ void main() {
         final lesson = LifeLesson(
           Map<String, dynamic>.from(pack.json['course']),
         );
-        expect(lesson.isMainCourse, isTrue);
+        expect(lesson.track, LifeTrack.buildingBlocks);
         expect(lesson.durationMs, 1800000);
         expect(lesson.references.length, greaterThan(35));
         expect(lesson.timeline.length, greaterThan(250));

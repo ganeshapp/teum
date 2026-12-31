@@ -1,0 +1,28 @@
+2|s07|말해 주세요.|Please tell me.|다시 말해 주세요.|Please say that again.
+2|s15|돼요?|Is that all right?|와도 돼요?|Can I come?
+3|s01|어디에 있어요?|Where is it?|은행이 어디에 있어요?|Where's the bank?
+3|s18|걸려요.|It takes time.|오 분 정도 걸려요.|It takes about five minutes.
+4|s06|하나 더 드려요.|We'll give you one more.|하나 사면 하나 더 드려요.|Buy one and we'll give you another.
+4|s11|우유 주세요.|Milk, please.|그냥 우유 주세요.|Just plain milk, please.
+5|s10|더 가세요.|Keep going.|두 정거장 더 가세요.|Go two more stops.
+5|s15|앞에 있어요.|I'm out front.|삼 번 출구 앞에 있어요.|I'm in front of exit three.
+6|s04|앉아도 돼요?|Could we sit down?|큰 테이블에 앉아도 돼요?|Could we sit at the big table?
+6|s08|안 매워요.|It isn't spicy.|별로 안 매워요.|It isn't very spicy.
+7|s11|로비에서 봐요.|See you in the lobby.|한 시에 로비에서 봐요.|See you in the lobby at one.
+7|s15|확인해 주실 수 있어요?|Could you check for me?|숫자 좀 확인해 주실 수 있어요?|Could you check the number for me?
+8|s02|찾고 있어요.|I'm looking for one.|방을 찾고 있어요.|I'm looking for a room.
+8|s13|볼 수 있을까요?|Could I see it?|저녁에 볼 수 있을까요?|Could I see it in the evening?
+9|s09|줄여 주세요.|Shorten them, please.|더 줄여 주세요.|Shorten them more, please.
+9|s13|오면 돼요?|Should I come?|찾으러 오면 돼요?|Should I come to pick it up?
+10|s09|수업이 있어요.|I have a class.|두 시까지 수업이 있어요.|I have a class until two.
+10|s17|사람 보여요?|Can you see the person?|손 흔들고 있는 사람 보여요?|Can you see the person waving?
+11|s12|입구에서 만나요.|We meet at the entrance.|공원 입구에서 만나요.|We meet at the park entrance.
+11|s16|가 보세요.|Try moving.|왼쪽으로 가 보세요.|Try moving to the left.
+12|s06|드릴까요?|Shall I bring you one?|큰 걸로 드릴까요?|Shall I bring you a larger one?
+12|s13|교환하고 싶어요.|I'd like to exchange it.|재킷을 교환하고 싶어요.|I'd like to exchange the jacket.
+13|s05|먼저 걸을까요?|Shall we walk first?|아침에 먼저 걸을까요?|Shall we go for a walk first thing in the morning?
+13|s17|식당이 있어요.|There's a restaurant.|작은 식당이 있어요.|There's a little restaurant.
+14|s03|커트하고 싶어요.|I'd like a haircut.|두 시에 커트하고 싶어요.|I'd like a haircut at two.
+14|s14|잘라 주세요.|Please trim it.|조금 더 잘라 주세요.|Trim a little more, please.
+15|s11|환하게 해 주네요.|It really brightens things up.|얼굴을 더 환하게 해 주네요.|It really brightens up your face.
+15|s18|찍어 주실 수 있어요?|Could you take one for us?|사진 한 장 찍어 주실 수 있어요?|Could you take a picture for us?

@@ -1,0 +1,107 @@
+지수 씨, 뭐 마시고 싶어요?|Jisu, what would you like to drink?
+커피요. 민수 씨는요?|Coffee. How about you, Minsu?
+저도요.|Me too.
+안녕하세요. 커피 두 잔 주세요.|Hello. Two coffees, please.
+네. 매장에서 드시나요?|Sure. Will you be having them here?
+네, 여기서 마실게요.|Yes, I'll drink it here.
+커피 한 잔 주세요.|One coffee, please.
+커피 두 잔 주세요.|Two coffees, please.
+한 잔|one cup
+두 잔|two cups
+이거 주세요.|This one, please.
+주세요|please give me
+이거|this one
+커피|coffee
+커피 주세요.|Coffee, please.
+차|tea
+차 주세요.|Tea, please.
+물|water
+물 주세요.|Water, please.
+잔|cup or glass counter
+한|one, before a counter
+한 잔 주세요.|One cup, please.
+차 한 잔 주세요.|One tea, please.
+물 한 잔 주세요.|One glass of water, please.
+안녕하세요. 저는 민수예요.|Hello. I'm Minsu.
+민수|Minsu
+민수예요.|I'm Minsu.
+지수|Jisu
+지수예요.|I'm Jisu.
+저는|as for me
+저는 민수예요.|I'm Minsu.
+저는 지수예요.|I'm Jisu.
+안녕하세요. 저는 지수예요.|Hello. I'm Jisu.
+학생이에요?|Are you a student?
+학생|student
+학생이에요.|I'm a student.
+이에요|am, is or are after a final consonant
+네, 학생이에요.|Yes, I'm a student.
+회사원|office worker
+회사원이에요.|I'm an office worker.
+아니요.|No.
+아니요, 회사원이에요.|No, I'm an office worker.
+학생이 아니에요.|I'm not a student.
+커피 안 마셔요.|I don't drink coffee.
+아니에요|isn't, aren't or am not
+학생이|student with the particle 이
+회사원이 아니에요.|I'm not an office worker.
+학생이 아니에요. 회사원이에요.|I'm not a student. I'm an office worker.
+민수 씨는요?|What about you, Minsu?
+민수 씨|Minsu, addressed politely
+는요|and what about…?
+저는 회사원이에요. 민수 씨는요?|I'm an office worker. And you, Minsu?
+저는 학생이에요.|I'm a student.
+저는 회사원이에요.|I'm an office worker.
+아니요, 회사원이에요. 민수 씨는요?|No, I'm an office worker. What about you, Minsu?
+지수 씨는요?|And you, Jisu?
+싶어요|want to, after 고
+마시고 싶어요?|Would you like to drink?
+뭐 마시고 싶어요?|What would you like to drink?
+커피 마시고 싶어요.|I'd like to drink coffee.
+커피요.|Coffee, please.
+차요.|Tea, please.
+저|I, me
+저도|me too
+차 마시고 싶어요.|I'd like some tea.
+두|two, before a counter
+두 잔 주세요.|Two cups, please.
+차 두 잔 주세요.|Two teas, please.
+물 두 잔 주세요.|Two glasses of water, please.
+한 잔이요?|One cup?
+두 잔이요.|Two cups.
+아니요, 두 잔이요.|No, two cups.
+아, 두 잔이요?|Oh, two cups?
+네.|Yes.
+차 두 잔이요?|Two teas?
+잠깐만요. 저는 차 마시고 싶어요.|Just a moment. I'd like tea.
+잠깐만요.|Just a moment.
+커피 두 잔이요?|Two coffees?
+하고|and, linking two things
+커피 한 잔하고|one coffee and…
+커피 한 잔하고 차 한 잔 주세요.|One coffee and one tea, please.
+차 한 잔하고 커피 한 잔 주세요.|One tea and one coffee, please.
+차 한 잔하고|one tea and…
+차 한 잔하고 물 한 잔 주세요.|One tea and one glass of water, please.
+매장에서 드시나요?|Will you be having it here?
+매장에서|on the premises
+여기서 마실게요.|I'll drink it here.
+마시고 싶어요.|I want to drink.
+마실게요.|I'll drink it.
+여기서|here, as the place of an action
+포장|packing, takeaway
+포장해 주세요.|To go, please.
+아니요, 포장해 주세요.|No, to go, please.
+여기서 드세요?|Are you having it here?
+고 싶어요|want to do something
+배우다|to learn
+배우|the stem of 배우다, to learn
+배우고 싶어요.|I want to learn.
+한국어|Korean, the language
+한국어 배우고 싶어요.|I want to learn Korean.
+만나다|to meet
+만나고 싶어요.|I want to meet.
+사람들|people
+사람들 만나고 싶어요.|I want to meet people.
+지수 씨, 학생이에요?|Jisu, are you a student?
+저는 차 마시고 싶어요. 민수 씨는요?|I'd like tea. How about you, Minsu?
+감사합니다.|Thank you.

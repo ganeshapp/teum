@@ -138,6 +138,8 @@ class PracticeRecord {
   };
 }
 
+const lifePracticeAsset = 'assets/data/life_practice_v3.json';
+
 /// Practice evidence is separate from playback completion and FSRS mastery.
 class LifePracticeLibrary extends ChangeNotifier {
   final LocalStore store;
@@ -146,18 +148,9 @@ class LifePracticeLibrary extends ChangeNotifier {
   LifePracticeLibrary({
     LocalStore? store,
     Future<String> Function()? source,
-    Future<String> Function()? additionalSource,
+    this.additionalSource,
   }) : store = store ?? LocalStore(),
-       source =
-           source ??
-           (() => rootBundle.loadString('assets/data/life_practice.json')),
-       additionalSource =
-           additionalSource ??
-           (source == null
-               ? (() => rootBundle.loadString(
-                 'assets/data/life_building_blocks_practice.json',
-               ))
-               : null);
+       source = source ?? (() => rootBundle.loadString(lifePracticeAsset));
   static final shared = LifePracticeLibrary();
   Map<String, List<LifeExercise>> lessons = {};
   Map<String, PracticeRecord> records = {};

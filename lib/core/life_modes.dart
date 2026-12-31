@@ -44,17 +44,25 @@ class LifePlaybackPlan {
   int get durationMs => sourceEndMs - sourceStartMs;
 
   static List<LifeLessonMode> availableModes(LifeLesson lesson) =>
-      LifeLessonMode.values.where((mode) {
-        try {
-          LifePlaybackPlan.forLesson(lesson, mode);
-          return true;
-        } on FormatException {
-          return false;
-        }
-      }).toList();
+      availablePlans(lesson).keys.toList();
+
+  static Map<LifeLessonMode, LifePlaybackPlan> availablePlans(
+    LifeLesson lesson,
+  ) {
+    final plans = <LifeLessonMode, LifePlaybackPlan>{};
+    for (final mode in LifeLessonMode.values) {
+      try {
+        plans[mode] = LifePlaybackPlan.forLesson(lesson, mode);
+      } on FormatException {
+        // Older recordings may lack complete short-mode chapters.
+      }
+    }
+    return plans;
+  }
 
   factory LifePlaybackPlan.forLesson(LifeLesson lesson, LifeLessonMode mode) {
-    if (lesson.durationMs <= 0 || lesson.timeline.isEmpty) {
+    final timeline = lesson.timeline;
+    if (lesson.durationMs <= 0 || timeline.isEmpty) {
       throw const FormatException('This lesson has no playback timeline.');
     }
     var start = 0, end = lesson.durationMs;
@@ -81,7 +89,7 @@ class LifePlaybackPlan {
       throw const FormatException('Invalid lesson playback window.');
     }
     final steps = <Map<String, dynamic>>[];
-    for (final step in lesson.timeline) {
+    for (final step in timeline) {
       final from = step['startMs'] as int;
       final until = step['endMs'] as int;
       if (until <= start || from >= end) continue;

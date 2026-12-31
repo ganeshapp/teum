@@ -1,0 +1,30 @@
+16|s12|찾으러 갈게요.|I'll go and collect it.|저녁에 찾으러 갈게요.|I'll go and collect it this evening.
+16|s17|이름이 있어요.|There's a name.|보낸 사람 이름이 있어요.|The sender's name is there.
+17|s08|아무도 없어요.|Nobody's there.|집에 아무도 없어요.|There's nobody home.
+17|s17|알려 주세요.|Please let me know.|비용을 알려 주세요.|Please tell me the cost.
+18|s12|좀 아파요.|It hurts a little.|허리도 좀 아파요.|My lower back hurts a little too.
+18|s18|제일 아파요.|It hurts the most.|지금은 머리가 제일 아파요.|Right now my head hurts the most.
+19|s11|볼 수 있을까요?|Could I see it?|좀 더 크게 볼 수 있을까요?|Could I see it a little larger?
+19|s13|설명해 주실 수 있어요?|Could you explain it?|다시 설명해 주실 수 있어요?|Could you explain it again?
+20|s03|기차 있어요?|Is there a train?|아홉 시 기차 있어요?|Is there a nine o'clock train?
+20|s13|바꿀 수 있어요?|Can I change it?|늦은 기차로 바꿀 수 있어요?|Can I switch to a late train?
+21|s08|만나는 거죠?|We're meeting, right?|여섯 시에 만나는 거죠?|We're meeting at six, right?
+21|s17|전해 주세요.|Please pass it on.|전화해 달라고 전해 주세요.|Please ask her to call me back.
+22|s04|써 주세요.|Please write it down.|이름을 써 주세요.|Please write your name.
+22|s18|버리셔도 돼요.|You can throw it away.|번호표는 버리셔도 돼요.|You can throw away your number ticket.
+23|s01|버리면 돼요?|Should I throw it away?|어디에 버리면 돼요?|Where should I throw it away?
+23|s14|들어서 옮길게요.|I'll lift it when I move it.|의자를 들어서 옮길게요.|I'll lift the chair when I move it.
+24|s06|돌아왔어요.|We came back.|출발한 곳으로 돌아왔어요.|We came back to where we started.
+24|s16|길을 잃었대요.|Apparently they got lost.|지난번에도 길을 잃었대요.|Apparently they got lost last time too.
+25|s03|두고 내린 것 같아요.|I think I left it behind when I got off.|우산을 두고 내린 것 같아요.|I think I left my umbrella behind when I got off.
+25|s11|묶여 있어요.|It's tied on.|노란 리본이 묶여 있어요.|There's a yellow ribbon tied on.
+26|s02|좋아하는 사진이에요.|It's a photo I like.|제일 좋아하는 사진이에요.|It's my favourite photo.
+26|s13|연락하고 지내요?|Do you keep in touch?|그 친구랑 연락하고 지내요?|Do you keep in touch with that friend?
+27|s05|받아 드릴게요.|I'll take it for you.|외투는 제가 받아 드릴게요.|I'll take your coat for you.
+27|s17|저희 집에 오세요.|Come to our place.|다음에는 저희 집에 오세요.|Come to our place next time.
+28|s04|만나는 줄 알았어요.|I thought we were meeting.|일곱 시에 만나는 줄 알았어요.|I thought we were meeting at seven.
+28|s09|남아 있어요?|Are there any left?|자리 두 개 남아 있어요?|Are there two seats left?
+29|s03|제일 어려웠어요?|Was it the hardest?|뭐가 제일 어려웠어요?|What was the hardest thing?
+29|s18|잘 못 알아들어요.|I have trouble understanding.|아직 잘 못 알아들어요.|I still have trouble understanding.
+30|s03|송별회를 할까요?|Shall we have a farewell party?|부산으로 떠나기 전에 송별회를 할까요?|Shall we have a farewell party before she leaves for Busan?
+30|s17|놀러 가도 돼요?|Can I come and visit?|부산에 놀러 가도 돼요?|Can I come and visit you in Busan?

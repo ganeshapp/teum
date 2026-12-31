@@ -217,9 +217,9 @@ class _LifePracticeScreenState extends State<LifePracticeScreen> {
     appBar: AppBar(
       title: Text(
         widget.kind == 'reply'
-            ? (lesson.isMainCourse
-                ? lesson.replyPracticeTitle
-                : 'Understand replies')
+            ? (lesson.track == LifeTrack.bonus
+                ? 'Understand replies'
+                : lesson.replyPracticeTitle)
             : widget.kind == 'change'
             ? lesson.changePracticeTitle
             : 'Practise the conversation',

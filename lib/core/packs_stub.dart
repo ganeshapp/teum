@@ -6,6 +6,7 @@ class PackStore extends ChangeNotifier {
     String? catalogUrl,
     String? directoryName,
     Future<String> Function()? catalogProvider,
+    Future<List<AssetPack>> Function()? bundledCatalog,
   });
   String root = '';
   List<AssetPack> catalog = [];

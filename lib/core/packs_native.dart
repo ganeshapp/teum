@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data' show BytesBuilder;
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -16,7 +17,7 @@ typedef PackExtractor =
 
 class PackStore extends ChangeNotifier {
   final Future<Directory> Function() _directoryProvider;
-  final Future<String> Function() _catalogProvider;
+  final Future<List<AssetPack>> Function() _catalogProvider;
   final PackExtractor _extract;
   final HttpClient Function() _clientFactory;
   final String catalogUrl, directoryName;
@@ -25,12 +26,16 @@ class PackStore extends ChangeNotifier {
     this.directoryName = 'packs',
     Future<Directory> Function()? directoryProvider,
     Future<String> Function()? catalogProvider,
+    Future<List<AssetPack>> Function()? bundledCatalog,
     PackExtractor? extract,
     HttpClient Function()? clientFactory,
   }) : _directoryProvider = directoryProvider ?? getApplicationSupportDirectory,
        _catalogProvider =
-           catalogProvider ??
-           (() => rootBundle.loadString('assets/data/packs.json')),
+           bundledCatalog ??
+           (() async => parsePackCatalog(
+             await (catalogProvider?.call() ??
+                 rootBundle.loadString('assets/data/packs.json')),
+           )),
        _extract = extract ?? _nativeExtract,
        _clientFactory = clientFactory ?? HttpClient.new;
   static Future<void> _nativeExtract(
@@ -72,14 +77,20 @@ class PackStore extends ChangeNotifier {
     final support = await _directoryProvider();
     root = '${support.path}/$directoryName';
     await Directory(root).create(recursive: true);
-    catalog = parsePackCatalog(await _catalogProvider());
+    catalog = await _catalogProvider();
     final cached = File('$root/catalog.json');
     if (await cached.exists()) {
       try {
         final newer = parsePackCatalog(await cached.readAsString());
         final merged = {for (final p in catalog) p.id: p};
         for (final p in newer) {
-          if ((merged[p.id]?.revision ?? 0) <= p.revision) merged[p.id] = p;
+          // An old same-revision course cache can predate the complete notes
+          // bundled with an app update. Only newer recordings supersede them.
+          final revision = merged[p.id]?.revision ?? 0;
+          if (p.revision > revision ||
+              (p.kind != 'course' && p.revision == revision)) {
+            merged[p.id] = p;
+          }
         }
         catalog = merged.values.toList();
       } catch (_) {
@@ -183,15 +194,16 @@ class PackStore extends ChangeNotifier {
       if (response.statusCode != 200) {
         throw const HttpException('Catalogue unavailable');
       }
-      final bytes = <int>[];
+      // Keep large course catalogues as bytes, not boxed integers.
+      final bytes = BytesBuilder(copy: false);
       await for (final chunk in response.timeout(const Duration(seconds: 30))) {
-        bytes.addAll(chunk);
+        bytes.add(chunk);
         if (bytes.length > 32000000) {
           throw const FormatException('Catalogue too large');
         }
       }
-      final text = utf8.decode(bytes),
-          next = parsePackCatalog(utf8.decode(bytes));
+      final text = utf8.decode(bytes.takeBytes());
+      final next = parsePackCatalog(text);
       final pending = File('$root/catalog.pending');
       await pending.writeAsString(text, flush: true);
       await pending.rename('$root/catalog.json');

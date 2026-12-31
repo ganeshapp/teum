@@ -14,23 +14,27 @@ String lifeTime(int ms) =>
 void openLifeCourse(
   BuildContext context,
   OfflineAudio audio, {
-  LifeTrack track = LifeTrack.buildingBlocks,
+  LifeTrack track = LifeTrack.everyday,
 }) => Navigator.of(context).push(
   MaterialPageRoute(
     builder: (_) => LifeCourseScreen(audio: audio, initialTrack: track),
   ),
 );
 
-void openActiveLifeCourse(BuildContext context, OfflineAudio audio) {
+Future<void> openActiveLifeCourse(
+  BuildContext context,
+  OfflineAudio audio,
+) async {
+  final id = audio.courseId;
+  await audio.life.initialize();
+  if (!context.mounted) return;
   final lesson =
-      audio.life.lessons
-          .where((lesson) => lesson.id == audio.courseId)
-          .firstOrNull;
+      audio.life.lessons.where((lesson) => lesson.id == id).firstOrNull;
   if (lesson == null) {
     openLifeCourse(
       context,
       audio,
-      track: LifeTrack.forLessonId(audio.courseId),
+      track: id.isEmpty ? LifeTrack.everyday : LifeTrack.forLessonId(id),
     );
   } else {
     Navigator.of(context).push(
@@ -47,13 +51,14 @@ class LifeCourseScreen extends StatefulWidget {
   const LifeCourseScreen({
     super.key,
     required this.audio,
-    this.initialTrack = LifeTrack.buildingBlocks,
+    this.initialTrack = LifeTrack.everyday,
   });
   @override
   State<LifeCourseScreen> createState() => _LifeCourseScreenState();
 }
 
-class _LifeCourseScreenState extends State<LifeCourseScreen> {
+class _LifeCourseScreenState extends State<LifeCourseScreen>
+    with WidgetsBindingObserver {
   String query = '';
   bool onPhone = false;
   late LifeTrack track = widget.initialTrack;
@@ -62,6 +67,7 @@ class _LifeCourseScreenState extends State<LifeCourseScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     search.dispose();
     scroll.dispose();
     super.dispose();
@@ -85,7 +91,21 @@ class _LifeCourseScreenState extends State<LifeCourseScreen> {
   @override
   void initState() {
     super.initState();
-    library.initialize();
+    WidgetsBinding.instance.addObserver(this);
+    if (library.loaded) {
+      library.refreshProgress();
+    } else {
+      library.initialize();
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed &&
+        library.loaded &&
+        ModalRoute.of(context)?.isCurrent == true) {
+      library.refreshProgress();
+    }
   }
 
   void open(LifeLesson lesson) async {
@@ -102,11 +122,17 @@ class _LifeCourseScreenState extends State<LifeCourseScreen> {
     appBar: AppBar(
       title: const Text('Life in Korea'),
       actions: [
-        IconButton(
-          tooltip: 'Check for new lessons',
-          onPressed:
-              library.packs.refreshing ? null : () => library.refreshCatalog(),
-          icon: const Icon(Icons.refresh_rounded),
+        ListenableBuilder(
+          listenable: library.packs,
+          builder:
+              (context, _) => IconButton(
+                tooltip: 'Check for new lessons',
+                onPressed:
+                    library.packs.refreshing
+                        ? null
+                        : () => library.refreshCatalog(),
+                icon: const Icon(Icons.refresh_rounded),
+              ),
         ),
       ],
     ),
@@ -158,9 +184,11 @@ class _LifeCourseScreenState extends State<LifeCourseScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    track == LifeTrack.buildingBlocks
-                        ? 'CONVERSATION BUILDING BLOCKS'
-                        : 'YOUR ORIGINAL LESSONS',
+                    switch (track) {
+                      LifeTrack.everyday => 'V3 · EVERYDAY KOREAN',
+                      LifeTrack.buildingBlocks => 'V2 · CONVERSATION PATTERNS',
+                      LifeTrack.bonus => 'V1 · ORIGINAL LESSONS',
+                    },
                     style: TextStyle(
                       color: mint,
                       fontSize: 11,
@@ -170,9 +198,11 @@ class _LifeCourseScreenState extends State<LifeCourseScreen> {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    track == LifeTrack.buildingBlocks
-                        ? 'Build a conversation.'
-                        : 'A little more practice.',
+                    switch (track) {
+                      LifeTrack.everyday => 'What would you say?',
+                      LifeTrack.buildingBlocks => 'Build a conversation.',
+                      LifeTrack.bonus => 'A little more practice.',
+                    },
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 32,
@@ -181,12 +211,14 @@ class _LifeCourseScreenState extends State<LifeCourseScreen> {
                     ),
                   ),
                   const SizedBox(height: 14),
-                  Text(
-                    track == LifeTrack.buildingBlocks
-                        ? 'Build sentences you can adapt in conversations with friends and colleagues. Learn a useful pattern, then make it your own.'
-                        : 'The original 30 everyday lessons and their practice. Your downloads and saved places are still here.',
-                    style: TextStyle(color: Color(0xFFCEDADC), height: 1.6),
-                  ),
+                  Text(switch (track) {
+                    LifeTrack.everyday =>
+                      'Ask for directions, make weekend plans or explain what hurts. Phrases you’ve learned come back in new situations.',
+                    LifeTrack.buildingBlocks =>
+                      'Learn a useful pattern, then adapt it in conversations with friends and colleagues.',
+                    LifeTrack.bonus =>
+                      'Revisit the original 30 lessons. Your downloads, notes and saved places are still here.',
+                  }, style: TextStyle(color: Color(0xFFCEDADC), height: 1.6)),
                   const SizedBox(height: 18),
                   if (next != null)
                     FilledButton.icon(
@@ -199,8 +231,8 @@ class _LifeCourseScreenState extends State<LifeCourseScreen> {
                       label: Text(
                         library.state(next.id).positionMs > 0 &&
                                 !library.state(next.id).completed
-                            ? 'Continue ${track == LifeTrack.bonus ? 'bonus ' : ''}lesson ${next.number}'
-                            : 'Open ${track == LifeTrack.bonus ? 'bonus ' : ''}lesson ${next.number}',
+                            ? 'Continue lesson ${next.number}'
+                            : 'Open lesson ${next.number}',
                       ),
                     ),
                 ],
@@ -379,10 +411,12 @@ class _LifeCourseScreenState extends State<LifeCourseScreen> {
 class LifeLessonScreen extends StatefulWidget {
   final OfflineAudio audio;
   final LifeLesson lesson;
+  final bool openSentences;
   const LifeLessonScreen({
     super.key,
     required this.audio,
     required this.lesson,
+    this.openSentences = false,
   });
   @override
   State<LifeLessonScreen> createState() => _LifeLessonScreenState();
@@ -395,10 +429,11 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
   LifeLesson get lesson =>
       library.lessons.where((l) => l.id == widget.lesson.id).firstOrNull ??
       widget.lesson;
-  int tab = 0;
+  late int tab = widget.openSentences ? 1 : 0;
   LifeLessonMode mode = LifeLessonMode.guided;
-  LifePlaybackPlan? get plan =>
-      lesson.timeline.isEmpty ? null : LifePlaybackPlan.forLesson(lesson, mode);
+  LifeLesson? _plannedLesson;
+  late Map<LifeLessonMode, LifePlaybackPlan> _plans;
+  final _earlier = <LifeLesson>[];
   final _scroll = ScrollController();
   String query = '', previewId = '', actionError = '';
   bool acting = false;
@@ -600,11 +635,17 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
               style: const TextStyle(color: muted, fontSize: 13, height: 1.6),
             ),
           ],
-          if (ref['review'] == true) ...[
+          if (lesson.reviewSource(ref) case final n?) ...[
             const SizedBox(height: 8),
-            const Text(
-              'FROM LESSON 1',
-              style: TextStyle(fontSize: 10, color: green, letterSpacing: 1),
+            Text(
+              ref['id'] == 'bridge' || ref['id'] == 'bridge-word'
+                  ? 'BUILDS ON LESSON $n'
+                  : 'FROM LESSON $n',
+              style: const TextStyle(
+                fontSize: 10,
+                color: green,
+                letterSpacing: 1,
+              ),
             ),
           ],
         ],
@@ -614,9 +655,7 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: Text(
-        '${lesson.isMainCourse ? 'Lesson' : 'Bonus lesson'} ${lesson.number}',
-      ),
+      title: Text('${lesson.track.version} · Lesson ${lesson.number}'),
       bottom:
           lesson.references.isEmpty
               ? null
@@ -648,39 +687,69 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                 ),
               ),
       actions: [
-        if (library.packs.installed.containsKey(lesson.id))
-          PopupMenuButton<String>(
-            tooltip: 'Lesson options',
-            onSelected:
-                (choice) => run(() async {
-                  if (choice == 'delete') {
-                    if (audio.courseId == lesson.id) {
-                      await audio.command('stop');
-                    }
-                    await library.packs.remove(lesson.id);
-                    await library.refreshProgress();
-                  }
-                  if (choice == 'restart') {
-                    await audio.startCourse(lesson, mode: mode, fromMs: 0);
-                  }
-                }),
-            itemBuilder:
-                (_) => [
-                  const PopupMenuItem(
-                    value: 'restart',
-                    child: Text('Play from the beginning'),
-                  ),
-                  const PopupMenuItem(
-                    value: 'delete',
-                    child: Text('Delete audio · keep progress'),
-                  ),
-                ],
-          ),
+        ListenableBuilder(
+          listenable: library.packs,
+          builder:
+              (context, _) =>
+                  !library.packs.installed.containsKey(lesson.id)
+                      ? const SizedBox.shrink()
+                      : PopupMenuButton<String>(
+                        enabled: !acting && !library.packs.busy,
+                        tooltip: 'Lesson options',
+                        onSelected:
+                            (choice) => run(() async {
+                              if (choice == 'delete') {
+                                if (audio.courseId == lesson.id) {
+                                  await audio.command('stop');
+                                }
+                                await library.packs.remove(lesson.id);
+                                await library.refreshProgress();
+                              }
+                              if (choice == 'restart') {
+                                await audio.startCourse(
+                                  lesson,
+                                  mode: mode,
+                                  fromMs: 0,
+                                );
+                              }
+                            }),
+                        itemBuilder:
+                            (_) => [
+                              const PopupMenuItem(
+                                value: 'restart',
+                                child: Text('Play from the beginning'),
+                              ),
+                              const PopupMenuItem(
+                                value: 'delete',
+                                child: Text('Delete audio · keep progress'),
+                              ),
+                            ],
+                      ),
+        ),
       ],
     ),
     body: ListenableBuilder(
       listenable: Listenable.merge([library, audio]),
       builder: (context, _) {
+        final lesson = this.lesson;
+        // A playback tick changes the position, not the chapter windows.
+        if (_plannedLesson != lesson) {
+          _plans = LifePlaybackPlan.availablePlans(lesson);
+          _plannedLesson = lesson;
+          _earlier.clear();
+          if (lesson.track == LifeTrack.everyday) {
+            final numbers = lesson.reviewLessons;
+            _earlier.addAll(
+              library
+                  .lessonsFor(lesson.track)
+                  .where(
+                    (l) =>
+                        numbers.contains(l.number) && l.references.isNotEmpty,
+                  ),
+            );
+          }
+        }
+        final plan = _plans[mode];
         final current =
             audio.courseId == lesson.id &&
             audio.courseMode == mode &&
@@ -737,7 +806,7 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  for (final option in LifePlaybackPlan.availableModes(lesson))
+                  for (final option in _plans.keys)
                     ChoiceChip(
                       label: Text(option.label),
                       selected: mode == option,
@@ -992,6 +1061,35 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                                     )
                                     : play(fromMs: chapter['startMs']),
                   ),
+                if (_earlier.isNotEmpty) ...[
+                  const SizedBox(height: 18),
+                  const Eyebrow('FROM EARLIER LESSONS'),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Revisit the sentences and patterns used here.',
+                    style: TextStyle(color: muted, height: 1.5),
+                  ),
+                  for (final previous in _earlier)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text('${previous.number} · ${previous.title}'),
+                      trailing: const Icon(
+                        Icons.menu_book_outlined,
+                        color: green,
+                      ),
+                      onTap:
+                          () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder:
+                                  (_) => LifeLessonScreen(
+                                    audio: audio,
+                                    lesson: previous,
+                                    openSentences: true,
+                                  ),
+                            ),
+                          ),
+                    ),
+                ],
               ],
               if (tab == 4) ...[
                 const Text(
@@ -1001,7 +1099,7 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                 const SizedBox(height: 20),
                 practiceCard(
                   lesson.replyPracticeTitle,
-                  lesson.isMainCourse
+                  lesson.track == LifeTrack.buildingBlocks
                       ? 'Follow what a friend or colleague says. Notice how the pattern carries the meaning.'
                       : 'Hear what the other person says. Decide what it means before seeing the Korean.',
                   Icons.hearing_outlined,
@@ -1018,7 +1116,7 @@ class _LifeLessonScreenState extends State<LifeLessonScreen>
                 ),
                 practiceCard(
                   lesson.changePracticeTitle,
-                  lesson.isMainCourse
+                  lesson.track == LifeTrack.buildingBlocks
                       ? 'Use the pattern with a different verb or situation. Say your version, then compare it.'
                       : 'Use a familiar sentence for a different need. Say your version, then compare it.',
                   Icons.swap_horiz_rounded,

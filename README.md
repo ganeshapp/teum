@@ -6,7 +6,7 @@ A personal, offline Flutter app for learning workplace Korean in small moments a
 
 ## Install on Android
 
-On your phone, sign in to GitHub and open the [latest release](https://github.com/ganeshapp/teum/releases/latest). Download **teum-1.6.0.apk** for a modern ARM64 phone (Android 8+). A separate **teum-1.6.0-arm32.apk** is included for older 32-bit ARM phones. Local copies are in `artifacts/`.
+On your phone, sign in to GitHub and open the [latest release](https://github.com/ganeshapp/teum/releases/latest). Download **teum-1.7.0.apk** for a modern ARM64 phone (Android 8+). A separate **teum-1.7.0-arm32.apk** is included for older 32-bit ARM phones. Local copies are in `artifacts/`.
 
 1. Copy the APK to your phone and open it. Allow installation from that file source if Android asks.
 2. Open **틈 · Teum**. Reading, quizzes, your workplace dataset, and one guided audio lesson are already bundled.
@@ -23,24 +23,22 @@ The optional **Speak any Korean** pack is a 124 MB download (145 MB installed). 
 For USB installation later:
 
 ```sh
-adb install -r artifacts/teum-1.6.0.apk
+adb install -r artifacts/teum-1.7.0.apk
 ```
 
 Install updates over the existing app to preserve progress. Uninstalling removes local data. This personal APK uses this computer’s Android development signing key; future updates must use the same key. There is no cloud restore.
 
 ## Life in Korea
 
-### Building conversations in 1.6
+### Everyday Korean in 1.7
 
-The **Main course** contains 30 new half-hour lessons built around reusable Korean patterns. Everyday polite Korean is the default. English guidance explains the pieces, Korean models demonstrate them, and response pauses let you construct an answer before hearing it. Every lesson includes two new verb-pattern combinations to attempt before their first model, plus reasoning questions, mixed practice, and listening to the other person.
+**V3 · Everyday** opens with two strangers ordering at a café. The story moves on to a neighbour in the lift, a rush-hour transfer, a new job, a flat viewing and a weekend invitation. By lesson 30 you can plan a surprise farewell, move the party indoors and promise to visit. See [all 30 lessons and how they connect](docs/everyday_course.md).
 
-The progression serves conversations with friends and colleagues: interests and routines, preferences, your day and weekend, reasons, plans, experiences, reactions, and follow-up questions. Later lessons combine those pieces into connected exchanges. See the [course design and progression](docs/building_blocks_course.md).
+Each lesson has a 30-minute **Guided learning** recording, **Conversation rehearsal** and **Short review**. Each mode has its own bookmark. Listen for a detail, practise small pieces, then take a turn before a speaker answers. Earlier phrases return after increasing gaps. A separate exercise puts something familiar to work in a new situation.
 
-Select **Bonus material** for the original 30 lessons. Their recordings, downloads, reference notes, practice, and bookmarks remain intact. Main-course progress is separate; moving the old lessons does not require downloading them again.
+**Practise** includes two listening questions and two ways to change a sentence in every lesson. Ask for hints or compare your own attempt with the recording. Without a download you can still read and practise. Teum uses self-assessment and never records you.
 
-Each lesson offers **Guided learning** (30 minutes), **Conversation rehearsal**, and **Short review**. The shorter sessions play complete conversation and recall chapters from the same downloaded recording. Each mode keeps its own bookmark and completion history.
-
-Open **Practise** for **Follow the conversation** and **Make it your own**: two listening checks and two new-verb construction tasks per main lesson. Try first, reveal optional hints, then compare with the recorded model. Your spoken answer uses self-assessment; there is no microphone or speech scoring. Without a downloaded recording, the listening task explicitly becomes supported reading practice. The original 120 Bonus exercises remain available too.
+**V2 · Patterns** keeps the [building-block course](docs/building_blocks_course.md). **V1 · Original** keeps the first collection. Each contains 30 half-hour lessons with all previous reference notes, listening positions and practice history. Already downloaded recordings stay in place.
 
 Open **Life in Korea → Visual lessons** for a 30-unit companion course with 256 vocabulary items and 842 bundled Korean clips. Six groups cover first connections, food and shopping, finding your way, home, free time, and everyday services. Each unit combines a warm-up, visual vocabulary with useful phrases, a short conversation and recall prompts. Maps, clocks, quantities and family diagrams support concepts that benefit from a different visual format.
 
@@ -48,23 +46,19 @@ Choose **Explore**, **Cover Korean**, **Cover English**, or **Picture only** for
 
 ### Downloading and using the course
 
-Open **Today → Life in Korea** or **Listen → Life in Korea**. Choose **Main course** or **Bonus material**, then download any lesson you want to keep offline. The main course provides 15 hours of new guided audio; Bonus material preserves another 15 hours of everyday situations from the earlier course.
-
-Each lesson downloads independently from the public assets repository. No account, optional voice model, or on-device generation is needed for these recordings. English guidance and two Korean dialogue voices are already recorded. Response pauses are at least 4.5 seconds, with longer gaps for new constructions. Use a chapter or a short mode for a smaller session, and pause whenever you need more time.
+Open **Today → Life in Korea** or **Listen → Life in Korea**. Choose a collection and download a lesson. Each collection is 15 hours long. The lesson archive includes the voices and the gaps for speaking, and plays offline without a model download or a GitHub account. You can change speed, jump five seconds, or choose a chapter.
 
 **Sentences**, **Words**, and **Patterns** remain immediately accessible above the player. Search Korean or English, select text to copy it, and play an individual sentence or word without scrubbing the lesson. Each pattern includes a short explanation and playable examples. Reference playback pauses the lesson and preserves its bookmark. Text references remain available offline even after deleting the audio. Refresh also saves the full course references locally, so you can look things up without downloading every recording.
 
 Android saves listening position every five seconds in the native playback service, including when the screen is off, and on pause/stop. **Continue** resumes with two seconds of context, including after the app process exits or the phone restarts. Completed recordings are tracked separately from word mastery. The lesson menu can restart playback or delete audio while keeping progress. Downloading the same revision again restores access to the bookmark. A different audio revision starts safely from the beginning rather than applying an old timestamp to changed content.
 
-The app makes no network requests merely to read the course. Refresh checks the [course catalogue](https://raw.githubusercontent.com/ganeshapp/teum-assets/main/life-course-v2.json) for additional lessons. Course audio plays directly as compressed AAC, so a half-hour lesson does not create a large decoded WAV on the phone.
+The app makes no network requests merely to read the course. Refresh checks the [course catalogue](https://raw.githubusercontent.com/ganeshapp/teum-assets/main/life-course-v3.json) for additional lessons. Course audio plays directly as compressed AAC, so a half-hour lesson does not create a large decoded WAV on the phone.
 
 ### Producing course audio
 
-The new course's original scripts are in `scripts/life/building_blocks/units_*.py`. `build.py` compiles the explicit teaching sequence; `audit.py` checks that new combinations are genuinely withheld before the learner's first attempt, including across earlier lessons. `practice.py` derives app practice from those same recorded references. The [audio pipeline instructions](scripts/life/building_blocks/README.md) describe local synthesis, exact thirty-minute timing, full decoding and catalogue assembly.
+The [Everyday production guide](scripts/life/v3/README.md) covers the scripts, performances, measured timing, reference clips and checks for V3. The app carries one combined catalogue and one set of practice prompts. Earlier course entries keep their original IDs and file hashes.
 
-`catalogue.py` accepts only complete, verified packs whose source still matches the authored lesson. It preserves every original catalogue entry unchanged in the new versioned catalogue. The old public `life-course.json` stays unchanged for earlier app versions. Audio and published revisions are immutable; a changed published recording needs a new revision and filename.
-
-The older `scripts/life/` builders remain as historical source for Bonus material. Do not rerun their auto-publishing batch to generate the new course or overwrite existing recordings.
+For V2, see the [building-block pipeline](scripts/life/building_blocks/README.md). Published recordings are immutable. Give any replacement recording a new revision and filename. Older app releases still read their own versioned catalogues.
 
 ## What is included
 

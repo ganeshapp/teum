@@ -5,18 +5,23 @@ import 'packs.dart';
 import 'life_modes.dart';
 
 const lifeCatalogUrl =
-    'https://raw.githubusercontent.com/ganeshapp/teum-assets/main/life-course-v2.json';
-const lifeCatalogAsset = 'assets/data/life_course_v2.json';
+    'https://raw.githubusercontent.com/ganeshapp/teum-assets/main/life-course-v3.json';
+const lifeCatalogAsset = 'assets/data/life_course_v3.json';
 
 enum LifeTrack {
-  buildingBlocks('building-blocks', 'Main course'),
-  bonus('bonus', 'Bonus material');
+  everyday('v3', 'V3', 'Everyday'),
+  buildingBlocks('building-blocks', 'V2', 'Patterns'),
+  bonus('bonus', 'V1', 'Original');
 
-  const LifeTrack(this.id, this.label);
-  final String id, label;
+  const LifeTrack(this.id, this.version, this.title);
+  final String id, version, title;
+  String get label => '$version · $title';
 
-  static LifeTrack forLessonId(String id) =>
-      id.startsWith('bb-') ? buildingBlocks : bonus;
+  static LifeTrack forLessonId(String id) {
+    if (id.startsWith('v3-')) return everyday;
+    if (id.startsWith('bb-')) return buildingBlocks;
+    return bonus;
+  }
 }
 
 class LifeLesson {
@@ -26,12 +31,27 @@ class LifeLesson {
   // Existing immutable life-* archives predate collection metadata. Their IDs
   // remain authoritative, including when an old cached catalogue is restored.
   LifeTrack get track => LifeTrack.forLessonId(id);
-  bool get isMainCourse => track == LifeTrack.buildingBlocks;
   String get replyPracticeTitle =>
-      isMainCourse ? 'Follow the conversation' : 'Understand the reply';
+      track == LifeTrack.bonus
+          ? 'Understand the reply'
+          : 'Follow the conversation';
   String get changePracticeTitle =>
-      isMainCourse ? 'Make it your own' : 'Change one thing';
+      track == LifeTrack.bonus ? 'Change one thing' : 'Make it your own';
   int get number => json['number'] as int;
+  List<int> get reviewLessons => [
+    for (final n in (json['reviewLessons'] as List? ?? []))
+      if (n is int && n > 0 && n < number) n,
+  ];
+  int? reviewSource(Map<String, dynamic> ref) {
+    final n = ref['reviewLesson'];
+    if (n is int && n > 0 && n < number) return n;
+    // Only V1's second pilot used the original boolean marker.
+    if (track == LifeTrack.bonus && number == 2 && ref['review'] == true) {
+      return 1;
+    }
+    return null;
+  }
+
   String get title => json['title'] as String;
   String get outcome => json['outcome'] as String;
   String get patterns => json['patterns'] as String;
@@ -69,16 +89,21 @@ class LifeProgress {
     this.lastPlayed = 0,
     this.completed = false,
   });
-  factory LifeProgress.fromJson(Map json) => LifeProgress(
-    positionMs: (json['positionMs'] as int? ?? 0).clamp(
-      0,
-      json['durationMs'] as int? ?? 0,
-    ),
-    durationMs: json['durationMs'] as int? ?? 0,
-    revision: json['revision'] as int? ?? 1,
-    lastPlayed: json['lastPlayed'] as int? ?? 0,
-    completed: json['completed'] == true,
-  );
+  factory LifeProgress.fromJson(Map json) {
+    int read(String field, [int fallback = 0]) {
+      final value = json[field];
+      return value is int && value >= 0 ? value : fallback;
+    }
+
+    final duration = read('durationMs');
+    return LifeProgress(
+      positionMs: read('positionMs').clamp(0, duration),
+      durationMs: duration,
+      revision: read('revision', 1),
+      lastPlayed: read('lastPlayed'),
+      completed: json['completed'] == true,
+    );
+  }
   int resumeAt(int currentRevision) =>
       completed || revision != currentRevision
           ? 0
@@ -87,21 +112,26 @@ class LifeProgress {
 
 class LifeLibrary extends ChangeNotifier {
   static const _channel = MethodChannel('app.teum/device');
-  final PackStore packs;
+  late final PackStore packs;
   final Future<String> Function() _source;
   LifeLibrary({PackStore? packs, Future<String> Function()? source})
-    : _source = source ?? (() => rootBundle.loadString(lifeCatalogAsset)),
-      packs =
-          packs ??
-          PackStore(
-            catalogUrl: lifeCatalogUrl,
-            directoryName: 'life-packs',
-            catalogProvider: () => rootBundle.loadString(lifeCatalogAsset),
-          ) {
-    this.packs.addListener(_changed);
+    : _source =
+          source ??
+          (() => rootBundle.loadString(lifeCatalogAsset, cache: false)) {
+    this.packs =
+        packs ??
+        PackStore(
+          catalogUrl: lifeCatalogUrl,
+          directoryName: 'life-packs',
+          bundledCatalog: _readBundle,
+        );
+    this.packs.addListener(_packsChanged);
   }
   List<LifeLesson> _outline = [];
   List<AssetPack> _bundledPacks = [];
+  List<LifeLesson>? _lessons;
+  List<AssetPack>? _indexedCatalog;
+  Map<String, AssetPack>? _packIndex;
   Map<String, LifeProgress> progress = {};
   bool loaded = false, _disposed = false;
   String error = '';
@@ -110,7 +140,23 @@ class LifeLibrary extends ChangeNotifier {
     if (!_disposed) notifyListeners();
   }
 
-  List<LifeLesson> get lessons {
+  void _packsChanged() {
+    if (!identical(packs.catalog, _indexedCatalog)) {
+      _invalidateCatalog();
+    }
+    _changed();
+  }
+
+  void _invalidateCatalog() {
+    _indexedCatalog = packs.catalog;
+    _lessons = null;
+    _packIndex = null;
+  }
+
+  List<LifeLesson> get lessons =>
+      _lessons ??= List.unmodifiable(_buildLessons());
+
+  List<LifeLesson> _buildLessons() {
     final all = {for (final l in _outline) l.id: l};
     for (final pack in _coursePacks.values) {
       all[pack.id] = LifeLesson(Map<String, dynamic>.from(pack.json['course']));
@@ -123,7 +169,9 @@ class LifeLibrary extends ChangeNotifier {
     });
   }
 
-  Map<String, AssetPack> get _coursePacks {
+  Map<String, AssetPack> get _coursePacks => _packIndex ??= _indexPacks();
+
+  Map<String, AssetPack> _indexPacks() {
     final all = <String, AssetPack>{};
     for (final pack in [..._bundledPacks, ...packs.catalog]) {
       if (pack.kind == 'course' &&
@@ -149,7 +197,9 @@ class LifeLibrary extends ChangeNotifier {
       )
       .fold(0, (total, pack) => total + pack.installedBytes);
 
-  LifeLesson? get nextLesson => nextLessonFor(LifeTrack.buildingBlocks);
+  LifeLesson? get nextLesson =>
+      nextLessonFor(LifeTrack.everyday) ??
+      nextLessonFor(LifeTrack.buildingBlocks);
 
   LifeLesson? nextLessonFor(LifeTrack track) {
     final available =
@@ -178,18 +228,26 @@ class LifeLibrary extends ChangeNotifier {
         _loading = null;
         _changed();
       });
-  Future<void> _load() async {
-    final source = await _source();
-    final json = jsonDecode(source) as Map;
-    _bundledPacks = parsePackCatalog(source);
+  // Share the validated pack objects with the download store. The catalogue
+  // includes 90 complete timelines, so decoding multiple copies is expensive.
+  Future<List<AssetPack>> _readBundle() async {
+    if (_bundledPacks.isNotEmpty) return List.of(_bundledPacks);
+    final json = jsonDecode(await _source()) as Map;
     _outline =
         (json['course'] as List)
             .map((v) => LifeLesson(Map<String, dynamic>.from(v)))
             .toList();
+    _bundledPacks = parsePackCatalogMap(json);
+    return List.of(_bundledPacks);
+  }
+
+  Future<void> _load() async {
+    await _readBundle();
     await packs.initialize();
     await refreshProgress();
     loaded = true;
     error = '';
+    _invalidateCatalog();
     _changed();
   }
 
@@ -201,7 +259,7 @@ class LifeLibrary extends ChangeNotifier {
     if (values != null && !_disposed) {
       progress = {
         for (final e in values.entries)
-          e.key: LifeProgress.fromJson(e.value as Map),
+          if (e.value is Map) e.key: LifeProgress.fromJson(e.value as Map),
       };
       _changed();
     }
@@ -216,13 +274,13 @@ class LifeLibrary extends ChangeNotifier {
   Future<void> refreshCatalog() async {
     await initialize();
     await packs.refreshCatalog();
-    _changed();
+    _packsChanged();
   }
 
   @override
   void dispose() {
     _disposed = true;
-    packs.removeListener(_changed);
+    packs.removeListener(_packsChanged);
     packs.dispose();
     super.dispose();
   }

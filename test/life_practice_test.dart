@@ -215,9 +215,14 @@ void main() {
           }
         }
       }
+      final bundled = jsonDecode(
+        await rootBundle.loadString(lifePracticeAsset),
+      );
       expect(
-        await rootBundle.loadString('assets/data/life_practice.json'),
-        practiceSource,
+        (bundled['lessons'] as List)
+            .where((l) => (l['lessonId'] as String).startsWith('life-'))
+            .toList(),
+        jsonDecode(practiceSource)['lessons'],
       );
     },
   );
