@@ -1,6 +1,9 @@
 """Validate the actual content graph, including returns and both sides of the dialogue."""
 
 import unittest
+import tempfile
+from pathlib import Path
+from pack import ready
 from catalog import pilot, info
 from script import compose, study, LAGS
 from voices import story
@@ -8,6 +11,13 @@ from practice import practice
 
 
 class Learning(unittest.TestCase):
+    def test_after_audio_cleanup(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name)
+            self.assertFalse(ready(3, folder))
+            (folder / "v3-03.json").write_text("{}")
+            self.assertFalse(ready(3, folder))
+
     def test_coverage(self):
         previous = {}
         pilot_outline, first, _ = pilot()

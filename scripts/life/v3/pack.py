@@ -184,13 +184,24 @@ def merge():
     print("Combined catalogue", len(dump(data)), "bytes.", read(WORK / "life-v3-status.json"))
 
 
+def ready(n, folder=PACKS):
+    """A previous manifest can outlive its ZIP after local audio cleanup."""
+    name = f"v3-{n:02}"
+    manifest = folder / (name + ".json")
+    archive = folder / (name + "-r1.zip")
+    if not (manifest.is_file() and archive.is_file()):
+        return False
+    validate_archive(read(manifest)["pack"], archive)
+    return True
+
+
 if __name__ == "__main__":
     for arg in sys.argv[1:]:
         if arg == "merge":
             merge()
         elif arg == "remaining":
             for n in range(1, 31):
-                if not (PACKS / f"v3-{n:02}.json").exists():
+                if not ready(n):
                     pack(n)
         else:
             pack(int(arg))
